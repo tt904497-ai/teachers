@@ -1,0 +1,609 @@
+{
+"plans": [
+{
+"t": "خطة أسبوعية (1)",
+"id": "1zuML79CEd3KUzkUDxo6iGrty2QTfxo2H",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (2)",
+"id": "1y4I7NEdgzgMQes-JGPDeKyX8vPMVjiC-",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (3)",
+"id": "1mzsAzOT52JnChfN6PKK2eGAJIJJh3CQK",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (4)",
+"id": "1hmII1SkRqQ7gyRjke0xKtaNhVarNA-Pf",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (5)",
+"id": "1_rdRZa9nqZ13t0k3-IQrbkC2G1uTTYLj",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (6)",
+"id": "1Y7GQF6j4Aq707rP89QE21NseWLRE205b",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (7)",
+"id": "1X-E2wAutMA6YX7TfeYkXZEKVQeVRttAJ",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (8)",
+"id": "1G8Vq9G-wRogeZzGdtWc3ciWOqi82VfC5",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (9)",
+"id": "1u2mDXUPHCYaQ6y7grK3eQaYVDhKqN_pl",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (10)",
+"id": "1ovd4HQfUP-af2ER41ZbN7yBlDmrq4P7C",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (11)",
+"id": "1ojLw__50GLKpxPMuE8jzRYUXTrE4yhNl",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (12)",
+"id": "1jwuHL3mFrN4t9q1oinzcjlmPkJkbU2cE",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (13)",
+"id": "1ef6_xAktQ1Dfrc_IawKfh-k6N-5fZx0k",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (14)",
+"id": "1cs3C7iJsq3sZVZjzzhtoInRzb4zcOo35",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (15)",
+"id": "1YRwWtIEwT0_D3tmP4y5xF84MbW83s-yM",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (16)",
+"id": "1Ukk7IhzSLJRcXmxlQ0-idjKciPSTh8Vk",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (17)",
+"id": "1Rvk5xEGxPzFKOaROnSAXf7pQwUghi1Jx",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (18)",
+"id": "1H0ONd9jegfQsLzm3mkDin7WqY9PxRsRy",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (19)",
+"id": "1EvJd_vgxlsGySMkI-bORvz1wJNtjrSmB",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (20)",
+"id": "19gt8v2i7vs1rju46f3eRNX5RwehEdqxC",
+"k": "docx"
+},
+{
+"t": "نسخة الخطة الأسبوعية – الأسبوع الثالث عشر",
+"id": "1bNBe6RFGePDR8_hFOfKSyGIiI5YdcFGl",
+"k": "docx"
+},
+{
+"t": "الأسبوع الثاني – كفايات لغوية ٢",
+"id": "1Rm6CMMUf_z7lN6gPqouKwk2YDbzzUaHs",
+"k": "docx"
+}
+],
+"tests": [
+{
+"t": "تحليل أثر تنويع الاستراتيجيات (1)",
+"id": "1zhJJ9ElXVyV0lgQfBoStv3Gt6mbj4SuI",
+"k": "pdf"
+},
+{
+"t": "تقرير قياس الأثر (1)",
+"id": "1zEt7KnxJtDqwtwCtpuWXYynZFkawv3gu",
+"k": "pdf"
+},
+{
+"t": "جدول تشخيص الطالبات",
+"id": "1tL0PrRSnRzmTILTvx3l47jyu-aJRVCx8",
+"k": "pdf"
+},
+{
+"t": "تقرير تنوع أساليب التقويم (1)",
+"id": "1ccX_jkZx-SbpzrI4lSCqTvPyWeS6Y5tB",
+"k": "pdf"
+},
+{
+"t": "تقرير تنوع أساليب التقويم (2)",
+"id": "1YfMVk6QR6xEAfjCpVu3RZnurgrs2irgC",
+"k": "pdf"
+},
+{
+"t": "تقرير تشخيص الفجوات التعليمية (1)",
+"id": "1WEGHn4YWHGIO6C5cP3BysP7gea1hxmfH",
+"k": "pdf"
+},
+{
+"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (1)",
+"id": "1QofK-Gr4_av_UDpMZiGiqBfhy4DqA0qg",
+"k": "pdf"
+},
+{
+"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (2)",
+"id": "1L1OFg9tSzj-WGv-B4uq_Au-IVI1t8Mxs",
+"k": "pdf"
+},
+{
+"t": "تحليل أثر تنويع الاستراتيجيات (2)",
+"id": "1HNykpRRd6NWJmA5gKEQmL7Iu3cKOWOiW",
+"k": "pdf"
+},
+{
+"t": "تحليل نتائج الاختبار التشخيصي القبلي",
+"id": "1FOz5VJsrdjyAwjZ-tdPmOP4-qs9O_FXx",
+"k": "pdf"
+},
+{
+"t": "تقرير تنوع أساليب التقويم (3)",
+"id": "19J0EFJNCMtfm-XfX4L6jVe1qrnGYox9X",
+"k": "pdf"
+},
+{
+"t": "كشف رصد الدرجات (1)",
+"id": "1zeX1ScFNjdjY_NwpJs92eKFnddPANK9_",
+"k": "pdf"
+},
+{
+"t": "نموذج اختبار",
+"id": "1nhFCSf3j17vZZ19XzoPmkxIU_RvOYgep",
+"k": "pdf"
+},
+{
+"t": "تقرير قياس الأثر (2)",
+"id": "1lazd-I9QhgKqvleQPTqNpVW82DDo2VqX",
+"k": "pdf"
+},
+{
+"t": "تقرير قياس الأثر (3)",
+"id": "1ghViXDlvFxTaDVw7NFcC1LRPUnbi5GsC",
+"k": "docx"
+},
+{
+"t": "كشف رصد الدرجات (2)",
+"id": "1eMPclGJBuxZUehCPCBJ5BkRgFh3COcYU",
+"k": "pdf"
+},
+{
+"t": "تقرير تشخيص الفجوات التعليمية (2)",
+"id": "1bZBzpbfvPrhdzfBnxAMt9V7r9ScxWScL",
+"k": "pdf"
+},
+{
+"t": "تحليل النتائج بالرسوم البيانية",
+"id": "1C4hjJtneyyAy7E2zcJnGKCCg5hLgSfkN",
+"k": "pdf"
+},
+{
+"t": "كشف رصد الدرجات (3)",
+"id": "18lnSkwOxluu_LmueUgl2Y4IUGqnFDy93",
+"k": "pdf"
+}
+],
+"curr": [
+{
+"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (1)",
+"id": "1yYRd1cyIvewetYVSaM5Qa95r8ClPCftf",
+"k": "pdf"
+},
+{
+"t": "تقرير التغذية الراجعة",
+"id": "1vkcuo8hYA-6bP1keFVZCBLK5Jbb5Er4h",
+"k": "pdf"
+},
+{
+"t": "الجدول الزمني للتغذية الراجعة (1)",
+"id": "1ro3cT3Ur6FLl5vnP08dIzWJxTWIA889A",
+"k": "pdf"
+},
+{
+"t": "تقرير إعداد وتنفيذ خطة التعلم",
+"id": "1pF_-gJa89Pb0Sqt21QYp1IXsDHv-CxmR",
+"k": "pdf"
+},
+{
+"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (2)",
+"id": "1fPj587OxaJw1scckqN7gI7VARnZLM2Dv",
+"k": "pdf"
+},
+{
+"t": "تقرير البرامج الرقمية",
+"id": "1eYc6lbwBoedi9dqdGjAoQzSPFszTi0N0",
+"k": "pdf"
+},
+{
+"t": "تقرير البرامج الرقمية العلاجية (1)",
+"id": "1cZx6RiALd2f9QOcCchICxvwO97vC-2u-",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (1)",
+"id": "1SjO7mPfMi2zkaEQe4WCSQObdAJrqyrme",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ مبادرة تعليمية",
+"id": "1SURnkGF45-0-yFthazYLJZTJhBATm8fU",
+"k": "pdf"
+},
+{
+"t": "الجدول الزمني للتغذية الراجعة (2)",
+"id": "1STlGhu-p7VXN0tl52PmY8tFgFqaig83t",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (2)",
+"id": "1PH-MAwA0H6jz53thS-JNGjDvgbkrnlwZ",
+"k": "docx"
+},
+{
+"t": "تقرير البرامج الرقمية العلاجية (2)",
+"id": "1GuuYT1XUub5v-eRWK6w71266li_epM9O",
+"k": "pdf"
+},
+{
+"t": "تقرير البرامج الرقمية العلاجية (3)",
+"id": "1E5adhPxzaC_Y3qv5eaGzue6Ik1si9d4t",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (3)",
+"id": "1Af9HhYrmTo2OqG9EkK2IPG5hskKgBuJu",
+"k": "pdf"
+},
+{
+"t": "تقرير تهيئة البيئة التعليمية",
+"id": "1AUIGFrXmBjwTS0pFJUTcz3Ax0stGHS3T",
+"k": "pdf"
+},
+{
+"t": "خطة علاجية",
+"id": "16vTyny38Ak48uJI6KogD7EFV05_USGJM",
+"k": "pdf"
+},
+{
+"t": "تقرير متابعة أداء الطالبات",
+"id": "11Mr6gsKinK2rvAGYcrIiKbe1nQH1H8F8",
+"k": "pdf"
+},
+{
+"t": "تقرير نشاط صفي",
+"id": "1fg8qgiMBUIJ5nyv35QMtBSwKwQqGXqfW",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (4)",
+"id": "1SpNjdeQ3R5P6Npk5Zs9dwL6hjxWZ4ogH",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (5)",
+"id": "1JjXfSicAGhBZ_3wf6ct7E6TY3BhpUYJX",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (6)",
+"id": "10riD3wsbi_eR8AYDPXAPzbcbwcZy8Aqg",
+"k": "pdf"
+}
+],
+"extra": [
+{
+"t": "تقرير تهيئة بيئة المتعلمات للمشاركة في الأنشطة",
+"id": "1xVj0wpMOdqgp7237MZx0ODSazWOZA-2v",
+"k": "pdf"
+},
+{
+"t": "تقرير نشاط طلابي",
+"id": "1K0guLuBcNjciOLcZ8Rwr1PgrWzYo_r8R",
+"k": "pdf"
+}
+],
+"qudrat": [
+{
+"t": "تقرير تنفيذ حصة القدرات (1)",
+"id": "1uetlAcvwGVyZ953bfsd4t5yNjvfOADIZ",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (2)",
+"id": "1aRBjsd0s1-Kd6cJKKPSvhO_7g_QcxoUD",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (3)",
+"id": "1VvxYoq8tYclzFNNyzXcS_Ccp4EB7FN8q",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (4)",
+"id": "1U2FCckfCAmBKmxGvPVELNI1AX5UtWkiI",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (5)",
+"id": "1H0gdZHG6Cw4JWqY6iooZzXnFgZcabdOv",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (6)",
+"id": "1Awy2pvmzY6Spl845btFrDvcY5Rln-Rxk",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (7)",
+"id": "11Bz87dVpVM6UtYab-QgYXamW8F44qP6N",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (8)",
+"id": "115A2kBzZmi5Vi59IHACej5d0lg2XwBLs",
+"k": "pdf"
+},
+{
+"t": "تقرير الأسبوع الثاني للقدرات (المفردة الشاذة)",
+"id": "1QmMM33nMlXFIjnyr5yjpATWhWa8n05QQ",
+"k": "pdf"
+}
+],
+"enrich": [
+{
+"t": "خطة إثرائية (1)",
+"id": "1pbmtCRxEEnMRhug3yy3RXQbUih1B4fdf",
+"k": "pdf"
+},
+{
+"t": "شواهد الحصة الإثرائية (1)",
+"id": "1lCbIAyLmLhaI_dxCyqO3zh1Bz3lMvB6u",
+"k": "pdf"
+},
+{
+"t": "شواهد الحصة الإثرائية (2)",
+"id": "1X0Rkrxj0s6TEiiYFMtaCeD2HCCd3QeLj",
+"k": "pdf"
+},
+{
+"t": "خطة إثرائية (2)",
+"id": "1NOAw-9vkD-9cA5ZzFZlSh2y-oB9YTcJo",
+"k": "pdf"
+},
+{
+"t": "شواهد الحصة الإثرائية (3)",
+"id": "187ARD5jpOT3VatwgBNMfV-AcSoFCs4RB",
+"k": "pdf"
+},
+{
+"t": "خطة إثرائية (3)",
+"id": "10MaPgGG_7aC8u6HoHdkPbZd92xm9eo57",
+"k": "pdf"
+}
+],
+"growth": [
+{
+"t": "تقرير جلسات مجتمعات التعلم المهنية (1)",
+"id": "1oKjHFznQbuTVpp_5c5jmWMsQPrrnce5I",
+"k": "pdf"
+},
+{
+"t": "تقرير جلسات مجتمعات التعلم المهنية (2)",
+"id": "1Yjt3s5EMO5zB9HuTx3rraPHKyZpwxCjk",
+"k": "pdf"
+},
+{
+"t": "تقرير التفاعل مع مجتمع التعلم المهني",
+"id": "1lyNQXRobjqcNgSIxhhleXuLHV4R-DvD3",
+"k": "pdf"
+},
+{
+"t": "استمارة متابعة",
+"id": "1kHwii3LcWo1Vq7dOO7Ob73wgSBp3YK_o",
+"k": "pdf"
+},
+{
+"t": "شهادة حضور: تعزيز المهارات الأساسية في اللغة العربية المستهدفة في PISA (9 ساعات)",
+"id": "1qBHTnx50imKc26oBqb4iiTEJZm9k7X6e",
+"k": "img"
+},
+{
+"t": "شهادة حضور: مهارات التحدث والقراءة (6 ساعات)",
+"id": "1LOh-NUqZvJ7BEsY4mhaYKTPGSAXm2b5j",
+"k": "img"
+},
+{
+"t": "شهادة حضور: برنامج تدريبي – المعهد الوطني للتطوير المهني التعليمي",
+"id": "1go2_opGaTRxI-GmRnKAEisQVrvpvGBun",
+"k": "img"
+},
+{
+"t": "شهادة حضور: التقويم من أجل التعلم (6 ساعات)",
+"id": "1wcSvGhiWot8UOUfe5kjZtpEPnYH1uNei",
+"k": "img"
+}
+],
+"visits": [
+{
+"t": "استمارة الزيارات التبادلية (1)",
+"id": "1o8-1BcHr-9-fbTsYBTVx5oY9xQk-tgOk",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارات التبادلية (2)",
+"id": "1ZArgRoqBvBwN_2f8hXrroAqf-g-26FEm",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارات التبادلية (3)",
+"id": "1XBNfAvYkTVbFILYmU3Z4XqNLtLf1R7aY",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (1)",
+"id": "1NOPB1K9IIAO_QAZTojdHo0JLLtisZET8",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (2)",
+"id": "1nSMItLwz6_SUSywvjmWeNFqIz6Ls-X9s",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (3)",
+"id": "1aXKDaKrkIDFR5rJIFJErmFhfc60yDtUU",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (4)",
+"id": "1YN4G_RFxMt3-YzLL4a5rkwJGIEKWyTmc",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (5)",
+"id": "1P1WZ8hoAtsybtIGZaj_QVMU7gi2_2Cvx",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (6)",
+"id": "1GJmjSRkwd2XktsoQxQ7VHl4IYtOrqaFO",
+"k": "pdf"
+}
+],
+"skills": [
+{
+"t": "مهارات مادة الكفايات اللغوية (1)",
+"id": "1lEvkssOtzm7p-xNjY7z8Rl_cyQ_d_q9L",
+"k": "pdf"
+},
+{
+"t": "مصفوفة نواتج التعلم المستهدفة (1)",
+"id": "1kBvX36T5wY_IIDNjzU2PlkP1e5TanmCC",
+"k": "pdf"
+},
+{
+"t": "مصفوفة نواتج التعلم المستهدفة (2)",
+"id": "1k0T-h0dII1xeZubwN_AZMpQln955CX6n",
+"k": "pdf"
+},
+{
+"t": "مهارات مادة الكفايات اللغوية (2)",
+"id": "1Sv1jibT6QIMWoNjdSFXeKP9T1b4w2P7h",
+"k": "docx"
+}
+],
+"students": [
+{
+"t": "تقرير المشاريع الطلابية",
+"id": "1MJUeWLjFBULnAodVcaODaDbEqGvP41iV",
+"k": "pdf"
+},
+{
+"t": "تقرير متابعة واجبات الطالبات",
+"id": "1KUDSHq4Cz0cFIFzNpfD_Ueh_zIr85FCc",
+"k": "pdf"
+},
+{
+"t": "تقرير المشاريع الرقمية للطالبات",
+"id": "1Ijus9ZlIibfpsMt6qEI0fGsg8Q99Lz3b",
+"k": "pdf"
+},
+{
+"t": "تقرير البحوث الرقمية للطالبات",
+"id": "1u_aKqc0kWe8qUSMNAnct-Z6FhKkRJOAW",
+"k": "pdf"
+}
+],
+"waiting": [
+{
+"t": "تقرير تنفيذ حصة انتظار",
+"id": "17Isqf8xTkEm_H2wJi4DA5alMHd_rVjNR",
+"k": "pdf"
+},
+{
+"t": "تقرير حصة الاحتياط",
+"id": "1FJu-qFlwc4Ry2LlMKTzYKZf8tRSqAd7v",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة انتظار ٣",
+"id": "13Vlb9-yvh3IzsQD5kFTdKCe5fUyZBMli",
+"k": "docx"
+}
+],
+"dist": [
+{
+"t": "توزيع منهج الكفايات اللغوية ٢",
+"id": "11fG9dVAjLmMEjZNBUm2RiKfsA00lxDhr",
+"k": "pdf"
+},
+{
+"t": "توزيع المنهج",
+"id": "1ytR3_tS1JuOG3Qhxy847zJSzv_E6Q1gH",
+"k": "pdf"
+}
+],
+"knowledge": [
+{
+"t": "بحث إجرائي: مشكلة المدود والهمزات في الإملاء لدى طالبات الصف الثاني الثانوي",
+"id": "1LYXFzkjglScytfeCpV359pmch-coJssQ",
+"k": "docx"
+},
+{
+"t": "خطة البحث الإجرائي",
+"id": "12UqbyfCNsyp1YheLnrFhl6wkh0O1DPz5",
+"k": "docx"
+}
+],
+"vision": [
+{
+"t": "رؤية ورسالة مدارس العصر النموذجية",
+"id": "1_vS8XT3B28YABdjoCd8_QyQJRQeYqpOt",
+"k": "pdf"
+}
+],
+"cv": [
+{
+"t": "السيرة الذاتية",
+"id": "1qRzRUAUoPd9iVLG22IcoOutjOSQzUDYc",
+"k": "pdf"
+},
+{
+"t": "السيرة الذاتية التفصيلية",
+"id": "1r1jCeoYC4nGQmxFCjZRzlyIdCsZHyPJy",
+"k": "pdf"
+}
+],
+"schedule": [
+{
+"t": "جدول الحصص",
+"id": "1fUtc86lnwJUHyRfVzGYaN0qetGhuT4gH",
+"k": "pdf"
+}
+]
+}
