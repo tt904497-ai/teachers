@@ -7,7 +7,7 @@ const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* الأرقام العربية في كل النصوص العربية */
 function arabize(el){ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode()){ const v=n.nodeValue; if(/\d/.test(v)&&(/[\u0600-\u06FF]/.test(v)||!/[A-Za-z]/.test(v))) n.nodeValue=ar(v); } return el; }
 /* تمييز العدد: ٣ شواهد، ١١ شاهدًا، ١٠٠ شاهد */
-const FORMS={ev:['شاهد واحد','شاهدان','شواهد','شاهدًا','شاهد'],sub:['بند فرعي واحد','بندان فرعيان','بنود فرعية','بندًا فرعيًا','بند فرعي'],it:['بند واحد','بندان','بنود','بندًا','بند']};
+const FORMS={ev:['شاهد واحد','شاهدان','شواهد','شاهدًا','شاهد'],sub:['بند فرعي واحد','بندان فرعيان','بنود فرعية','بندًا فرعيًا','بند فرعي'],pg:['صفحة واحدة','صفحتان','صفحات','صفحة','صفحة'],it:['بند واحد','بندان','بنود','بندًا','بند']};
 const count=(n,k='ev')=>{ const f=FORMS[k]; if(n===1) return f[0]; if(n===2) return f[1]; const m=n%100; return ar(n)+' '+(m>=3&&m<=10?f[2]:m>=11&&m<=99?f[3]:f[4]); };
 const SVG={x:'<path d="M5 5l14 14M19 5 5 19"/>',next:'<path d="m14 6-6 6 6 6"/>',prev:'<path d="m10 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',open:'<path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/>',link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.300-1.300"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',print:'<path d="M7 9V4h10v5M7 17H4v-8h16v8h-3M7 14h10v6H7z"/>',play:'<rect x="3" y="4" width="18" height="12"/><path d="M12 16v4M8 20h8"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
@@ -20,9 +20,10 @@ let S=S0.map(s=>s.slice()), G=G0.map(g=>[g[0],g[1],g[2],g[3].slice()]), F=JSON.p
 const KIND={vid:'فيديو',canva:'عرض كانفا',pdf:'ملف PDF',docx:'مستند وورد',img:'صورة',xlsx:'جدول بيانات',pptx:'عرض تقديمي',folder:'مجلد',yt:'فيديو',link:'رابط',file:'ملف'};
 const sOf=k=>S.find(s=>s[0]===k)||[k,k,null,''], icon=k=>ICONS[(sOf(k)[3]||'').trim()]||ICONS['مستند'], gIcon=g=>ICONS[(g[2]||'').trim()]||ICONS['مجلد'];
 const local=u=>/^(https?:|\/)/.test(u)?u:C.base+u;
-const thumb=(f,w=480)=>f.th?local(f.th):f.src&&f.k==='img'?local(f.src):(f.src||['canva','folder','link'].includes(f.k))?'':f.k==='yt'?`https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w${w}`;
-const slug=f=>f.id||(f.src||f.u||f.t).replace(/^https?:\/\/www\.canva\.com\/design\//,'canva-').replace(/\/.*view.*$/,'').replace(/[^\w-]+/g,'-');
+const thumb=(f,w=480)=>f.th&&w>640&&(f.pg||f.k==='img'&&f.src)?local(f.pg?f.p+'-1.webp':f.src):f.th?local(f.th):f.src&&f.k==='img'?local(f.src):(f.src||['canva','folder','link'].includes(f.k))?'':f.k==='yt'?`https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w${w}`;
+const slug=f=>f.s||f.id||(f.src||f.u||f.t).replace(/^https?:\/\/www\.canva\.com\/design\//,'canva-').replace(/\/.*view.*$/,'').replace(/[^\w-]+/g,'-');
 const isNew=f=>f.at&&Date.now()-f.at<14*864e5;
+let Gall=G; const trim=()=>{ if(!C.hideEmpty) return; Gall=G; G=G.map(g=>[g[0],g[1],g[2],g[3].filter(k=>(F[k]||[]).length||TXT[k])]).filter(g=>g[3].length||(GF[g[0]]||[]).length); };
 const cnt=k=>(F[k]||[]).length, gCnt=g=>g[3].reduce((n,k)=>n+cnt(k),(GF[g[0]]||[]).length);
 let ALL=[];
 function index(){
@@ -49,13 +50,13 @@ const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 /* ===== الصفحة الرئيسية ===== */
 let letter=null;
 function home(){
-  const total=ALL.length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), certs=listOf('thanks');
+  const total=ALL.length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), th=listOf('thanks'), certs=th.length?th:C.certs?listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g):[], cT=th.length||!C.certs?'شهادات الشكر':C.certs.title;
   $('#main').innerHTML=`
   <section class="cover">
     <div class="who">
       <h1><span>${esc(C.first)}</span><small>${esc(C.rest)}</small></h1>
       <p class="role">${esc(C.role)} في ${esc(C.school)}</p>
-      <p class="say">${count(total)} ترسم ${esc(C.glyphName)}، وكل نقطة منها ملف ${DM?"تجريبي يُفتح بضغطة":"حقيقي من عمل العام الدراسي "+esc(C.year)}.</p>
+      <p class="say">${count(total)} ترسم ${esc(C.glyphName)}، وكل نقطة منها ملف ${DM?"تجريبي يُفتح بضغطة":C.say?esc(C.say):"حقيقي من عمل العام الدراسي "+esc(C.year)}.</p>
       <p class="acts"><a class="btn" href="#index" data-scroll="fihris">تصفّح البنود</a><button class="btn ghost" data-do="show">${ic('play')}ابدأ العرض</button></p>
     </div>
     <div class="glyph">
@@ -65,13 +66,13 @@ function home(){
   </section>
   <section class="fihris" id="fihris"><div class="in">
     <h2>الفهرس</h2><p class="lead">${count(G.length,'it')} وفق نموذج متابعة الأداء الوظيفي للمعلمات. اضغط على البند لعرض بنوده الفرعية.</p>
-    <ol>${G.map((g,i)=>{ const n=gCnt(g); return `<li><button aria-expanded="false" aria-controls="p-${g[0]}"><span class="no">${ar(i+1)}</span><span class="ti">${esc(g[1])}</span>${strip(n)}<span class="ct">${n?count(n):'بلا شواهد بعد'}</span>${ic('down')}</button>
+    <ol>${G.map((g,i)=>{ const n=gCnt(g); return `<li><button aria-expanded="false" aria-controls="p-${g[0]}"><span class="no">${ar(i+1)}</span><span class="ti">${esc(g[1])}</span>${n||!g[3].some(k=>TXT[k])?strip(n):'<span></span>'}<span class="ct">${n?count(n):g[3].some(k=>TXT[k])?'محتوى نصي':'بلا شواهد بعد'}</span>${ic('down')}</button>
       <div class="pn" id="p-${g[0]}"><div><ul>${g[3].map(k=>`<li><a href="#${k}"><span class="ico">${icon(k)}</span><span>${esc(sOf(k)[1])}</span><small>${cnt(k)?ar(cnt(k)):TXT[k]?'نص':''}</small></a></li>`).join('')}</ul></div></div></li>`; }).join('')}</ol>
   </div></section>
-  ${certs.length?`<section class="certs"><div class="in"><div class="list"><h2>شهادات الشكر</h2><ul>${certs.map((a,i)=>`<li><button data-c="${i}" aria-pressed="${!i}">${esc(a.f.t.replace(/^(شكر وتقدير|خطاب شكر|شهادة شكر)\s*[–-]\s*/,''))}</button></li>`).join('')}</ul></div>
-    <a class="frame" href="#thanks/${esc(slug(certs[0].f))}">${pic(certs[0])}</a></div></section>`:''}
-  ${picks.length?`<section class="shelf"><div class="in"><h2>أعمال بارزة</h2><p class="lead">إنتاج المعلمة المعرفي وملفات إنجاز طالباتها.</p></div><div class="row">${picks.map(a=>`<a href="#${a.k}/${esc(slug(a.f))}">${cover(a,{w:600})}<b>${esc(a.f.t)}</b></a>`).join('')}</div></section>`:''}
-  <section class="bio"><div class="in"><div class="vis">${visHTML()}</div><div class="cvx"><h2>السيرة الذاتية</h2>${TXT.cv||''}<p class="acts">${listOf('cv').map(a=>`<a class="lnk" href="#cv/${esc(slug(a.f))}">${esc(a.f.t)}</a>`).join('')}</p></div></div></section>`;
+  ${certs.length?`<section class="certs"><div class="in"><div class="list"><h2>${esc(cT)}</h2><ul>${certs.map((a,i)=>`<li><button data-c="${i}" aria-pressed="${!i}">${esc(a.f.t.replace(/^(شكر وتقدير|خطاب شكر|شهادة شكر)\s*[–-]\s*/,''))}</button></li>`).join('')}</ul></div>
+    <a class="frame" href="#${certs[0].k}/${esc(slug(certs[0].f))}">${pic(certs[0])}</a></div></section>`:''}
+  ${picks.length?`<section class="shelf"><div class="in"><h2>أعمال بارزة</h2><p class="lead">${esc(C.shelfLead||'إنتاج المعلمة المعرفي وملفات إنجاز طالباتها.')}</p></div><div class="row">${picks.map(a=>`<a href="#${a.k}/${esc(slug(a.f))}">${cover(a,{w:600})}<b>${esc(a.f.t)}</b></a>`).join('')}</div></section>`:''}
+  <section class="bio"><div class="in"><div class="vis">${visHTML()}</div><div class="cvx"><h2>${esc(C.cvTitle||'السيرة الذاتية')}</h2>${TXT.cv||''}<p class="acts">${listOf('cv').map(a=>`<a class="lnk" href="#cv/${esc(slug(a.f))}">${esc(a.f.t)}</a>`).join('')}</p></div></div></section>`;
   arabize($('#main'));
   fit(); if(letter) letter.stop();
   letter=new Letter($('#letter'),{onHover:caption,onOpen:openA}); caption(null);
@@ -79,7 +80,7 @@ function home(){
   /* الفهرس */
   $$('.fihris ol>li>button').forEach(b=>b.onclick=()=>{ const o=b.getAttribute('aria-expanded')==='true'; $$('.fihris ol>li>button[aria-expanded=true]').forEach(x=>x!==b&&x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded',String(!o)); });
   /* الشهادات */
-  const fr=$('.certs .frame'); $$('.certs button').forEach(b=>b.onclick=()=>{ const a=certs[+b.dataset.c]; $$('.certs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); fr.href='#thanks/'+slug(a.f); fr.innerHTML=pic(a); arabize(fr); });
+  const fr=$('.certs .frame'); $$('.certs button').forEach(b=>b.onclick=()=>{ const a=certs[+b.dataset.c]; $$('.certs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); fr.href='#'+a.k+'/'+slug(a.f); fr.innerHTML=pic(a); arabize(fr); });
   $$('.seg [data-mode]').forEach(b=>b.onclick=()=>{ $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); letter.pick(-1); letter.to(b.dataset.mode); caption(null); });
 }
 /* الاسم الطويل يصغر حتى يسع سطرًا واحدًا */
@@ -91,7 +92,7 @@ function caption(a){ const c=$('#cap'); if(!c) return; const touch=matchMedia('(
 
 /* ===== صفحة البند ===== */
 const band=(k,gi,sub)=>`<header class="band"><div class="in">${sub?`<a class="up" href="#${G[gi][0]}">${ar(gi+1)}. ${esc(G[gi][1])}</a>`:`<a class="up" href="#home">الفهرس</a>`}
-  <h1>${esc(titleOf(k))}</h1><div class="meta"><span>${(n=>n?count(n):sub?(TXT[k]?'محتوى نصي':'بلا شواهد بعد'):'بلا شواهد بعد')(sub?cnt(k):gCnt(G[gi]))}${sub?'':' في '+count(G[gi][3].length,'sub')}</span>
+  <h1>${esc(titleOf(k))}</h1><div class="meta"><span>${(n=>n?count(n):(sub?TXT[k]:G[gi][3].some(x=>TXT[x]))?'محتوى نصي':'بلا شواهد بعد')(sub?cnt(k):gCnt(G[gi]))}${sub?'':' في '+count(G[gi][3].length,'sub')}</span>
   <button data-qr="${k}">${ic('qr')}باركود البند</button><button data-share="${k}">${ic('link')}نسخ الرابط</button></div></div></header>`;
 function group(gi){ const g=G[gi];
   $('#main').innerHTML=band(g[0],gi,false)+`<div class="in subs">${g[3].map(k=>{ const l=listOf(k); return `<a class="sb${l.length?'':' no'}" href="#${k}"><span class="ico">${icon(k)}</span><span class="tx"><b>${esc(sOf(k)[1])}</b><small>${l.length?count(l.length):TXT[k]?'محتوى نصي':'بلا شواهد بعد'}</small></span><span class="pk">${light(l).slice(0,3).map(a=>cover(a,{w:300})).join('')}</span></a>`; }).join('')}</div>`
@@ -114,16 +115,17 @@ function leaf(k){ const gi=giOf(k),g=G[gi],l=listOf(k),L=G.flatMap(g=>g[3]),li=L
 /* ===== العارض ===== */
 const V=$('#view'); let cur=null, inside=false, page=null;
 function srcOf(f){ const E=encodeURIComponent(f.id||''), abs=f.src?new URL(local(f.src),location.href).href:'';
-  if(f.src) return [abs,f.k==='pdf'&&navigator.pdfViewerEnabled===false?`https://docs.google.com/viewer?embedded=true&url=${encodeURIComponent(abs)}`:abs,'فتح الملف'];
+  if(f.pg) return [abs,'','تنزيل الملف']; if(f.src) return [abs,f.k==='pdf'&&navigator.pdfViewerEnabled===false?`https://docs.google.com/viewer?embedded=true&url=${encodeURIComponent(abs)}`:abs,'فتح الملف'];
   if(f.k==='canva') return [f.u.replace('?embed',''),f.u,'فتح في كانفا']; if(f.k==='link') return [f.u,'','فتح الرابط'];
   if(f.k==='folder') return [`https://drive.google.com/drive/folders/${E}`,`https://drive.google.com/embeddedfolderview?id=${E}#grid`,'فتح المجلد'];
   if(f.k==='yt') return [`https://youtu.be/${E}`,`https://www.youtube.com/embed/${E}`,'فتح في يوتيوب'];
   return [`https://drive.google.com/file/d/${E}/view`,`https://drive.google.com/file/d/${E}/preview`,'فتح في درايف']; }
+const pagesHTML=f=>`<div class="pages" tabindex="0">${f.pg.map(([w,h],i)=>`<div style="aspect-ratio:${w}/${h}${w>h?'':';max-width:900px'}"><img alt="صفحة ${ar(i+1)}" loading="${i<2?'eager':'lazy'}" decoding="async" src="${esc(local(`${f.p}-${i+1}.webp`))}">${(f.ln||[]).filter(l=>l[0]===i).map(l=>`<a target="_blank" rel="noopener" aria-label="فتح الرابط" href="${esc(l[5])}" style="left:${l[1]}%;top:${l[2]}%;width:${l[3]}%;height:${l[4]}%"></a>`).join('')}</div>`).join('')}</div>`;
 function view(a){ cur=a; const l=listOf(a.k),i=l.indexOf(a),[u,p,lb]=srcOf(a.f);
   const hv=heavy(a.f);
-  V.innerHTML=`<div class="stage">${a.f.d?`<div class="sheet ${DM.land(a.f)?'ld':''}">${DM.doc(a)}</div>`:hv?`<div class="hv"><i></i><h3>${esc(ar(a.f.n))}</h3><p>حجم هذا الملف أكبر من حد المعاينة في درايف، ويُفتح كاملًا بعد تنزيله.</p><p class="acts"><a class="btn" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(a.f.id)}" target="_blank" rel="noopener">${ic('dl')}تنزيل الملف</a>${a.f.big?'':`<button class="btn ghost" data-v="try">جرّب المعاينة</button>`}</p></div>`:a.f.k==='img'&&a.f.src?`<img alt="${esc(a.f.t)}" src="${esc(p)}">`:p?`<p class="wait">يفتح الملف الآن…</p><iframe title="${esc(a.f.n)}" src="${esc(p)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${lb}</a>`}</div>
-  <div class="side"><button class="cl" data-v="x" aria-label="إغلاق">${ic('x')}</button><p class="up">${numOf(a.k)} ${esc(titleOf(a.k))}</p><h2 id="vT">${esc(a.f.n)}</h2><p class="kd">${KIND[a.f.k]||'ملف'}</p>
-  <div class="tools">${a.f.d?'':`<a target="_blank" rel="noopener" href="${esc(u)}">${ic('open')}<span>${lb}</span></a>`}<button data-v="link">${ic('link')}<span>نسخ الرابط</span></button><button data-v="qr">${ic('qr')}<span>باركود الشاهد</span></button></div>
+  V.innerHTML=`<div class="stage">${a.f.d?`<div class="sheet ${DM.land(a.f)?'ld':''}">${DM.doc(a)}</div>`:hv?`<div class="hv"><i></i><h3>${esc(ar(a.f.n))}</h3><p>حجم هذا الملف أكبر من حد المعاينة في درايف، ويُفتح كاملًا بعد تنزيله.</p><p class="acts"><a class="btn" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(a.f.id)}" target="_blank" rel="noopener">${ic('dl')}تنزيل الملف</a>${a.f.big?'':`<button class="btn ghost" data-v="try">جرّب المعاينة</button>`}</p></div>`:a.f.pg?pagesHTML(a.f):a.f.k==='vid'&&a.f.src?`<video controls playsinline preload="metadata" poster="${esc(local(a.f.th))}" src="${esc(p)}"></video>`:a.f.k==='img'&&a.f.src?`<img alt="${esc(a.f.t)}" src="${esc(p)}">`:p?`<p class="wait">يفتح الملف الآن…</p><iframe title="${esc(a.f.n)}" src="${esc(p)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${lb}</a>`}</div>
+  <div class="side"><button class="cl" data-v="x" aria-label="إغلاق">${ic('x')}</button><p class="up">${numOf(a.k)} ${esc(titleOf(a.k))}</p><h2 id="vT">${esc(a.f.n)}</h2><p class="kd">${KIND[a.f.k]||'ملف'}${a.f.pg&&a.f.pg.length>1?`، ${count(a.f.pg.length,'pg')}`:''}</p>${a.f.note?`<p class="nt">${esc(a.f.note)}</p>`:''}
+  <div class="tools">${a.f.d?'':`<a target="_blank" rel="noopener" href="${esc(u)}">${ic(a.f.pg?'dl':'open')}<span>${lb}</span></a>`}<button data-v="link">${ic('link')}<span>نسخ الرابط</span></button><button data-v="qr">${ic('qr')}<span>باركود الشاهد</span></button></div>
   <div class="nav"><button data-v="p" ${i?'':'disabled'} aria-label="الشاهد السابق">${ic('prev')}</button><span>${ar(i+1)} من ${ar(l.length)}</span><button data-v="n" ${i<l.length-1?'':'disabled'} aria-label="الشاهد التالي">${ic('next')}</button></div></div>`;
   arabize($('.side',V)); if(a.f.d) arabize($('.sheet',V)); const fr=$('iframe',V); if(fr) fr.onload=()=>{ const w=$('.wait',V); if(w) w.remove(); };
   if(!V.open) V.showModal(); $('.cl',V).focus({preventScroll:true}); }
@@ -185,7 +187,7 @@ async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الط
 const jsonp=url=>new Promise((res,rej)=>{ const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{done();rej('timeout')},25000),done=()=>{clearTimeout(t);delete window[cb];s.remove()}; window[cb]=d=>{done();res(d)}; s.onerror=()=>{done();rej('net')}; s.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.head.append(s); });
 const mk=(m,n)=>/pdf/.test(m)?'pdf':/^image\//.test(m)?'img':/^video\//.test(m)?'vid':/presentation|powerpoint/.test(m)?'pptx':/spreadsheet|excel/.test(m)?'xlsx':/document|word/.test(m)?'docx':({pdf:'pdf',ppt:'pptx',pptx:'pptx',doc:'docx',docx:'docx',xls:'xlsx',xlsx:'xlsx'})[(n.split('.').pop()||'').toLowerCase()]||'file';
 const dFile=f=>({id:f.id,t:String(f.name).replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/_/g,' ').trim(),k:mk(f.mime||'',String(f.name)),at:f.t});
-function drive(d){ if(!d||!d.ok) return false; const sig=JSON.stringify([S,G,ALL.length]), HID=/^\s*مخفي\s*[-–:_]?\s*/, hg=new Set(), hs=new Set();
+function drive(d){ if(!d||!d.ok) return false; const sig=JSON.stringify([S,G,ALL.length]); if(C.hideEmpty) G=Gall; const HID=/^\s*مخفي\s*[-–:_]?\s*/, hg=new Set(), hs=new Set();
   const join=(a,b)=>{ const have=new Set((a||[]).map(f=>f.id)); return (a||[]).concat(b.filter(f=>!have.has(f.id))); };
   (d.groups||[]).forEach(x=>{ let nm=String(x.name); const hid=HID.test(nm); nm=nm.replace(HID,''); const m=nm.match(/^\s*(\d+)\s*[-–.)_]?\s*(.*)$/); let gi=m?+m[1]-1:-1; const t=(m?m[2]:nm).trim();
     if(!(gi>=0&&gi<G.length&&G[gi][0].startsWith('g'))){ G.push(['dg'+x.id,t||nm,'مجلد',[]]); gi=G.length-1; } else if(t) G[gi][1]=t; const g=G[gi]; if(hid){ hg.add(g[0]); return; }
@@ -193,7 +195,7 @@ function drive(d){ if(!d||!d.ok) return false; const sig=JSON.stringify([S,G,ALL
     const base=g[3].slice(); (x.subs||[]).forEach(y=>{ let sn=String(y.name); const sh=HID.test(sn); sn=sn.replace(HID,''); const q=sn.match(/^\s*(\d+)\s*[.\-_]\s*(\d+)\s*[-–.)]?\s*(.*)$/),st=(q?q[3]:sn).trim(); let key=q&&+q[2]>=1?base[+q[2]-1]:null;
       if(!key){ key='d'+y.id; if(!S.some(s=>s[0]===key)){ S.push([key,st||sn,null,'مستند']); g[3].push(key); } } else if(st) sOf(key)[1]=st; if(sh){ hs.add(key); return; }
       F[key]=join(F[key],(y.files||[]).map(dFile).concat((y.folders||[]).map(f=>({id:f.id,t:f.name,k:'folder'})))); }); });
-  G.forEach(g=>g[3]=g[3].filter(k=>!hs.has(k))); G=G.filter(g=>!hg.has(g[0])); index(); return sig!==JSON.stringify([S,G,ALL.length]); }
+  G.forEach(g=>g[3]=g[3].filter(k=>!hs.has(k))); G=G.filter(g=>!hg.has(g[0])); trim(); index(); return sig!==JSON.stringify([S,G,ALL.length]); }
 
 /* ===== التوجيه ===== */
 function foot(){ $('#foot').innerHTML=`<div class="in"><div>${qrSVG(link(''))}</div><div><h2>الملف في جوالك</h2><p>امسح الباركود، أو أرسل الرابط لمن تريد أن يطّلع على الملف.</p><p class="acts"><button class="btn" data-share="">${ic('link')}نسخ رابط الملف</button><button class="btn ghost" data-do="print">${ic('print')}نسخة للطباعة</button></p></div><dl><div><dt>المدرسة</dt><dd>${esc(C.school)}</dd></div><div><dt>الإدارة</dt><dd>${esc(C.admin)}</dd></div><div><dt>مديرة المدرسة</dt><dd>${esc(C.principal)}</dd></div><div><dt>العام الدراسي</dt><dd>${esc(C.year)}</dd></div></dl></div>`; arabize($('#foot')); }
@@ -211,5 +213,5 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-do],[data
 document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$('dialog[open]'))){ e.preventDefault(); if(!Q.open) find(); return; }
   if(!W.hidden&&!V.open){ if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)&&!(e.target.dataset&&e.target.dataset.ev)){ e.preventDefault(); slide(si+1); } else if(['ArrowRight','PageUp'].includes(e.key)){ e.preventDefault(); slide(si-1); } else if(e.key==='Escape') endShow(); } });
 addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>40),{passive:true});
-if(DM) DM.boot(); index(); foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
+if(DM) DM.boot(); trim(); index(); foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
 if(C.script) jsonp(C.script).then(d=>{ const ck=cur&&cur.k+'/'+slug(cur.f), ch=drive(d); if(ck) cur=ALL.find(a=>a.k+'/'+slug(a.f)===ck)||cur; if(ch){ const y=scrollY,v=V.open; if(!v&&W.hidden) render(page); scrollTo(0,y); if(!v&&location.hash.includes('/')) route(); } }).catch(()=>{});

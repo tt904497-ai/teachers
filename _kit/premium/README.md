@@ -15,3 +15,9 @@
 - البناء: `python3 demo/build.py` ثم `python3 demo/art.py`، والناتج في `dsite/`.
 - رابط مخصص: `teachers/demo/#for/<الاسم>/<المادة>/<اللون>`؛ المواد: math arabic science english islamic social digital art kids، والألوان: nili zumurrud annab layl.
 - أشكال رموز المواد (`SHAPES`) والألوان (`THEME` وdemo.css) تصلح لمواقع المعلمات الحقيقية أيضًا.
+
+## شواهد محلية (local) – مثال: teachers/amal
+لما الملفات ما تكونش على درايف المعلمة (زي OneDrive الوزارة): الصفحات تتحول صور webp داخل مجلد الموقع، ومعاها PDF للتنزيل.
+- `local/spec.py`: كل شاهد: البند، العنوان، صفحاته، وأماكن التغطية (أسماء الطالبات، رقم الهوية) بنسب مئوية. `local/pub.py` يطلع `build/files` و`files.json`، و`local/data.py` يبني `data.json` (البنود + النصوص) و`structure.json` لفولدر الدرايف.
+- `config.json`: `data` مسار data.json، و`theme` (nili/zumurrud/annab/layl)، و`hideEmpty` يخفي البند الفارغ لحد ما المعلمة ترفع فيه، و`certs` و`shelfLead` و`cvTitle` و`say` للعناوين.
+- الملف الذي فيه تغطية ينزل PDF من الصور المغطاة، مش الأصل.
