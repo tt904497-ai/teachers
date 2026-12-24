@@ -18,13 +18,7 @@ img('prep','67','تقرير التحضير الأسبوعي على المنصة 
 e('waiting','63','استمارة تفعيل صفحة «قدراتي» في حصص الانتظار',P(63),pdf='src/63.pdf',links=True)
 img('waiting','62','تقرير حصة انتظار: تدريب على القدرات اللفظية','src/62.png')
 for n,i in enumerate(['1A1WGls2XUatUP9ZNakOuqn1FbSNZsvfp','1mpA1VaGu5tICKzjs_ARjMwX_t--dohSI','1-uU1ba9Q6Hm4_pqb9z47JQm7F2BJi4BV','15CLiiWoz8X3K-pbu0y2EWqEWk1-nTkfG','1hstSy0pwlweAdlsx1y9G7pmLrR9n911G']): dr('waiting',i,'سؤال القدرات على السبورة' if n==0 else 'حل الطالبات لسؤال القدرات','img')
-img('activities','57','تقرير حفل اليوم الوطني 96','src/57.jpg',g='اليوم الوطني 96')
-e('activities','59','بطاقة تنفيذ برنامج اليوم الوطني السعودي',P(59),g='اليوم الوطني 96',pdf='src/59.pdf')
-dr('activities','1W-ypeW7-5ogAnMwwIRqbGnGYnEs8mPzS','ملصق فعالية «نبض الوطن على يديك»','img','اليوم الوطني 96')
-for i in ['1V4f_ttTlYpk72llPNJZ4C0_yJvCb78H-','1PM-FMla8vwlfBZzKLrwQDrxpA8YcJ3xJ','1yOnriPqi0Hn1PMZco8jQfE_50t4q3UTx','10WQDNN0sQ1TK4o3n4mZYZXbYjJEguu4S','1YTfpeSQaj1edG7sL5XhHMZGXdP-kTf-l']: dr('activities',i,'ركن النقش الوطني','img','اليوم الوطني 96')
-dr('activities','1iQWAW0JhzLgNvF2aHOklhYhstJTvAykV','نشاط: لوّني خريطة وطنك','img','اليوم الوطني 96')
-dr('activities','1VS_b4GRdQWnAluQLuZvmTg20g1DbVK9i','عبارات الطالبات في حب الوطن','img','اليوم الوطني 96')
-e('activities','55','إذاعة أمن الوطن (4 ربيع الآخر 1448هـ)',P(55),g='الإذاعة المدرسية',pdf='src/55.pdf',links=True)
+e('activities','55','إذاعة أمن الوطن (4 ربيع الآخر 1448هـ)',P(55),pdf='src/55.pdf',links=True)
 # 3 المجتمع المهني
 e('plc','96','تقرير جلسة مجتمع التعلم المهني: استثمار الحصة الدراسية',P(96),pdf='src/96.pdf')
 e('visits','102','استمارة تبادل الزيارات الصفية: درس الوصف العلمي',P(102),pdf='src/102.pdf')
@@ -51,7 +45,7 @@ img('volunteer','91','شهادة عمل تطوعي (50 ساعة)','src/91.jpg',m
 for i,t in [('152','رسالة شكر وتقدير لولي الأمر'),('148','رسالة شكر على حل أنشطة المنصة'),('150','رسالة شكر على التميز في الأنشطة'),('147','رسالة متابعة مستوى الطالبة'),('142','سجل الرسائل المرسلة عبر منصة مدرستي')]: img('parents',i,t,f'src/{i}.jpg')
 e('parentlevels','4','نموذج تقرير تفاعل الطالبة الأسبوعي',P(4),mask={0:[[52,22.1,71.5,24.9]]})
 img('parentlevels','153','رسالة إرسال تقرير التفاعل إلى ولي الأمر','src/153.jpg',mask={0:[[63.8,21.0,87.0,27.6]]},col=(150,152,152))
-img('meeting','145','نموذج محضر اجتماع المعلمة مع ولية الأمر','src/145.jpg')
+img('meeting','145','محضر اجتماع المعلمة مع ولية الأمر','src/145.jpg')
 # 5 الاستراتيجيات
 e('strategies','71','استمارة تنفيذ استراتيجية التعلم المتمايز',P(71),pdf='src/71.pdf')
 for i,t in [('69','التواصل الإقناعي: قصة «الربيع جميل»'),('70','التواصل الإقناعي: مدينة المستقبل'),('3','المنظم التمهيدي: البطاقات التفاعلية'),('8','التعلم الجماعي: ورقة عمل الوصف العلمي والأدبي'),('22','قراءة الصورة: مجالات الوصف العلمي'),('18','الغلق الختامي: الرسوم التوضيحية')]: img('scenes',i,t,f'src/{i}.jpg')
@@ -104,3 +98,6 @@ Q=lambda k,*n:[f'old/pg/{k}-{x}.jpg' for x in n] if n else sorted(glob.glob(f'ol
 e('edugoals','oedu','الأهداف العامة للتعليم في المملكة العربية السعودية',Q('edu'),pdf='old/edu.pdf')
 e('subjgoals','osubj','الأهداف العامة لتدريس مواد اللغة العربية',Q('subj'),pdf='old/subj.pdf')
 e('charter','omith','ميثاق أخلاقيات مهنة التعليم',sorted(glob.glob('old/mith-fix-*.png')))
+
+# ملفات تظهر في أكثر من بند كما رتبتها المعلمة في الوان درايف (لا تُحسب مرتين)
+ALSO=[('dplans','66'),('dplans','52'),('dplans','60'),('dplans','61'),('dlesson','53'),('dlesson','64'),('dlesson','65'),('pweekly','77')]

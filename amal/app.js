@@ -31,6 +31,8 @@ function index(){
       list.forEach((f,i)=>{ f.n=c[K(f)]>1?`${f.t} (${n[K(f)]=(n[K(f)]||0)+1})`:f.t; ALL.push({gi,k,i,f}); }); };
     add(g[0],GF[g[0]]||[]); g[3].forEach(k=>add(k,F[k]||[])); });
 }
+/* x: ملف معروض في بند ثانٍ أيضًا، فلا يُحسب مرتين */
+const uniq=()=>ALL.filter(a=>!a.f.x);
 const light=l=>[...l.filter(a=>!a.f.big),...l.filter(a=>a.f.big)];
 const listOf=k=>ALL.filter(a=>a.k===k);
 const titleOf=k=>{ const g=G.find(g=>g[0]===k); return g?g[1]:sOf(k)[1]; };
@@ -50,7 +52,7 @@ const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 /* ===== الصفحة الرئيسية ===== */
 let letter=null; const NAME=C.hero==='name', Hero=NAME?Mosaic:Letter;
 function home(){
-  const total=ALL.length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), th=listOf('thanks'), certs=th.length?th:C.certs?listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g):[], cT=th.length||!C.certs?'شهادات الشكر':C.certs.title;
+  const total=uniq().length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), th=listOf('thanks'), certs=th.length?th:C.certs?listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g):[], cT=th.length||!C.certs?'شهادات الشكر':C.certs.title;
   $('#main').innerHTML=`
   ${NAME?nameCover(total):`<section class="cover">
     <div class="who">
@@ -76,7 +78,7 @@ function home(){
   arabize($('#main'));
   fit(); if(letter) letter.stop();
   const h=letter=new Hero($('#letter'),{onHover:NAME?namePop:caption,onOpen:openA}); NAME?namePop(null):caption(null);
-  h.ready().then(()=>{ h.set(ALL,G.length,!NAME||!home.seen); home.seen=1; });
+  h.ready().then(()=>{ h.set(uniq(),G.length,!NAME||!home.seen); home.seen=1; });
   /* الفهرس */
   $$('.fihris ol>li>button').forEach(b=>b.onclick=()=>{ const o=b.getAttribute('aria-expanded')==='true'; $$('.fihris ol>li>button[aria-expanded=true]').forEach(x=>x!==b&&x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded',String(!o)); });
   /* الشهادات */
@@ -149,7 +151,7 @@ function qr(h,title){ const D=$('#qrd'); D.innerHTML=`<button class="cl" data-q=
 const Q=$('#find');
 function find(){ Q.innerHTML=`<div class="bar">${'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'}<input type="text" inputmode="search" enterkeyhint="search" placeholder="ابحث في البنود والشواهد" aria-label="ابحث في البنود والشواهد" autocomplete="off"><button data-x aria-label="إغلاق">${ic('x')}</button></div><div class="res"></div>`; Q.showModal(); const inp=$('input',Q),res=$('.res',Q);
   const go=()=>{ const q=norm(inp.value),w=q.split(' ').filter(Boolean); if(!w.length){ res.innerHTML=`<p class="hint">جرّب: خطة علاجية، التوابع، شهادة، القدرات</p>`; return; }
-    const hit=t=>{ const n=norm(t); return w.every(x=>n.includes(x)); }; const it=[...G.map(g=>[g[0],g[1]]),...S.filter(s=>G.some(g=>g[3].includes(s[0])))].filter(s=>hit(s[1])).slice(0,8), ev=ALL.filter(a=>hit(a.f.n+' '+(a.f.g||'')+' '+titleOf(a.k)+' '+(KIND[a.f.k]||'')));
+    const hit=t=>{ const n=norm(t); return w.every(x=>n.includes(x)); }; const it=[...G.map(g=>[g[0],g[1]]),...S.filter(s=>G.some(g=>g[3].includes(s[0])))].filter(s=>hit(s[1])).slice(0,8), ev=uniq().filter(a=>hit(a.f.n+' '+(a.f.g||'')+' '+titleOf(a.k)+' '+(KIND[a.f.k]||'')));
     res.innerHTML=(it.length?`<h3>البنود</h3>${it.map(s=>`<a href="#${s[0]}"><b>${esc(s[1])}</b><small>${numOf(s[0])}</small></a>`).join('')}`:'')+(ev.length?`<h3>الشواهد (${ev.length})</h3>${ev.slice(0,60).map(a=>`<a href="#${a.k}/${esc(slug(a.f))}"><b>${esc(a.f.n)}</b><small>${esc(titleOf(a.k))}</small></a>`).join('')}`:'')||`<p class="hint">لا توجد نتيجة لـ«${esc(inp.value)}». جرّب كلمة أقصر.</p>`; arabize(res); res.scrollTop=0; };
   inp.oninput=go; go(); inp.focus(); }
 Q.addEventListener('click',e=>{ if(e.target===Q||e.target.closest('[data-x]')||e.target.closest('a')) Q.close(); });
@@ -170,7 +172,7 @@ function show(){ const doc=G.map((g,i)=>[g,i]).filter(([g,i])=>gCnt(g)&&g[0]!=='
   si=0; W.hidden=false; document.documentElement.classList.add('showing'); W.innerHTML=`<div class="deck"></div><div class="ctl"><button data-s="x">${ic('x')}<span>إنهاء العرض</span></button><div class="pg">${slides.map((_,i)=>`<button data-i="${i}" aria-label="شريحة ${ar(i+1)}"></button>`).join('')}</div><button data-s="p" aria-label="السابق">${ic('prev')}</button><button data-s="n" aria-label="التالي">${ic('next')}</button></div>`;
   const de=document.documentElement; if(de.requestFullscreen&&innerWidth>700) de.requestFullscreen().catch(()=>{}); slide(0); }
 function slide(i){ if(i<0||i>=slides.length) return; si=i; if(sl){ sl.stop(); sl=null; } const d=$('.deck',W); d.innerHTML=slides[i](); arabize(d); d.firstElementChild.classList.add('in-s'); $$('.pg button',W).forEach((b,j)=>b.setAttribute('aria-current',String(j===i))); $('[data-s=p]',W).disabled=!i; $('[data-s=n]',W).disabled=i===slides.length-1;
-  if(!i){ sl=new Hero($('#sl'),{passive:true}); sl.ready().then(()=>sl&&sl.set(ALL,G.length,true)); } }
+  if(!i){ sl=new Hero($('#sl'),{passive:true}); sl.ready().then(()=>sl&&sl.set(uniq(),G.length,true)); } }
 function endShow(){ if(W.hidden) return; W.hidden=true; W.innerHTML=''; if(sl){ sl.stop(); sl=null; } document.documentElement.classList.remove('showing'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
 W.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ev){ const [k,...r]=b.dataset.ev.split('/'); location.hash='#'+k+'/'+r.join('/'); } else if(b.dataset.i) slide(+b.dataset.i); else if(b.dataset.s==='x') endShow(); else slide(si+(b.dataset.s==='n'?1:-1)); });
 let tx=0; W.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}); W.addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>60) slide(si+(d>0?1:-1)); },{passive:true});
@@ -181,7 +183,7 @@ async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الط
   P.innerHTML=`<section class="p0"><canvas id="pl"></canvas><h1>${esc(C.first)} ${esc(C.rest)}</h1><p>${esc(C.role)}، ${esc(C.school)}</p><p>ملف الإنجاز للعام الدراسي ${esc(C.year)}</p><div class="pq">${qrSVG(link(''))}<span>الملف كاملًا</span></div></section>
   <section class="p1"><h2>بنود الملف وشواهده</h2>${G.map((g,i)=>`<div class="pg1"><div><h3>${ar(i+1)}. ${esc(g[1])}</h3><ul>${g[3].map(k=>`<li><span>${esc(sOf(k)[1])}</span><b>${cnt(k)?count(cnt(k)):TXT[k]?'نص':'—'}</b></li>`).join('')}</ul></div>${qrSVG(link(g[0]))}</div>`).join('')}
   <div class="sig"><p>المعلمة: ${esc(C.first)} ${esc(C.rest)}</p><p>مديرة المدرسة: ${esc(C.principal)}</p></div></section>`;
-  arabize(P); P.classList.add('prep'); const c=$('#pl'),l=new Hero(c,{passive:true,still:true}); await l.ready(); l.set(ALL,G.length); await new Promise(r=>setTimeout(r,250)); const im=new Image(); im.src=c.toDataURL(); await im.decode().catch(()=>{}); c.replaceWith(im); l.stop(); P.classList.remove('prep'); $('#toast').classList.remove('on'); window.print(); }
+  arabize(P); P.classList.add('prep'); const c=$('#pl'),l=new Hero(c,{passive:true,still:true}); await l.ready(); l.set(uniq(),G.length); await new Promise(r=>setTimeout(r,250)); const im=new Image(); im.src=c.toDataURL(); await im.decode().catch(()=>{}); c.replaceWith(im); l.stop(); P.classList.remove('prep'); $('#toast').classList.remove('on'); window.print(); }
 
 /* ===== ربط الدرايف ===== */
 const jsonp=url=>new Promise((res,rej)=>{ const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{done();rej('timeout')},25000),done=()=>{clearTimeout(t);delete window[cb];s.remove()}; window[cb]=d=>{done();res(d)}; s.onerror=()=>{done();rej('net')}; s.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.head.append(s); });

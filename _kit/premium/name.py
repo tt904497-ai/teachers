@@ -13,7 +13,7 @@ def outline(word,path='site/fonts/lalezar-arabic-400-normal.woff2'):
         tr=(k,0,0,-k,(x+p.x_offset)*k,-p.y_offset*k); n=o[g.codepoint]; assert n!='.notdef',word; gs[n].draw(TransformPen(pen,tr)); gs[n].draw(TransformPen(bp,tr)); x+=p.x_advance
     return dict(d=pen.getCommands(),b=[round(v) for v in bp.bounds])
 def sprite(F,files,out='site/mosaic.webp',w=96,h=128,cols=12):
-    L=[f for v in F.values() for f in v if f.get('th') and f.get('s') and not f.get('nc')]
+    L=[f for v in F.values() for f in v if f.get('th') and f.get('s') and not f.get('nc') and not f.get('x')]
     S=Image.new('RGB',(cols*w,math.ceil(len(L)/cols)*h),'white'); m={}
     for i,f in enumerate(L):
         im=ImageOps.fit(Image.open(os.path.join(files,f['th'])).convert('RGB'),(w,h),Image.LANCZOS,centering=(.5,.12)); S.paste(im,(i%cols*w,i//cols*h)); m[f['s']]=[i,round(ImageStat.Stat(im.convert('L')).mean[0])]
