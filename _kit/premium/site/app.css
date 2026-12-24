@@ -146,3 +146,4 @@ dialog{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}dialog
 @media(max-width:860px){.nmc{padding:72px var(--pad) 32px;gap:18px;min-height:0;justify-content:flex-start}.mz{flex:none;min-height:0;height:min(74vw,46svh);margin-inline:-8px}.nmc .who{display:block}.nmc .acts{margin-top:22px;flex-wrap:wrap}.sm canvas{height:36vh!important}[data-hero=name] .side h2{font-size:17px}[data-hero=name] .gh{font-size:27px}}
 [data-hero=name] #print .p0 img{background:var(--nili);padding:9mm 12mm;width:176mm}
 @media print{[data-hero=name] .p0 h1{font-family:Plex,sans-serif;font-weight:600;font-size:27pt}}
+[data-hero=name] .subs a.sb.no{font-family:Plex,sans-serif;font-size:inherit}
