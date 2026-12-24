@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إنجاز بلس</title>
-<meta name="claude:search" content="موقع خدمات إنجاز بلس لتجهيز ملفات المعلمات والمدارس: تحليل النتائج، سجلات المتابعة، الاختبارات، تقارير البرامج، ملفات الإنجاز، وعروض الدروس. تختار الزائرة الخدمة وتكتب تفاصيلها فتُفتح رسالة واتساب جاهزة. Services landing page for teacher files.">
+<meta name="claude:search" content="موقع خدمات إنجاز بلس لتجهيز ملفات المعلمات والمدارس: تحليل النتائج، سجلات المتابعة، الاختبارات، تقارير البرامج، ملفات الإنجاز، وعروض الدروس. تختار الزائرة الخدمة وتكتب تفاصيلها فتُفتح رسالة تيليجرام جاهزة. Services landing page for teacher files.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--tint:light-dark(#e6ebf8,#101b3d);--ink:light-dark(#101a36,#eef1fb);--soft:light-dark(#4d587a,#b0bada);--line:light-dark(#cfd6e8,#2f3e70);--band:#0b1f4b;--hot:#e0115f;--blue:light-dark(#2447a8,#8fabff)}
@@ -84,7 +84,7 @@ nav a:not(.btn){color:#fff;text-decoration:none;padding-block:10px}nav .btn{min-
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.ord{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
 label{display:grid;gap:5px;font-weight:500}form .w{grid-column:1/-1}
 input,select,textarea{font:inherit;width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.pre{background:var(--tint);border-radius:12px;padding:24px;align-self:end}.pre p{white-space:pre-wrap;margin-block:10px 20px}
+.pre{background:var(--tint);border-radius:12px;padding:24px;align-self:end}.pre #p{white-space:pre-wrap;margin-block:10px 20px}.pre .btn{margin-block-end:8px}
 .steps{color:var(--soft);margin-top:10px}
 @media(max-width:860px){.ord{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 details{border-bottom:1px solid var(--line);padding-block:6px}summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}details p{color:var(--soft);padding-bottom:14px;max-width:70ch}
@@ -92,13 +92,13 @@ footer{background:var(--hot);color:#fff;padding-block:28px}footer .wrap{display:
 </style>
 <section id="order"><div class="wrap ord"><div><h2>جهزي طلبك في دقيقة</h2><p class="steps">نراجع طلبك، ونتفق على السعر والموعد قبل أن نبدأ.</p>
 <form id="f"><label>الخدمة<select id="s"></select></label><label>المادة والصف<input id="c" placeholder="رياضيات، رابع ابتدائي"></label><label>موعد التسليم<input id="d" placeholder="الأحد القادم"></label><label>عندك نموذج سابق؟<select id="n"><option>نعم، سأرسله</option><option>لا، أحتاج تصميمًا جديدًا</option></select></label><label class="w">تفاصيل أخرى<textarea id="x" rows="3"></textarea></label></form></div>
-<div class="pre"><h3>رسالتك</h3><p id="p"></p><a class="btn" id="go" href="https://wa.me/201015884613">إرسال عبر واتساب</a></div></div></section>
+<div class="pre"><h3>رسالتك</h3><p id="p"></p><a class="btn" id="go" href="https://t.me/enjaz_plus">إرسال عبر تيليجرام</a> <button class="btn ghost" id="cp" type="button">نسخ الرسالة</button><p class="steps" id="cs" role="status">الإرسال يفتح محادثتنا في تيليجرام، ويمكنك إرفاق ملفاتك فيها.</p></div></div></section>
 <section id="faq" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:12px">أسئلة قبل الطلب</h2>
 <details open><summary>هل أرسل أسماء الطالبات؟</summary><p>لا حاجة لذلك. يكفي رقم لكل طالبة، ثم تضيفين الأسماء بنفسك في ملفك.</p></details>
 <details><summary>بأي صيغة أستلم الملف؟</summary><p>Word أو Excel أو PowerPoint قابل للتعديل، أو رابط موقع إذا كان الطلب ملف إنجاز.</p></details>
 <details><summary>هل يمكن العمل على نموذج مدرستي؟</summary><p>نعم. أرسلي الملف السابق أو صورة منه، ونحافظ على الشعار والترتيب.</p></details>
 </div></section>
-<footer><div class="wrap"><b>إنجاز بلس، ملفات المعلمات والمدارس</b><span>واتساب: <a href="https://wa.me/201015884613"><bdi dir="ltr">+20 101 588 4613</bdi></a></span></div></footer>
+<footer><div class="wrap"><b>إنجاز بلس، ملفات المعلمات والمدارس</b><span>تيليجرام: <a href="https://t.me/enjaz_plus"><bdi dir="ltr">@enjaz_plus</bdi></a></span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -107,9 +107,10 @@ $('sv').innerHTML=SV.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p><a data-sv="${t}
 $('bars').innerHTML=[['القراءة',84],['الفهم',76],['التعبير',68],['الإملاء',52]].map(([n,p])=>`<div class="b"><span>${n}</span><i><u style="width:${p}%"></u></i><span>${p}%</span></div>`).join('');
 $('s').innerHTML=[...SV.map(s=>s[0]),'باقة المدرسة','طلب آخر'].map(t=>`<option>${t}</option>`).join('');
 const F=['s','c','d','n','x'];
-const msg=()=>{const v=i=>$(i).value.trim();const t=['السلام عليكم، أرغب في معرفة سعر: '+v('s'),v('c')&&'المادة والصف: '+v('c'),v('d')&&'موعد التسليم: '+v('d'),'النموذج السابق: '+v('n'),v('x')&&'تفاصيل: '+v('x')].filter(Boolean).join('\n');$('p').textContent=t;$('go').href='https://wa.me/201015884613?text='+encodeURIComponent(t)};
+const msg=()=>{const v=i=>$(i).value.trim();const t=['السلام عليكم، أرغب في معرفة سعر: '+v('s'),v('c')&&'المادة والصف: '+v('c'),v('d')&&'موعد التسليم: '+v('d'),'النموذج السابق: '+v('n'),v('x')&&'تفاصيل: '+v('x')].filter(Boolean).join('\n');$('p').textContent=t;$('go').href='https://t.me/enjaz_plus?text='+encodeURIComponent(t)};
 $('f').addEventListener('input',msg);$('f').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sv]');if(a){$('s').value=a.dataset.sv;msg()}});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('p').textContent);$('cs').textContent='نُسخت الرسالة. الصقيها في محادثة @enjaz_plus على تيليجرام.'}catch{getSelection().selectAllChildren($('p'));$('cs').textContent='حُددت الرسالة، انسخيها يدويًا.'}};
 const boot=d=>{F.forEach(i=>{if(typeof d?.[i]==='string')$(i).value=d[i]});msg()};
 window.claude?.hot?.snapshot(()=>Object.fromEntries(F.map(i=>[i,$(i).value])));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);

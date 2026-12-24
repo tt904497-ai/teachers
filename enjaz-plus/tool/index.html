@@ -104,7 +104,7 @@ footer{background:var(--band);color:#fff;margin-top:36px;padding-block:26px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
 #msg{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:460px;background:#101a36;color:#fff;border:1px solid #6d80b8;border-radius:10px;padding:12px 16px;z-index:9}
 </style>
-<footer><div class="wrap"><div><h2>تحتاجين سجلًا أو تقريرًا بشكل مدرستك؟</h2><p>إنجاز بلس يجهز ملفات المعلمات والمدارس. واتساب: <bdi dir="ltr">+20 101 588 4613</bdi></p></div><a class="btn main" href="https://wa.me/201015884613">اطلبي عبر واتساب</a></div></footer>
+<footer><div class="wrap"><div><h2>تحتاجين سجلًا أو تقريرًا بشكل مدرستك؟</h2><p>إنجاز بلس يجهز ملفات المعلمات والمدارس. تيليجرام: <bdi dir="ltr">@enjaz_plus</bdi></p></div><a class="btn main" href="https://t.me/enjaz_plus">اطلبي عبر تيليجرام</a></div></footer>
 <div id="msg" role="status" hidden></div>
 
 <script>
@@ -120,7 +120,7 @@ const sample=()=>({meta:{school:'مدرسة تجريبية',teacher:'',subject:'
 const valid=s=>s&&s.meta&&Array.isArray(s.skills)&&s.skills.length&&Array.isArray(s.rows)&&Array.isArray(s.levels);
 let S,hist=[],R;
 // النسخة الكاملة: كود موقّع فيه الاسم وتاريخ الانتهاء
-const PUB={"kty":"EC","crv":"P-256","x":"ugKN3uSWFi6Ri2cGwzZ7gg-o1Twue53UIk9MqxiLqDQ","y":"xtAtzEU7uHmCINwXABo696K_mtID9pSSmIT6uglGDp0"},WA='https://wa.me/201015884613?text=';
+const PUB={"kty":"EC","crv":"P-256","x":"ugKN3uSWFi6Ri2cGwzZ7gg-o1Twue53UIk9MqxiLqDQ","y":"xtAtzEU7uHmCINwXABo696K_mtID9pSSmIT6uglGDp0"},WA='https://t.me/enjaz_plus?text=';
 let LIC=null,LOGO='',OLD='';
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put1=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -134,7 +134,7 @@ async function readKey(raw){
 }
 async function activate(raw,loud){
   const d=await readKey(raw);
-  if(!d){if(loud)say('الكود غير صحيح. انسخيه كاملًا من رسالة الواتساب.');return}
+  if(!d){if(loud)say('الكود غير صحيح. انسخيه كاملًا من الرسالة.');return}
   if(d.e<today()){OLD=d.e;draw();if(loud)say('انتهت مدة هذا الكود يوم '+d.e+'.');return}
   LIC=d;OLD='';put1('enjaz-key',d.raw);draw();if(loud)say('تم تفعيل النسخة الكاملة.');
 }
@@ -142,14 +142,14 @@ const pristine=()=>{if(!S.sample)return false;const o=sample();return JSON.strin
 const isFull=()=>!!LIC||pristine();
 function drawLic(){
   $('lic').innerHTML=LIC?`<div class="on"><span>النسخة الكاملة باسم: <b>${esc(LIC.n)}</b>، سارية حتى ${esc(LIC.e)}</span><label>شعار المدرسة على التقرير<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>${LOGO?'<button id="nologo">حذف الشعار</button>':''}</div>`
-  :`${OLD?`<p class="warn">انتهت مدة النسخة الكاملة يوم ${esc(OLD)}. <a href="${WA+encodeURIComponent('السلام عليكم، أرغب في تجديد كود محلل النتائج')}">جددي عبر واتساب</a></p>`:''}<details><summary>عندي كود النسخة الكاملة</summary><div class="row"><input id="code" dir="ltr" aria-label="كود التفعيل" placeholder="الصقي الكود هنا" style="flex:1 1 180px;width:auto"><button id="act">تفعيل</button></div></details>`;
+  :`${OLD?`<p class="warn">انتهت مدة النسخة الكاملة يوم ${esc(OLD)}. <a href="${WA+encodeURIComponent('السلام عليكم، أرغب في تجديد كود محلل النتائج')}">جددي عبر تيليجرام</a></p>`:''}<details><summary>عندي كود النسخة الكاملة</summary><div class="row"><input id="code" dir="ltr" aria-label="كود التفعيل" placeholder="الصقي الكود هنا" style="flex:1 1 180px;width:auto"><button id="act">تفعيل</button></div></details>`;
 }
 function drawLock(full){
   $('recwrap').hidden=$('tbl').hidden=!full;$('csv').hidden=!full;$('lock').hidden=full||!R.n;$('made').hidden=!!LIC;
-  $('made').textContent=pristine()?'نموذج ببيانات تجريبية. إنجاز بلس، واتساب \u2066+20 101 588 4613\u2069':'أُعد بمحلل النتائج المجاني من إنجاز بلس، واتساب \u2066+20 101 588 4613\u2069';
+  $('made').textContent=pristine()?'نموذج ببيانات تجريبية. إنجاز بلس، تيليجرام \u2066@enjaz_plus\u2069':'أُعد بمحلل النتائج المجاني من إنجاز بلس، تيليجرام \u2066@enjaz_plus\u2069';
   if(full||!R.n)return;
   const low=R.skills.filter(k=>k.p<S.master).length,need=R.ok.filter(o=>o.p<S.pass).length;
-  $('lock').innerHTML=`<h3>باقي تحليل اختبارك في النسخة الكاملة</h3>${R.skills.length>1?`<div class="n"><span>مهارات متوسطها أقل من ${f(S.master)}%</span><b>${low}</b></div>`:''}<div class="n"><span>طالبات يحتجن خطة علاجية</span><b>${need}</b></div><ul>${R.skills.length>1?'<li>أي مهارة تحتاج إعادة شرح</li>':''}<li>توصيات وخطة علاجية وإثرائية مكتوبة</li><li>نتيجة كل طالبة في جدول، مع ملف CSV</li><li>شعار مدرستك على التقرير</li></ul><a class="btn main" href="${WA+encodeURIComponent('السلام عليكم، أرغب في كود النسخة الكاملة لمحلل النتائج')}">اطلبي الكود عبر واتساب</a>`;
+  $('lock').innerHTML=`<h3>باقي تحليل اختبارك في النسخة الكاملة</h3>${R.skills.length>1?`<div class="n"><span>مهارات متوسطها أقل من ${f(S.master)}%</span><b>${low}</b></div>`:''}<div class="n"><span>طالبات يحتجن خطة علاجية</span><b>${need}</b></div><ul>${R.skills.length>1?'<li>أي مهارة تحتاج إعادة شرح</li>':''}<li>توصيات وخطة علاجية وإثرائية مكتوبة</li><li>نتيجة كل طالبة في جدول، مع ملف CSV</li><li>شعار مدرستك على التقرير</li></ul><a class="btn main" href="${WA+encodeURIComponent('السلام عليكم، أرغب في كود النسخة الكاملة لمحلل النتائج')}">اطلبي الكود عبر تيليجرام</a>`;
 }
 const boot=data=>{
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
