@@ -1,4 +1,5 @@
 /* ===== أدوات ===== */
+const DM=window.DEMO||null; /* نسخة العرض: شواهد مصممة بدل ملفات الدرايف */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,' ').trim().toLowerCase();
@@ -11,6 +12,7 @@ const count=(n,k='ev')=>{ const f=FORMS[k]; if(n===1) return f[0]; if(n===2) ret
 const SVG={x:'<path d="M5 5l14 14M19 5 5 19"/>',next:'<path d="m14 6-6 6 6 6"/>',prev:'<path d="m10 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',open:'<path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/>',link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.300-1.300"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',print:'<path d="M7 9V4h10v5M7 17H4v-8h16v8h-3M7 14h10v6H7z"/>',play:'<rect x="3" y="4" width="18" height="12"/><path d="M12 16v4M8 20h8"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
 const toast=t=>{ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2200); };
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ===== البيانات ===== */
@@ -39,8 +41,9 @@ const BAD=new Set(); window.noThumb=i=>{ if(i.dataset.id) BAD.add(i.dataset.id);
 const heavy=f=>f.id&&['pptx','docx','xlsx'].includes(f.k)&&(f.big||BAD.has(f.id));
 /* ===== أجزاء مشتركة ===== */
 const strip=(n,cls='')=>`<span class="strip ${cls}" style="--n:${n};--full:${Math.floor(n/40)};--rest:${n%40}" aria-hidden="true">${n?`${n>=40?'<i class="a"></i>':''}${n%40?'<i class="b"></i>':''}`:'<i class="z"></i>'}</span>`;
-const cover=(a,o={})=>{ const f=a.f,t=f.big||f.nc?'':thumb(f,o.w); return `<span class="cv k-${esc(f.k)}"><span class="fb"><b>${esc(f.n||f.t)}</b><i></i></span>${t?`<img alt="" loading="${o.eager?'eager':'lazy'}" decoding="async" src="${esc(t)}" onload="this.classList.add('ok')" onerror="noThumb(this)" data-id="${esc(f.id||'')}">`:''}</span>`; };
+const cover=(a,o={})=>{ const f=a.f; if(f.d) return `<span class="cv k-${esc(f.k)} ${DM.land(f)?'ld':''}"><span class="dc" aria-hidden="true">${DM.doc(a)}</span></span>`; const t=f.big||f.nc?'':thumb(f,o.w); return `<span class="cv k-${esc(f.k)}"><span class="fb"><b>${esc(f.n||f.t)}</b><i></i></span>${t?`<img alt="" loading="${o.eager?'eager':'lazy'}" decoding="async" src="${esc(t)}" onload="this.classList.add('ok')" onerror="noThumb(this)" data-id="${esc(f.id||'')}">`:''}</span>`; };
 const card=a=>`<a class="ev" href="#${a.k}/${esc(slug(a.f))}">${cover(a)}<b>${esc(a.f.n)}</b><small>${KIND[a.f.k]||'ملف'}${isNew(a.f)?' <em>أضيف حديثًا</em>':''}</small></a>`;
+const pic=a=>a.f.d?`<span class="dc">${DM.doc(a)}</span>`:`<img alt="${esc(a.f.t)}" src="${esc(thumb(a.f,1200))}">`;
 const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 
 /* ===== الصفحة الرئيسية ===== */
@@ -52,12 +55,12 @@ function home(){
     <div class="who">
       <h1><span>${esc(C.first)}</span><small>${esc(C.rest)}</small></h1>
       <p class="role">${esc(C.role)} في ${esc(C.school)}</p>
-      <p class="say">${esc(C.glyphName)} هنا مرسوم من ${count(total)}، وكل نقطة فيه ملف حقيقي من عمل العام الدراسي ${esc(C.year)}.</p>
+      <p class="say">${count(total)} ترسم ${esc(C.glyphName)}، وكل نقطة منها ملف ${DM?"تجريبي يُفتح بضغطة":"حقيقي من عمل العام الدراسي "+esc(C.year)}.</p>
       <p class="acts"><a class="btn" href="#index" data-scroll="fihris">تصفّح البنود</a><button class="btn ghost" data-do="show">${ic('play')}ابدأ العرض</button></p>
     </div>
     <div class="glyph">
-      <canvas id="letter" tabindex="0" role="img" aria-label="${esc(C.glyphName)} مرسوم من ${count(total)}. استخدم السهمين للتنقل بين الشواهد وزر الإدخال لفتح الشاهد."></canvas>
-      <div class="cap" aria-live="polite"><p id="cap"></p><div class="seg" role="group" aria-label="طريقة عرض النقاط"><button data-mode="letter" aria-pressed="true">${esc(C.glyphName)}</button><button data-mode="bars" aria-pressed="false">توزيع البنود</button></div></div>
+      <canvas id="letter" tabindex="0" role="img" aria-label="${count(total)} ترسم ${esc(C.glyphName)}. استخدم السهمين للتنقل بين الشواهد وزر الإدخال لفتح الشاهد."></canvas>
+      <div class="cap" aria-live="polite"><p id="cap"></p><div class="seg" role="group" aria-label="طريقة عرض النقاط"><button data-mode="letter" aria-pressed="true">${esc(C.glyphName)}</button><button data-mode="bars" aria-pressed="false">توزيع البنود</button></div>${DM?DM.homeExtra:''}</div>
     </div>
   </section>
   <section class="fihris" id="fihris"><div class="in">
@@ -66,19 +69,21 @@ function home(){
       <div class="pn" id="p-${g[0]}"><div><ul>${g[3].map(k=>`<li><a href="#${k}"><span class="ico">${icon(k)}</span><span>${esc(sOf(k)[1])}</span><small>${cnt(k)?ar(cnt(k)):TXT[k]?'نص':''}</small></a></li>`).join('')}</ul></div></div></li>`; }).join('')}</ol>
   </div></section>
   ${certs.length?`<section class="certs"><div class="in"><div class="list"><h2>شهادات الشكر</h2><ul>${certs.map((a,i)=>`<li><button data-c="${i}" aria-pressed="${!i}">${esc(a.f.t.replace(/^(شكر وتقدير|خطاب شكر|شهادة شكر)\s*[–-]\s*/,''))}</button></li>`).join('')}</ul></div>
-    <a class="frame" href="#thanks/${esc(slug(certs[0].f))}"><img alt="${esc(certs[0].f.t)}" src="${esc(thumb(certs[0].f,1200))}"></a></div></section>`:''}
+    <a class="frame" href="#thanks/${esc(slug(certs[0].f))}">${pic(certs[0])}</a></div></section>`:''}
   ${picks.length?`<section class="shelf"><div class="in"><h2>أعمال بارزة</h2><p class="lead">إنتاج المعلمة المعرفي وملفات إنجاز طالباتها.</p></div><div class="row">${picks.map(a=>`<a href="#${a.k}/${esc(slug(a.f))}">${cover(a,{w:600})}<b>${esc(a.f.t)}</b></a>`).join('')}</div></section>`:''}
   <section class="bio"><div class="in"><div class="vis">${visHTML()}</div><div class="cvx"><h2>السيرة الذاتية</h2>${TXT.cv||''}<p class="acts">${listOf('cv').map(a=>`<a class="lnk" href="#cv/${esc(slug(a.f))}">${esc(a.f.t)}</a>`).join('')}</p></div></div></section>`;
   arabize($('#main'));
-  if(letter) letter.stop();
+  fit(); if(letter) letter.stop();
   letter=new Letter($('#letter'),{onHover:caption,onOpen:openA}); caption(null);
   letter.ready().then(()=>letter.set(ALL,G.length,true));
   /* الفهرس */
   $$('.fihris ol>li>button').forEach(b=>b.onclick=()=>{ const o=b.getAttribute('aria-expanded')==='true'; $$('.fihris ol>li>button[aria-expanded=true]').forEach(x=>x!==b&&x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded',String(!o)); });
   /* الشهادات */
-  const fr=$('.certs .frame'); $$('.certs button').forEach(b=>b.onclick=()=>{ const a=certs[+b.dataset.c]; $$('.certs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); fr.href='#thanks/'+slug(a.f); fr.innerHTML=`<img alt="${esc(a.f.t)}" src="${esc(thumb(a.f,1200))}">`; });
-  $$('.seg button').forEach(b=>b.onclick=()=>{ $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); letter.pick(-1); letter.to(b.dataset.mode); caption(null); });
+  const fr=$('.certs .frame'); $$('.certs button').forEach(b=>b.onclick=()=>{ const a=certs[+b.dataset.c]; $$('.certs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); fr.href='#thanks/'+slug(a.f); fr.innerHTML=pic(a); arabize(fr); });
+  $$('.seg [data-mode]').forEach(b=>b.onclick=()=>{ $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); letter.pick(-1); letter.to(b.dataset.mode); caption(null); });
 }
+/* الاسم الطويل يصغر حتى يسع سطرًا واحدًا */
+function fit(){ $$('.who h1 span').forEach(e=>{ e.style.fontSize=''; const w=e.parentNode.clientWidth; e.style.whiteSpace='nowrap'; e.style.width='max-content'; const r=w/e.offsetWidth; if(r<1) e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*r*.98+'px'; }); }
 function visHTML(){ const d=document.createElement('div'); d.innerHTML=TXT.vision||''; return [...d.querySelectorAll('.vbox')].map((b,i)=>`<div><h3>${b.querySelector('h3').textContent}</h3><p${i?'':' class="big"'}>${b.querySelector('p').textContent}</p></div>`).join(''); }
 function caption(a){ const c=$('#cap'); if(!c) return; const touch=matchMedia('(hover:none)').matches;
   if(!a){ c.innerHTML=letter&&letter.mode==='bars'?'كل عمود بند من بنود الملف، وارتفاعه عدد شواهده.':touch?'المس أي نقطة لتعرف الشاهد الذي تمثّله.':'مرّر المؤشر على أي نقطة لتعرف الشاهد الذي تمثّله.'; return; }
@@ -116,11 +121,11 @@ function srcOf(f){ const E=encodeURIComponent(f.id||''), abs=f.src?new URL(local
   return [`https://drive.google.com/file/d/${E}/view`,`https://drive.google.com/file/d/${E}/preview`,'فتح في درايف']; }
 function view(a){ cur=a; const l=listOf(a.k),i=l.indexOf(a),[u,p,lb]=srcOf(a.f);
   const hv=heavy(a.f);
-  V.innerHTML=`<div class="stage">${hv?`<div class="hv"><i></i><h3>${esc(ar(a.f.n))}</h3><p>حجم هذا الملف أكبر من حد المعاينة في درايف، ويُفتح كاملًا بعد تنزيله.</p><p class="acts"><a class="btn" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(a.f.id)}" target="_blank" rel="noopener">${ic('dl')}تنزيل الملف</a>${a.f.big?'':`<button class="btn ghost" data-v="try">جرّب المعاينة</button>`}</p></div>`:a.f.k==='img'&&a.f.src?`<img alt="${esc(a.f.t)}" src="${esc(p)}">`:p?`<p class="wait">يفتح الملف الآن…</p><iframe title="${esc(a.f.n)}" src="${esc(p)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${lb}</a>`}</div>
+  V.innerHTML=`<div class="stage">${a.f.d?`<div class="sheet ${DM.land(a.f)?'ld':''}">${DM.doc(a)}</div>`:hv?`<div class="hv"><i></i><h3>${esc(ar(a.f.n))}</h3><p>حجم هذا الملف أكبر من حد المعاينة في درايف، ويُفتح كاملًا بعد تنزيله.</p><p class="acts"><a class="btn" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(a.f.id)}" target="_blank" rel="noopener">${ic('dl')}تنزيل الملف</a>${a.f.big?'':`<button class="btn ghost" data-v="try">جرّب المعاينة</button>`}</p></div>`:a.f.k==='img'&&a.f.src?`<img alt="${esc(a.f.t)}" src="${esc(p)}">`:p?`<p class="wait">يفتح الملف الآن…</p><iframe title="${esc(a.f.n)}" src="${esc(p)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${lb}</a>`}</div>
   <div class="side"><button class="cl" data-v="x" aria-label="إغلاق">${ic('x')}</button><p class="up">${numOf(a.k)} ${esc(titleOf(a.k))}</p><h2 id="vT">${esc(a.f.n)}</h2><p class="kd">${KIND[a.f.k]||'ملف'}</p>
-  <div class="tools"><a target="_blank" rel="noopener" href="${esc(u)}">${ic('open')}<span>${lb}</span></a><button data-v="link">${ic('link')}<span>نسخ الرابط</span></button><button data-v="qr">${ic('qr')}<span>باركود الشاهد</span></button></div>
+  <div class="tools">${a.f.d?'':`<a target="_blank" rel="noopener" href="${esc(u)}">${ic('open')}<span>${lb}</span></a>`}<button data-v="link">${ic('link')}<span>نسخ الرابط</span></button><button data-v="qr">${ic('qr')}<span>باركود الشاهد</span></button></div>
   <div class="nav"><button data-v="p" ${i?'':'disabled'} aria-label="الشاهد السابق">${ic('prev')}</button><span>${ar(i+1)} من ${ar(l.length)}</span><button data-v="n" ${i<l.length-1?'':'disabled'} aria-label="الشاهد التالي">${ic('next')}</button></div></div>`;
-  arabize($('.side',V)); const fr=$('iframe',V); if(fr) fr.onload=()=>{ const w=$('.wait',V); if(w) w.remove(); };
+  arabize($('.side',V)); if(a.f.d) arabize($('.sheet',V)); const fr=$('iframe',V); if(fr) fr.onload=()=>{ const w=$('.wait',V); if(w) w.remove(); };
   if(!V.open) V.showModal(); $('.cl',V).focus({preventScroll:true}); }
 const step=d=>{ const l=listOf(cur.k),a=l[l.indexOf(cur)+d]; if(a){ history.replaceState(history.state,'','#'+a.k+'/'+slug(a.f)); view(a); } };
 function closeV(){ if(!V.open) return; V.close(); V.innerHTML=''; if(inside) history.back(); else { const k=cur.k; history.replaceState(null,'','#'+k); route(); } }
@@ -129,10 +134,10 @@ V.addEventListener('click',e=>{ const b=e.target.closest('[data-v]'); if(!b) ret
 V.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') step(1); else if(e.key==='ArrowRight') step(-1); });
 
 /* ===== الروابط والباركود ===== */
-const link=h=>C.url+(h&&h!=='home'?'#'+h:'');
+const link=h=>C.url+(h&&h!=='home'?'#'+h:DM?DM.tag():'');
 async function copy(h){ const u=link(h); try{ await navigator.clipboard.writeText(u); toast('نُسخ الرابط'); }catch(e){ prompt('انسخ الرابط:',u); } }
-function qrSVG(t){ const q=qrcode(0,'M'); q.addData(t); q.make(); const n=q.getModuleCount(); let d=''; for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d+=`M${c} ${r}h1v1h-1z`; return `<svg class="qr" viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="باركود"><path fill="#fff" d="M-2-2h${n+4}v${n+4}h-${n+4}z"/><path fill="#17264F" d="${d}"/></svg>`; }
-function qrPNG(t,title){ const q=qrcode(0,'M'); q.addData(t); q.make(); const n=q.getModuleCount(),W=1200,m=Math.floor(960/n),o=(W-m*n)/2,c=document.createElement('canvas'); c.width=W; c.height=1420; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,1420); x.fillStyle='#17264F'; for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect(o+k*m,90+r*m,m,m);
+function qrSVG(t){ const q=qrcode(0,'M'); q.addData(t); q.make(); const n=q.getModuleCount(); let d=''; for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d+=`M${c} ${r}h1v1h-1z`; return `<svg class="qr" viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="باركود"><path fill="#fff" d="M-2-2h${n+4}v${n+4}h-${n+4}z"/><path fill="${css('--nili')}" d="${d}"/></svg>`; }
+function qrPNG(t,title){ const q=qrcode(0,'M'); q.addData(t); q.make(); const n=q.getModuleCount(),W=1200,m=Math.floor(960/n),o=(W-m*n)/2,c=document.createElement('canvas'); c.width=W; c.height=1420; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,1420); x.fillStyle=css('--nili'); for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect(o+k*m,90+r*m,m,m);
   x.textAlign='center'; x.direction='rtl'; const words=ar(title).split(' '); let z=64,lines; do{ x.font=`600 ${z}px Plex,sans-serif`; lines=['']; words.forEach(w=>{ const t=(lines[lines.length-1]+' '+w).trim(); x.measureText(t).width>1040?lines.push(w):lines[lines.length-1]=t; }); z-=4; }while(lines.length>2&&z>30); lines.forEach((l,i)=>x.fillText(l,W/2,1160+i*(z+26)));
   x.font='500 34px Plex,sans-serif'; x.fillStyle='#5A6383'; x.fillText('ملف إنجاز '+C.short,W/2,1370); return c.toDataURL('image/png'); }
 function qr(h,title){ const D=$('#qrd'); D.innerHTML=`<button class="cl" data-q="x" aria-label="إغلاق">${ic('x')}</button>${qrSVG(link(h))}<h2>${esc(ar(title))}</h2><p>امسح الباركود بكاميرا الجوال ليفتح مباشرة.</p><div class="acts"><button class="btn" data-q="dl">${ic('dl')}تنزيل الصورة</button><button class="btn line" data-q="cp">نسخ الرابط</button></div>`; if(!D.open) D.showModal();
@@ -197,7 +202,7 @@ function render(k){ page=k; const gi=G.findIndex(g=>g[0]===k); if(k!=='home'&&le
   if(page!=='home') arabize($('#main')); document.title=(page==='home'?'':ar(titleOf(k))+' | ')+`ملف إنجاز ${C.first} ${C.rest}`; }
 function route(){ const [k0,...r]=decodeURIComponent(location.hash.slice(1)).split('/'),k=k0||'home',id=r.join('/');
   if(id){ const a=listOf(k).find(a=>slug(a.f)===id); if(a){ if(page===null) render(k); else inside=true; view(a); return; } }
-  if(V.open){ V.close(); V.innerHTML=''; } inside=false; if(k==='index') return;
+  if(V.open){ V.close(); V.innerHTML=''; } inside=false; if(k==='index') return; if(DM&&k==='for'){ if(page!=='home') { render('home'); scrollTo(0,0); } return; }
   if(k!==page){ endShow(); render(k); scrollTo(0,0); } }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-do],[data-qr],[data-share],[data-scroll]'); if(!b) return; const d=b.dataset;
@@ -206,5 +211,5 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-do],[data
 document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$('dialog[open]'))){ e.preventDefault(); if(!Q.open) find(); return; }
   if(!W.hidden&&!V.open){ if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)&&!(e.target.dataset&&e.target.dataset.ev)){ e.preventDefault(); slide(si+1); } else if(['ArrowRight','PageUp'].includes(e.key)){ e.preventDefault(); slide(si-1); } else if(e.key==='Escape') endShow(); } });
 addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>40),{passive:true});
-index(); foot(); route();
+if(DM) DM.boot(); index(); foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
 if(C.script) jsonp(C.script).then(d=>{ const ck=cur&&cur.k+'/'+slug(cur.f), ch=drive(d); if(ck) cur=ALL.find(a=>a.k+'/'+slug(a.f)===ck)||cur; if(ch){ const y=scrollY,v=V.open; if(!v&&W.hidden) render(page); scrollTo(0,y); if(!v&&location.hash.includes('/')) route(); } }).catch(()=>{});

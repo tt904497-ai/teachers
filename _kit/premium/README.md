@@ -9,3 +9,9 @@
 5. انسخ `site/` إلى `teachers/<الاسم>/` وادفع.
 
 **فحص المعاينات:** انسخ `check.html` مؤقتًا داخل مجلد الموقع وافتحه بعد النشر؛ يعرض ملفات الأوفيس الأكبر من حد معاينة درايف. ضع أرقامها في `big.txt` وأعد `make.py`، ثم احذف الصفحة.
+
+## نسخة العرض (teachers/demo)
+معلمة ومدرسة افتراضيتان، و253 شاهدًا تجريبيًا تُرسم داخل الصفحة (demo.js)، بلا أي ملفات أو أسماء حقيقية.
+- البناء: `python3 demo/build.py` ثم `python3 demo/art.py`، والناتج في `dsite/`.
+- رابط مخصص: `teachers/demo/#for/<الاسم>/<المادة>/<اللون>`؛ المواد: math arabic science english islamic social digital art kids، والألوان: nili zumurrud annab layl.
+- أشكال رموز المواد (`SHAPES`) والألوان (`THEME` وdemo.css) تصلح لمواقع المعلمات الحقيقية أيضًا.

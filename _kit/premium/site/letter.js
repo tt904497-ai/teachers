@@ -15,13 +15,21 @@ class Letter{
     }
     this.ro=new ResizeObserver(()=>{ const w=canvas.clientWidth,h=canvas.clientHeight; if(w&&h&&(w!==this.W||h!==this.H)) this.size(); }); this.ro.observe(canvas);
   }
-  async ready(){ try{ await document.fonts.load('700 100px Glyph',C.glyph); }catch(e){} }
+  async ready(){ if(!C.shape) try{ await document.fonts.load('700 100px Glyph',C.glyph); }catch(e){} }
+  /* الألوان من متغيرات CSS حتى تتبع لون النسخة */
+  pal(){ const s=getComputedStyle(document.documentElement),v=n=>s.getPropertyValue(n).trim(); this.P={g:[v('--gold'),v('--gold3'),v('--gold2')],bg:v('--nili'),dim:v('--dim'),edge:v('--edge'),mist:v('--mist')}; }
+  /* قناع الرمز: حرف من الخط، أو شكل مرسوم C.shape=(ctx) على مربع 24 */
+  paint(q,mw,mh){ q.fillStyle=q.strokeStyle='#000';
+    if(C.shape){ const k=Math.min(mw,mh)/24*.98; q.save(); q.translate((mw-24*k)/2,(mh-24*k)/2); q.scale(k,k); q.lineCap='round'; q.lineJoin='round'; C.shape(q); q.restore(); return; }
+    const font=s=>`700 ${s}px Glyph,serif`; q.font=font(400); let b=q.measureText(C.glyph);
+    const gw=b.actualBoundingBoxLeft+b.actualBoundingBoxRight,gh=b.actualBoundingBoxAscent+b.actualBoundingBoxDescent,s=Math.min((mw-16)/gw,(mh-16)/gh)*400;
+    q.font=font(s); b=q.measureText(C.glyph); q.fillText(C.glyph,(mw-(b.actualBoundingBoxRight+b.actualBoundingBoxLeft))/2+b.actualBoundingBoxLeft,(mh-(b.actualBoundingBoxAscent+b.actualBoundingBoxDescent))/2+b.actualBoundingBoxAscent); }
   /* list: [{gi:رقم البند, ...}] مرتبة حسب البنود */
   set(list,groups,intro){
-    const old=this.dots.length; this.list=list; this.ng=groups; this.first=intro&&!this.still;
-    this.dots=list.map((d,i)=>({d,i,x:0,y:0,s:0,tone:(i*7+((i*i)%11))%3}));
-    if(old&&old!==list.length) this.mask=null;
-    this.size(true);
+    /* عند إضافة ملف: النقاط القديمة تتحرك لأماكنها الجديدة، والجديدة تنزل من أعلى */
+    const old=new Map(this.dots.map(d=>[d.d.f,d])),grow=old.size&&!intro&&!this.still; this.list=list; this.ng=groups; this.first=intro&&!this.still; this.hot=-1; this.hotG=-1;
+    this.dots=list.map((d,i)=>{ const o=old.get(d.f); return {d,i,x:o?o.x:this.W/2,y:o?o.y:-10,s:o?o.s:(this.r||8)*5,tone:o?o.tone:(i*7+((i*i)%11))%3,neu:grow&&!o}; });
+    if(grow){ this.layout(); this.to(this.mode,'move'); } else this.size(true);
   }
   size(force){
     const c=this.c,w=c.clientWidth,h=c.clientHeight; if(!w||!h||!this.list) return;
@@ -33,9 +41,7 @@ class Letter{
     if(!n) return;
     /* قناع الحرف */
     const mw=720,mh=Math.round(720*H/W),m=document.createElement('canvas'); m.width=mw; m.height=mh; const q=m.getContext('2d',{willReadFrequently:true});
-    const font=s=>`700 ${s}px Glyph,serif`; q.font=font(400); let b=q.measureText(C.glyph);
-    const gw=b.actualBoundingBoxLeft+b.actualBoundingBoxRight,gh=b.actualBoundingBoxAscent+b.actualBoundingBoxDescent,s=Math.min((mw-16)/gw,(mh-16)/gh)*400;
-    q.font=font(s); b=q.measureText(C.glyph); q.fillText(C.glyph,(mw-(b.actualBoundingBoxRight+b.actualBoundingBoxLeft))/2+b.actualBoundingBoxLeft,(mh-(b.actualBoundingBoxAscent+b.actualBoundingBoxDescent))/2+b.actualBoundingBoxAscent);
+    this.paint(q,mw,mh);
     const px=q.getImageData(0,0,mw,mh).data;
     const cov=(cx,cy,r)=>{ let hit=0,t=0; for(let i=-3;i<=3;i++) for(let j=-3;j<=3;j++){ if(Math.abs(i)+Math.abs(j)>3) continue; const X=Math.round(cx+i*r/3.4),Y=Math.round(cy+j*r/3.4); t++; if(X>=0&&Y>=0&&X<mw&&Y<mh&&px[(Y*mw+X)*4+3]>128) hit++; } return hit/t; };
     const grid=r=>{ const o=[]; for(let row=0;row*r<=mh;row++) for(let col=0;col*2*r<=mw+r;col++){ const X=col*2*r+(row%2?r:0),Y=row*r,v=cov(X,Y,r); if(v>=.5) o.push([X,Y,v]); } return o; };
@@ -59,7 +65,7 @@ class Letter{
     this.dots.forEach((d,i)=>{ const [x,y]=T[i];
       if(how==='cut') Object.assign(d,{x,y,s:r,a:null});
       else if(how==='write'){ Object.assign(d,{x,y,s:0}); d.a={x0:x,y0:y,s0:0,x1:x,y1:y,s1:r,t:now+200+(1-x/this.W)*1500,d:420}; }
-      else d.a={x0:d.x,y0:d.y,s0:d.s,x1:x,y1:y,s1:r,t:now+(1-T[i][0]/this.W)*380,d:760}; });
+      else d.a={x0:d.x,y0:d.y,s0:d.s,x1:x,y1:y,s1:r,t:now+(d.neu?500:(1-T[i][0]/this.W)*380),d:d.neu?1100:760}; });
     this.lab=how==='cut'?1:0; this.labT=now+(how==='move'?700:0); this.run();
   }
   run(){ if(!this.raf) this.raf=requestAnimationFrame(t=>this.tick(t)); }
@@ -68,15 +74,16 @@ class Letter{
     if(this.lab<1&&this.mode==='bars'){ this.lab=Math.max(0,Math.min(1,(t-this.labT)/300)); live=true; }
     this.draw(); if(live) this.run(); }
   draw(){
-    const x=this.x,G=['#E3B54E','#D3A039','#F0CD7B']; x.clearRect(0,0,this.W,this.H);
+    if(!this.P) this.pal(); const x=this.x,P=this.P,G=P.g; x.clearRect(0,0,this.W,this.H);
     const dim=this.hotG>=0;
-    this.dots.forEach((d,i)=>{ if(d.s<=0||i===this.hot) return; const R=d.s*.93; x.fillStyle=dim&&d.d.gi!==this.hotG?'#3D4F86':G[d.tone]; x.beginPath(); x.moveTo(d.x,d.y-R); x.lineTo(d.x+R,d.y); x.lineTo(d.x,d.y+R); x.lineTo(d.x-R,d.y); x.fill(); });
+    const falling=[]; const one=(d,i)=>{ if(d.s<=0||i===this.hot) return; const R=d.s*.93; x.fillStyle=dim&&d.d.gi!==this.hotG?P.dim:d.neu&&d.a?'#fff':G[d.tone]; x.beginPath(); x.moveTo(d.x,d.y-R); x.lineTo(d.x+R,d.y); x.lineTo(d.x,d.y+R); x.lineTo(d.x-R,d.y); x.fill(); };
+    this.dots.forEach((d,i)=>d.neu&&d.a?falling.push([d,i]):one(d,i)); falling.forEach(f=>one(...f));
     if(this.mode==='bars'&&this.cnt){ const cw=this.W/this.ng; x.globalAlpha=this.lab; x.textAlign='center'; x.direction='rtl';
-      this.cnt.forEach((c,g)=>{ const cx=this.W-(g+.5)*cw,on=this.hotG===g; x.fillStyle=on?'#fff':'#A9B4D6'; x.font=`600 ${cw>40?16:13}px "Plex",sans-serif`; x.fillText(ar(g+1),cx,this.H-8);
+      this.cnt.forEach((c,g)=>{ const cx=this.W-(g+.5)*cw,on=this.hotG===g; x.fillStyle=on?'#fff':P.mist; x.font=`600 ${cw>40?16:13}px "Plex",sans-serif`; x.fillText(ar(g+1),cx,this.H-8);
         x.font=`500 ${cw>40?14:11}px "Plex",sans-serif`; if(c) x.fillText(ar(c),cx,this.top[g]-9);
-        else { const R=this.R; x.strokeStyle='#5C6CA0'; x.lineWidth=1.2; x.beginPath(); const y=this.H-this.foot-R; x.moveTo(cx,y-R); x.lineTo(cx+R,y); x.lineTo(cx,y+R); x.lineTo(cx-R,y); x.closePath(); x.stroke(); } });
+        else { const R=this.R; x.strokeStyle=P.edge; x.lineWidth=1.2; x.beginPath(); const y=this.H-this.foot-R; x.moveTo(cx,y-R); x.lineTo(cx+R,y); x.lineTo(cx,y+R); x.lineTo(cx-R,y); x.closePath(); x.stroke(); } });
       x.globalAlpha=1; }
-    const h=this.dots[this.hot]; if(h){ const R=Math.max(h.s*1.7,9); x.fillStyle='#17264F'; x.beginPath(); x.moveTo(h.x,h.y-R-3); x.lineTo(h.x+R+3,h.y); x.lineTo(h.x,h.y+R+3); x.lineTo(h.x-R-3,h.y); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.moveTo(h.x,h.y-R); x.lineTo(h.x+R,h.y); x.lineTo(h.x,h.y+R); x.lineTo(h.x-R,h.y); x.fill(); }
+    const h=this.dots[this.hot]; if(h){ const R=Math.max(h.s*1.7,9); x.fillStyle=P.bg; x.beginPath(); x.moveTo(h.x,h.y-R-3); x.lineTo(h.x+R+3,h.y); x.lineTo(h.x,h.y+R+3); x.lineTo(h.x-R-3,h.y); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.moveTo(h.x,h.y-R); x.lineTo(h.x+R,h.y); x.lineTo(h.x,h.y+R); x.lineTo(h.x-R,h.y); x.fill(); }
   }
   point(e){ const b=this.c.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top; let bi=-1,bd=1e9; const lim=Math.max((this.mode==='letter'?this.r:this.R)*2.2,e.pointerType==='touch'?22:0);
     this.dots.forEach((d,i)=>{ const q=Math.abs(d.x-X)+Math.abs(d.y-Y); if(q<bd){ bd=q; bi=i; } }); this.pick(bd<=lim?bi:-1); }
