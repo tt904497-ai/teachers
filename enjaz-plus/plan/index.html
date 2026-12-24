@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة علاجية من النتائج</title>
+<meta name="description" content="الصقي درجات الاختبار، وتظهر الطالبات المحتاجات للدعم في كل مهارة مع خطة علاجية وإثرائية جاهزة Word.">
+<meta name="claude:search" content="أداة عربية تحول درجات اختبار إلى خطة علاجية وإثرائية. تُلصق الدرجات من إكسل فتظهر الطالبات الضعيفات في كل مهارة، ثم خطة بالأهداف والإجراءات والمواعيد وجدول متابعة بملف Word. Remedial and enrichment plan generator from test scores.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f6,#070f26);--panel:light-dark(#fff,#101b3d);--ink:light-dark(#101a36,#eef1fb);--soft:light-dark(#55607f,#aab4d4);--line:light-dark(#d5dae8,#2a3866);--band:#0b1f4b;--hot:light-dark(#c60d4d,#ff5c93);--blue:light-dark(#2447a8,#86a5ff);--tint:light-dark(#fde8f0,#3b1230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.3;margin:0}h2{font-size:20px}h3{font-size:17px}p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.scroll{overflow-x:auto}
+button,.btn{font:inherit;font-weight:500;line-height:1.2;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.main{background:#e0115f;border-color:#e0115f;color:#fff;font-weight:700}button:disabled{opacity:.45;cursor:default}
+input,textarea,select{font:inherit;line-height:1.5;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}textarea{resize:vertical;display:block}
+input[type=checkbox],input[type=radio]{width:20px;min-height:20px;height:20px;accent-color:#e0115f;flex:none;margin:0}input[type=color]{padding:4px;width:56px}
+label{font-size:14px;color:var(--soft);display:grid;gap:3px}label.ck{display:flex;gap:9px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:1px}.note{font-size:14px;color:var(--soft)}
+.card{background:var(--panel);border-radius:12px;padding:20px;box-shadow:0 1px 3px #0b1f4b22}.stackv{display:grid;gap:14px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
+.top{background:var(--band);color:#fff;padding-block:20px 70px}.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}.top h1{font-size:clamp(27px,4vw,38px)}.top p{color:#cdd7f3;max-width:58ch}.brand{font:700 16px Alexandria,Tahoma,sans-serif;color:#fff!important;margin-bottom:6px}
+.sample{background:var(--tint);padding:10px 12px;border-radius:8px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{border-color:#e0115f;box-shadow:inset 0 0 0 1px #e0115f;color:var(--hot);font-weight:700}
+#msg{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:480px;background:#101a36;color:#fff;border:1px solid #6d80b8;border-radius:10px;padding:12px 16px;z-index:99}
+footer{background:var(--band);color:#cdd7f3;margin-top:36px;padding-block:22px;font-size:15px}
+@media(max-width:560px){.card{padding:16px}.g2.one{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div><p class="brand">إنجاز بلس</p><h1>خطة علاجية من النتائج</h1><p>الدرجات تُلصق من إكسل، والخطة تتكوّن حسب ضعف كل طالبة في كل مهارة.</p></div><div class="row"><button class="main" id="word">تنزيل الخطة Word</button></div></div></header>
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:-50px;align-items:start}#raw{direction:rtl;font-size:15px;white-space:pre;overflow:auto;min-height:220px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sum div{border-radius:10px;padding:12px;color:#fff}.sum b{display:block;font:700 34px/1.1 Alexandria,Tahoma,sans-serif}
+.mx{border-collapse:collapse;width:100%;font-size:14px}.mx th,.mx td{border:1px solid var(--line);padding:5px 7px;text-align:center}.mx .name{text-align:start;white-space:nowrap}.mx .lo{background:light-dark(#ffd9e3,#6b1433);font-weight:700}.mx .hi{background:light-dark(#d8f0f1,#0f4a52)}
+.sk{border-top:3px solid var(--blue);padding-top:12px;display:grid;gap:8px}.sk.low{border-color:#e0115f}.sk .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tags{display:flex;flex-wrap:wrap;gap:5px}.tags span{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:15px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.sk .g{grid-template-columns:minmax(0,1fr)}.sum b{font-size:26px}.sum div{padding:10px;font-size:14px}}
+</style>
+<main class="wrap cols">
+<section class="card stackv" aria-label="الدرجات"><div class="sample" id="sample"><span>درجات تجريبية للتوضيح.</span><button id="fresh">البدء بدرجاتي</button></div>
+<h2>الدرجات</h2><label>أول سطر: المهارات ودرجاتها العظمى. بعده كل طالبة في سطر. النسخ من إكسل كما هو.<textarea id="raw" rows="10" spellcheck="false" wrap="off"></textarea></label><p class="note" id="hint" role="status"></p>
+<div class="g2"><label>يحتاج دعم إذا أقل من (%)<input id="low" type="number" min="1" max="99" inputmode="numeric"></label><label>متقن من (%)<input id="high" type="number" min="1" max="100" inputmode="numeric"></label></div>
+<h2>بيانات الخطة</h2><div class="g2" id="meta"></div></section>
+<div class="stackv"><section class="card stackv" aria-label="الملخص"><div class="sum" id="sum"></div><div class="scroll"><table class="mx" id="mx"></table></div></section>
+<section class="card stackv" aria-label="الخطة"><div class="row" style="justify-content:space-between"><h2>الخطة</h2><button id="ai" hidden>اكتب إجراءات خاصة بكل مهارة</button></div><p class="note">النصوص قابلة للتعديل قبل التنزيل.</p><div id="plan" class="stackv"></div></section>
+<div class="card stackv" id="lic"></div></div>
+</main>
+<footer><div class="wrap">الدرجات تبقى في المتصفح على هذا الجهاز. يُفضّل استخدام رقم الطالبة بدل اسمها عند مشاركة الخطة.</div></footer>
+<div id="msg" role="status" hidden></div>
+<script>
+{
+// أدوات مشتركة
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lines=t=>String(t||'').split(/\n+/).map(s=>s.replace(/^[\s•\-–*]+/,'').trim()).filter(Boolean);
+let msgT;const say=(t,ms=4500)=>{const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>m.hidden=true,ms)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const cap=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const CDN='https://cdn.jsdelivr.net/npm/',LIBS={docx:'docx@9.5.1/dist/index.iife.js',jspdf:'jspdf@3.0.3/dist/jspdf.umd.min.js',JSZip:'jszip@3.10.1/dist/jszip.min.js',mammoth:'mammoth@1.9.1/mammoth.browser.min.js',qrcode:'qrcode-generator@1.4.4/qrcode.js'};
+const loading={};
+const lib=n=>window[n]?Promise.resolve(window[n]):loading[n]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=CDN+LIBS[n];s.onload=()=>ok(window[n]);s.onerror=()=>{delete loading[n];no(new Error('تعذر تحميل مكوّن من الإنترنت. تلزم إعادة المحاولة.'))};document.head.append(s)});
+const cleanName=s=>String(s).replace(/[\\/:*?"<>|#&]+/g,' ').replace(/\s+/g,' ').trim()||'ملف';
+async function saveFile(filename,data){
+  const d=await cap('downloads');
+  if(d){try{await d.save({filename,data});say('تم حفظ الملف: '+filename);return true}
+    catch(e){say(e.code==='declined'?'تم إلغاء الحفظ.':e.code==='host_unavailable'||e.code==='unavailable'?'تطبيق الجوال لا يحفظ الملف من هنا. يلزم فتح الصفحة من المتصفح أو الكمبيوتر.':e.code==='rate_limited'?'فيه نافذة حفظ مفتوحة. يلزم إغلاقها أولًا.':'تعذر الحفظ. يمكن التجربة من المتصفح أو الكمبيوتر.',7000);return false}}
+  if(window.claude?.use){say('الحفظ غير متاح من هنا. يلزم فتح الصفحة بحساب مسجل دخول، من المتصفح أو الكمبيوتر.',7000);return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return true}
+const aiErr=e=>({rate_limited:'وصل حساب Claude لحد الاستخدام الآن. تلزم المحاولة بعد قليل.',not_granted:'يلزم السماح للصفحة باستخدام Claude.',sampling_disabled:'Claude غير متاح لهذا الحساب.',session_expired:'يلزم تسجيل الدخول من جديد.',prompt_too_large:'النص أكبر من الحد. يلزم تقليل عدد الصفحات.',refused:'Claude اعتذر عن هذا الطلب.',cancelled:'تم الإيقاف.'}[e?.code]||'حصل خطأ في الاتصال. تلزم إعادة المحاولة.');
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function shrink(file,max=1600,type='image/jpeg',q=.86){const i=await loadImg(await readURL(file)),k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL(type,q)}
+const bytes=u=>Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0));
+const toBlob=(c,t='image/png',q)=>new Promise(r=>c.toBlob(r,t,q));
+async function qrURL(text,px=8){const Q=await lib('qrcode');Q.stringToBytes=Q.stringToBytesFuncs['UTF-8'];const q=Q(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=document.createElement('canvas');c.width=c.height=(n+4)*px;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(q.isDark(a,b))x.fillRect((b+2)*px,(a+2)*px,px,px);return c.toDataURL()}
+// النسخة الكاملة: نفس كود محلل النتائج. داخل Claude الأداة كاملة لصاحبها.
+const TG='https://t.me/enjaz_plus?text=',PUB={"kty":"EC","crv":"P-256","x":"ugKN3uSWFi6Ri2cGwzZ7gg-o1Twue53UIk9MqxiLqDQ","y":"xtAtzEU7uHmCINwXABo696K_mtID9pSSmIT6uglGDp0"};
+let FULL=!!window.claude?.use,LIC=null;
+const b64u=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function readKey(raw){try{const m=String(raw).match(/([\w-]{20,})\.([\w-]{80,})/);if(!m)return null;const k=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(m[2]),new TextEncoder().encode(m[1])))return null;const d=JSON.parse(new TextDecoder().decode(b64u(m[1])));return d.n&&/^\d{4}-\d\d-\d\d$/.test(d.e)?{...d,raw:m[0]}:null}catch{return null}}
+async function activate(raw,loud){const d=await readKey(raw),t=new Date().toLocaleDateString('en-CA');if(!d||d.e<t){if(loud)say(d?'انتهت مدة هذا الكود يوم '+d.e+'.':'الكود غير صحيح. يلزم نسخه كاملًا من الرسالة.');return}LIC=d;FULL=true;try{localStorage.setItem('enjaz-key',d.raw)}catch{}licDraw();if(loud)say('تم تفعيل النسخة الكاملة باسم '+d.n+'.')}
+// صندوق النسخة الكاملة: يظهر تحت الأزرار
+let licOpt=null,onLic=()=>{};
+function licDraw(){const el=licOpt?.el;if(!el)return;el.hidden=!!window.claude?.use;el.innerHTML=FULL?`<p class="note">النسخة الكاملة مفعّلة باسم ${esc(LIC?.n||'')} حتى ${esc(LIC?.e||'')}.</p>`:`<h3>النسخة الكاملة</h3><ul style="margin:0;padding-inline-start:20px">${licOpt.items.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn main" href="${TG+encodeURIComponent('السلام عليكم، أرغب في كود النسخة الكاملة لأداة '+licOpt.name)}">اطلبي الكود عبر تيليجرام</a></div><details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">عندي كود</summary><div class="row"><input id="licCode" dir="ltr" aria-label="كود التفعيل" placeholder="الصقي الكود هنا" style="flex:1 1 180px;width:auto"><button id="licGo">تفعيل</button></div></details>`;onLic()}
+function licInit(o){licOpt=o;licDraw();document.addEventListener('click',e=>{if(e.target.id==='licGo')activate($('licCode').value,true)});if(window.claude?.use)return;if(/^#k=/.test(location.hash)){const h=location.hash;history.replaceState(null,'',location.pathname);activate(h,true)}else{let k;try{k=localStorage.getItem('enjaz-key')}catch{}if(k)activate(k)}}
+const needFull=()=>{if(FULL)return true;licOpt.el.scrollIntoView({behavior:'smooth',block:'center'});say('هذه الميزة في النسخة الكاملة.');return false};
+// أدوات ملف Word بالعربي
+const W=(D,rtl=true,font='Arial')=>{
+  const run=(t,o={})=>new D.TextRun({text:String(t),rightToLeft:rtl,font:{ascii:font,hAnsi:font,cs:font,eastAsia:font},size:(o.pt||12)*2,sizeComplexScript:(o.pt||12)*2,bold:o.b,boldComplexScript:o.b,color:o.color?.replace('#',''),break:o.br});
+  const al={s:'start',c:'center',e:'end',j:'both'};
+  const p=(t,o={})=>new D.Paragraph({bidirectional:rtl,alignment:al[o.al||'s'],spacing:{before:(o.sb??0)*20,after:(o.sa??3)*20,line:o.line??264,lineRule:'auto'},keepNext:o.kn,keepLines:o.kl,pageBreakBefore:o.pb,indent:o.ind,children:Array.isArray(t)?t:String(t).split('\n').map((s,i)=>run(s,{...o,br:i?1:0})),shading:o.fill?{type:'clear',fill:o.fill.replace('#',''),color:'auto'}:undefined,border:o.border});
+  const none={style:'none',size:0,color:'auto'},line=(c='999999',s=6)=>({style:'single',size:s,color:c.replace('#','')});
+  const all=b=>({top:b,bottom:b,left:b,right:b});
+  const cell=(ch,o={})=>new D.TableCell({children:(Array.isArray(ch)?ch:[ch]).map(x=>typeof x==='string'||typeof x==='number'?p(x,o):x),width:{size:o.w,type:'dxa'},columnSpan:o.cs,rowSpan:o.rs,verticalAlign:o.va||'center',borders:all(o.bd===undefined?line():o.bd||none),shading:o.bg?{type:'clear',fill:o.bg.replace('#',''),color:'auto'}:undefined,margins:{top:o.mt??50,bottom:o.mb??50,left:o.mx??90,right:o.mx??90}});
+  const table=(rows,ws,o={})=>new D.Table({visuallyRightToLeft:rtl,width:{size:ws.reduce((a,b)=>a+b),type:'dxa'},columnWidths:ws,layout:'fixed',alignment:'center',borders:{...all(none),insideHorizontal:none,insideVertical:none},rows:rows.map((r,i)=>new D.TableRow({children:r,cantSplit:o.split?false:true,tableHeader:o.head&&i<o.head,height:o.h?{value:o.h,rule:'atLeast'}:undefined}))});
+  const img=(url,w,h,type)=>new D.ImageRun({type:type||(url.startsWith('data:image/jpeg')?'jpg':'png'),data:bytes(url),transformation:{width:Math.round(w),height:Math.round(h)}});
+  return{run,p,cell,table,img,line,none}};
+const KEY='plan-v1',META=[['admin','إدارة التعليم'],['school','المدرسة'],['subject','المادة'],['klass','الصف والفصل'],['test','اسم الاختبار'],['teacher','المعلمة'],['head','مديرة المدرسة'],['from','بداية التنفيذ'],['weeks','عدد الأسابيع']];
+const SAMPLE={raw:'الطالبة\tالجمع والطرح (5)\tالضرب (5)\tالقسمة (5)\tحل المسألة (5)\nطالبة 1\t5\t4\t4\t3\nطالبة 2\t5\t5\t5\t5\nطالبة 3\t4\t2\t1\t2\nطالبة 4\t3\t2\t2\t1\nطالبة 5\t5\t4\t3\t4\nطالبة 6\t4\t3\t2\t3\nطالبة 7\t2\t1\t1\t1\nطالبة 8\t5\t5\t4\t5\nطالبة 9\t5\t3\t2\t2\nطالبة 10\t4\t4\t4\t3',low:'50',high:'80',sample:true,txt:{},m:{admin:'',school:'مدرسة تجريبية',subject:'الرياضيات',klass:'الرابع 1',test:'اختبار الفترة الثانية',teacher:'',head:'',from:'',weeks:'3'}};
+let S,R,tick;const f=n=>String(Math.round(n*10)/10);
+const num=t=>{const x=String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').trim();return x===''||!/^-?\d+([.,]\d+)?$/.test(x)?null:+x.replace(',','.')};
+function parse(){const L=S.raw.split('\n').filter(l=>l.trim()).map(l=>l.split(/\t|;| {3,}|،\s?/)),err=[];if(L.length<2)return{sk:[],st:[],err:'يلزم سطر للمهارات وسطر واحد على الأقل للدرجات.'};
+  let H=L[0],body=L.slice(1),maxRow=null;if(H.every(c=>num(c)!==null||!c.trim())){body=L;H=['',...L[0].slice(1).map((_,i)=>'مهارة '+(i+1))]}
+  if(body[0]&&/عظم|درجة|max/i.test(body[0][0]||'')){maxRow=body[0];body=body.slice(1)}
+  const sk=H.slice(1).map((h,i)=>{const m=h.match(/^(.*?)[\s]*[(\[/]\s*([\d.٠-٩]+)\s*[)\]]?\s*$/),col=body.map(r=>num(r[i+1]??'')).filter(x=>x!==null),mx=maxRow?num(maxRow[i+1]??''):m?num(m[2]):null;return{n:(m?m[1]:h).trim()||'مهارة '+(i+1),max:mx||Math.max(1,...col),auto:!mx}}).filter((k,i)=>H[i+1]!==undefined&&(H[i+1].trim()||body.some(r=>(r[i+1]||'').trim())));
+  const st=body.map((r,i)=>({n:(r[0]||'').trim()||'طالبة '+(i+1),s:sk.map((k,j)=>{const v=num(r[j+1]??'');if(v!==null&&v>k.max)err.push(`${r[0]}: ${k.n} أعلى من ${k.max}`);return v===null?null:v/k.max*100})}));const abs=st.filter(x=>x.s.every(v=>v===null)).length;
+  return{sk,st:st.filter(x=>x.s.some(v=>v!==null)),err:err.length?'راجعي الدرجات: '+err.slice(0,3).join('، '):sk.some(k=>k.auto)?'الدرجة العظمى غير مكتوبة، فاستُخدمت أعلى درجة موجودة. اكتبيها بين قوسين بعد اسم المهارة.':abs?`طالبات بدون درجات (غياب): ${abs}. غير محسوبات في الخطة.`:''}}
+const LO=()=>+S.low||50,HI=()=>+S.high||80;
+function calc(){const p=parse(),sk=p.sk.map((k,j)=>{const v=p.st.map(s=>s.s[j]).filter(x=>x!==null);return{...k,avg:v.length?v.reduce((a,b)=>a+b)/v.length:0,weak:p.st.filter(s=>s.s[j]!==null&&s.s[j]<LO()),mid:p.st.filter(s=>s.s[j]!==null&&s.s[j]>=LO()&&s.s[j]<HI())}}),tot=s=>{const v=s.s.filter(x=>x!==null);return v.reduce((a,b)=>a+b,0)/v.length};
+  return{...p,sk,need:p.st.filter(s=>s.s.some(v=>v!==null&&v<LO())),rich:p.st.filter(s=>s.s.every(v=>v===null||v>=HI())),tot}}
+// نصوص افتراضية، والمستخدمة تعدلها
+const T0=(k,t)=>({goal:`أن تتقن الطالبة مهارة ${k} بنسبة لا تقل عن ${HI()}%.`,steps:`إعادة شرح مهارة ${k} بأمثلة محسوسة وخطوات قصيرة\nتدريب موجّه في مجموعة صغيرة مع تصحيح فوري\nورقة عمل متدرجة من السهل إلى الصعب\nتعيين طالبة متقنة للمساندة أثناء الحصة`,check:`اختبار قصير من 5 أسئلة على مهارة ${k} نهاية الأسبوع`}[t]);
+const RICH=()=>S.txt.rich??`مسائل تطبيقية من الحياة اليومية بمستوى أعلى من الكتاب\nإعداد بطاقة شرح أو سؤال تحدٍّ تقدمه الطالبة لزميلاتها\nمشروع قصير مرتبط بموضوع الوحدة\nدور الطالبة المساندة في مجموعات العلاج`;
+const get=(k,t)=>S.txt[k+'|'+t]??T0(k,t),weeks=()=>Math.max(1,Math.min(12,+S.m.weeks||3));
+function draw(){R=calc();$('hint').textContent=R.err;const all=R.st.length;$('sum').innerHTML=`<div style="background:#c60d4d"><b>${R.need.length}</b>يحتجن خطة علاجية</div><div style="background:#2447a8"><b>${Math.max(0,all-R.need.length-R.rich.length)}</b>ضمن المستوى</div><div style="background:#0b7a80"><b>${R.rich.length}</b>خطة إثرائية</div>`;
+  $('mx').innerHTML=all?`<thead><tr><th class="name">الطالبة</th>${R.sk.map(k=>`<th>${esc(k.n)}<br><small>${f(k.avg)}%</small></th>`).join('')}</tr></thead><tbody>${R.st.map(s=>`<tr><td class="name">${esc(s.n)}</td>${s.s.map(v=>v===null?'<td>-</td>':`<td class="${v<LO()?'lo':v>=HI()?'hi':''}">${Math.round(v)}%</td>`).join('')}</tr>`).join('')}</tbody>`:'';
+  if(!$('plan').contains(document.activeElement))plan();$('word').disabled=!all;clearTimeout(tick);tick=setTimeout(()=>store.set(KEY,S),400)}
+function plan(){const W=R.sk.filter(k=>k.weak.length).sort((a,b)=>b.weak.length-a.weak.length);$('plan').innerHTML=W.map((k,i)=>`<div class="sk low"><h3>${esc(k.n)} <small class="note">متوسط الصف ${f(k.avg)}%</small></h3><div class="tags">${k.weak.map(s=>`<span>${esc(s.n)}</span>`).join('')}</div><label>الهدف<input id="g${i}" data-k="${esc(k.n)}|goal" value="${esc(get(k.n,'goal'))}"></label><div class="g"><label>الإجراءات<textarea id="s${i}" rows="5" data-k="${esc(k.n)}|steps">${esc(get(k.n,'steps'))}</textarea></label><label>التحقق من التحسن<textarea id="c${i}" rows="5" data-k="${esc(k.n)}|check">${esc(get(k.n,'check'))}</textarea></label></div></div>`).join('')+(R.rich.length?`<div class="sk"><h3>الخطة الإثرائية</h3><div class="tags">${R.rich.map(s=>`<span>${esc(s.n)}</span>`).join('')}</div><label>الأنشطة<textarea id="rich" rows="4" data-k="rich">${esc(RICH())}</textarea></label></div>`:'')||'<p>لا توجد طالبات تحت حد الدعم حسب النسبة المحددة.</p>'}
+async function word(){const D=await lib('docx'),k=W(D),M=S.m,U=10400,B=k.line('B8C2D6',6),P='#0b1f4b',A='#c60d4d',ch=[],hd=(t,w)=>k.cell(k.p(t,{pt:11.5,b:1,color:'#ffffff',al:'c',sa:0}),{w,bg:P,bd:B});
+  const hr=['المملكة العربية السعودية','وزارة التعليم',M.admin,M.school].filter(Boolean),hl=[['المادة',M.subject],['الصف',M.klass],['الاختبار',M.test],['بداية التنفيذ',M.from]].filter(x=>x[1]).map(x=>x.join(': '));
+  ch.push(k.table([[k.cell(hr.map(x=>k.p(x,{pt:11,b:1,sa:0})),{w:5200,bd:null}),k.cell(hl.length?hl.map(x=>k.p(x,{pt:11,b:1,sa:0})):'',{w:5200,bd:null})]],[5200,5200]),k.p('الخطة العلاجية والإثرائية',{pt:19,b:1,al:'c',color:P,sb:8,sa:8}));
+  ch.push(k.table([[['يحتجن خطة علاجية',R.need.length,'#FBE3EB'],['ضمن المستوى',R.st.length-R.need.length-R.rich.length,'#E4EAF7'],['خطة إثرائية',R.rich.length,'#DDF1F2']].map(([l,n,c])=>k.cell([k.p(n,{pt:20,b:1,al:'c',sa:0}),k.p(l,{pt:11.5,al:'c',sa:0})],{w:3466,bg:c,bd:B}))],[3466,3466,3466]));
+  const WK=R.sk.filter(x=>x.weak.length).sort((a,b)=>b.weak.length-a.weak.length),bl=t=>lines(t).map(x=>k.p('- '+x,{pt:11.5,sa:1}));
+  if(WK.length){ch.push(k.p('أولًا: الخطة العلاجية',{pt:15,b:1,color:A,sb:12,sa:5,kn:1}),k.table([[hd('المهارة',1700),hd('الطالبات',2000),hd('الهدف',1900),hd('الإجراءات',3000),hd('التحقق من التحسن',1800)],...WK.map(x=>[k.cell([k.p(x.n,{pt:12,b:1,al:'c',sa:0}),k.p(`متوسط الصف ${f(x.avg)}%`,{pt:10,al:'c',sa:0})],{w:1700,bd:B}),k.cell(x.weak.map(s=>k.p(s.n,{pt:11,sa:0})),{w:2000,bd:B}),k.cell(k.p(get(x.n,'goal'),{pt:11.5}),{w:1900,bd:B}),k.cell(bl(get(x.n,'steps')),{w:3000,bd:B}),k.cell(bl(get(x.n,'check')),{w:1800,bd:B})])],[1700,2000,1900,3000,1800],{head:1}));
+    const n=weeks(),w1=2600,w2=3400,w=Math.floor((U-w1-w2)/n);ch.push(k.p('متابعة الطالبات أسبوعيًا',{pt:15,b:1,color:A,sb:14,sa:5,kn:1}),k.table([[hd('الطالبة',w1),hd('المهارات المطلوبة',w2),...Array.from({length:n},(_,i)=>hd(n>6?String(i+1):'الأسبوع '+(i+1),w))],...R.need.map(s=>[k.cell(k.p(s.n,{pt:11.5,b:1,sa:0}),{w:w1,bd:B}),k.cell(k.p(R.sk.filter((_,j)=>s.s[j]!==null&&s.s[j]<LO()).map(x=>x.n).join('، '),{pt:11,sa:0}),{w:w2,bd:B}),...Array.from({length:n},()=>k.cell('',{w,bd:B}))])],[w1,w2,...Array(n).fill(w)],{head:1}))}
+  if(R.rich.length)ch.push(k.p('ثانيًا: الخطة الإثرائية',{pt:15,b:1,color:'#0b7a80',sb:14,sa:5,kn:1}),k.table([[hd('الطالبات',3400),hd('الأنشطة',7000)],[k.cell(R.rich.map(s=>k.p(s.n,{pt:11.5,sa:0})),{w:3400,bd:B}),k.cell(bl(RICH()),{w:7000,bd:B})]],[3400,7000]));
+  if(M.teacher||M.head)ch.push(k.p('',{sa:8}),k.table([[k.cell(M.teacher?[k.p('معلمة المادة',{pt:11.5,al:'c',sa:0}),k.p(M.teacher,{pt:13,b:1,al:'c',sa:0})]:'',{w:5200,bd:null}),k.cell(M.head?[k.p('مديرة المدرسة',{pt:11.5,al:'c',sa:0}),k.p(M.head,{pt:13,b:1,al:'c',sa:0})]:'',{w:5200,bd:null})]],[5200,5200]));
+  return D.Packer.toBlob(new D.Document({creator:'',title:'الخطة العلاجية والإثرائية',styles:{default:{document:{run:{font:'Arial'}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:760,bottom:700,left:740,right:740}}},children:ch}]}))}
+$('word').onclick=async e=>{if(!needFull())return;const b=e.currentTarget;b.disabled=true;try{await saveFile(cleanName(['الخطة العلاجية',S.m.subject,S.m.klass].filter(Boolean).join(' - '))+'.docx',await word())}catch(x){console.error(x);say(x.message||'تعذر إنشاء الملف.')}b.disabled=false};
+const form=()=>{$('sample').hidden=!S.sample;$('raw').value=S.raw;$('low').value=S.low;$('high').value=S.high;$('meta').innerHTML=META.map(([k,l])=>`<label>${l}<input id="m_${k}" data-m="${k}" value="${esc(S.m[k])}"></label>`).join('');draw()};
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='raw')S.raw=t.value;else if(t.id==='low'||t.id==='high')S[t.id]=t.value;else if(d.m)S.m[d.m]=t.value;else if(d.k){S.txt[d.k]=t.value}else return;draw()});
+$('fresh').onclick=()=>{S={...structuredClone(SAMPLE),raw:'',sample:false,m:{...SAMPLE.m,school:'',subject:'',klass:'',test:''}};form();$('raw').focus()};
+cap('sample').then(ai=>{if(!ai)return;$('ai').hidden=false;$('ai').onclick=async e=>{const b=e.currentTarget,K=R.sk.filter(k=>k.weak.length);if(!K.length)return say('لا توجد مهارات تحتاج علاجًا.');b.disabled=true;b.textContent='جاري الكتابة…';try{const r=await ai.json(`اكتب إجراءات خطة علاجية لمعلمة سعودية، بالعربية الفصحى المختصرة، خاصة بكل مهارة وقابلة للتنفيذ داخل الفصل.
+المادة: ${S.m.subject}، الصف: ${S.m.klass}. المهارات: ${JSON.stringify(K.map(k=>({المهارة:k.n,متوسط:Math.round(k.avg),عدد_الطالبات:k.weak.length})))}
+لكل مهارة: goal جملة هدف قابل للقياس بنسبة ${HI()}%، steps مصفوفة 4 إجراءات محددة تذكر مثالًا أو وسيلة من المهارة نفسها، check جملة أو جملتان لقياس التحسن. واكتب rich مصفوفة 4 أنشطة إثرائية للمتقنات في نفس الموضوع. لا تذكر أسماء طالبات.
+الرد JSON فقط: {"skills":[{"n":"اسم المهارة كما هو","goal":"","steps":[""],"check":""}],"rich":[""]}`);for(const x of r.skills||[]){const k=K.find(z=>z.n===String(x.n).trim());if(!k)continue;S.txt[k.n+'|goal']=String(x.goal);S.txt[k.n+'|steps']=(x.steps||[]).map(String).join('\n');S.txt[k.n+'|check']=String(x.check)}if(Array.isArray(r.rich))S.txt.rich=r.rich.map(String).join('\n');b.focus();plan();draw();say('تمت الكتابة. تلزم مراجعة الإجراءات قبل الاعتماد.',7000)}catch(x){say(aiErr(x),7000)}b.disabled=false;b.textContent='اكتب إجراءات خاصة بكل مهارة'}});
+const start=d=>{const o=d?.m?d:store.get(KEY);S=o?.m?{...structuredClone(SAMPLE),...o,m:{...SAMPLE.m,...o.m}}:structuredClone(SAMPLE);licInit({el:$('lic'),name:'الخطة العلاجية',items:['ملف Word كامل بشكل رسمي','جدول متابعة أسبوعي لكل طالبة','كود واحد لكل أدوات إنجاز بلس']});form()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
