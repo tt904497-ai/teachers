@@ -164,7 +164,7 @@ M.addEventListener('click',e=>{ if(e.target===M||e.target.closest('[data-x]')||e
 /* ===== وضع العرض ===== */
 const W=$('#show'); let slides=[],si=0,sl=null;
 function show(){ const doc=G.map((g,i)=>[g,i]).filter(([g,i])=>gCnt(g)&&g[0]!=='g1');
-  slides=[()=>`<div class="s0${NAME?' sm':''}"><canvas id="sl"></canvas><div><h1>${esc(C.first)} <small>${esc(C.rest)}</small></h1><p>${esc(C.role)} في ${esc(C.school)}</p><p class="yr">ملف الإنجاز للعام الدراسي ${esc(C.year)}</p></div></div>`,
+  slides=[()=>`<div class="s0${NAME?' sm':''}"><canvas id="sl"></canvas><div><h1>${esc(C.first)} <small>${esc(C.rest)}</small></h1><p>${esc(C.role)}${NAME?'،':' في'} ${esc(C.school)}</p>${NAME?`<p class="yr">${esc(C.admin)}</p>`:''}<p class="yr">ملف الإنجاز للعام الدراسي ${esc(C.year)}</p></div></div>`,
     ()=>`<div class="sv">${visHTML()}</div>`,
     ...doc.map(([g,i])=>()=>{ const all=ALL.filter(a=>a.gi===i),by=g[3].map(k=>light(listOf(k))).filter(l=>l.length).sort((a,b)=>b.length-a.length),p=[]; for(let r=0;p.length<4&&r<12;r++) by.forEach(l=>{ if(l[r]&&p.length<4) p.push(l[r]); });
       return `<div class="sg"><div class="tx"><span class="no">${ar(i+1)}</span><h1>${esc(g[1])}</h1><p>${count(all.length)}</p><ul>${g[3].filter(cnt).map(k=>`<li>${esc(sOf(k)[1])}<b>${ar(cnt(k))}</b></li>`).join('')}</ul></div><div class="pc n${p.length}">${p.map(a=>`<button data-ev="${a.k}/${esc(slug(a.f))}">${cover(a,{w:800,eager:1})}<b>${esc(a.f.n)}</b></button>`).join('')}</div></div>`; }),
@@ -180,7 +180,7 @@ document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElemen
 
 /* ===== نسخة الطباعة ===== */
 async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الطباعة…');
-  P.innerHTML=`<section class="p0"><canvas id="pl"></canvas><h1>${esc(C.first)} ${esc(C.rest)}</h1><p>${esc(C.role)}، ${esc(C.school)}</p><p>ملف الإنجاز للعام الدراسي ${esc(C.year)}</p><div class="pq">${qrSVG(link(''))}<span>الملف كاملًا</span></div></section>
+  P.innerHTML=`<section class="p0"><canvas id="pl"></canvas><h1>${esc(C.first)} ${esc(C.rest)}</h1><p>${esc(C.role)}، ${esc(C.school)}</p>${NAME?`<p>${esc(C.admin)}</p>`:''}<p>ملف الإنجاز للعام الدراسي ${esc(C.year)}</p><div class="pq">${qrSVG(link(''))}<span>الملف كاملًا</span></div></section>
   <section class="p1"><h2>بنود الملف وشواهده</h2>${G.map((g,i)=>`<div class="pg1"><div><h3>${ar(i+1)}. ${esc(g[1])}</h3><ul>${g[3].map(k=>`<li><span>${esc(sOf(k)[1])}</span><b>${cnt(k)?count(cnt(k)):TXT[k]?'نص':'—'}</b></li>`).join('')}</ul></div>${qrSVG(link(g[0]))}</div>`).join('')}
   <div class="sig"><p>المعلمة: ${esc(C.first)} ${esc(C.rest)}</p><p>مديرة المدرسة: ${esc(C.principal)}</p></div></section>`;
   arabize(P); P.classList.add('prep'); const c=$('#pl'),l=new Hero(c,{passive:true,still:true}); await l.ready(); l.set(uniq(),G.length); await new Promise(r=>setTimeout(r,250)); const im=new Image(); im.src=c.toDataURL(); await im.decode().catch(()=>{}); c.replaceWith(im); l.stop(); P.classList.remove('prep'); $('#toast').classList.remove('on'); window.print(); }

@@ -6,7 +6,7 @@ body{background:var(--nili);color:#fff;margin:0}#og{width:1200px;height:630px;di
 <script src="data.js"></script><script src="{{herojs}}"></script><script>
 const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 n.innerHTML=C.first+' <small>'+C.rest+'</small>';r.textContent=C.role+' في '+C.school;y.textContent=ar('ملف الإنجاز للعام الدراسي '+C.year);
-const all=Object.values(F0).flat().map(f=>({gi:0,f})),nm=C.hero==='name',N=all.length,[a,b]=document.querySelectorAll('canvas'); if(nm) r.textContent=C.role+'، '+C.school;
+const all=Object.values(F0).flat().map(f=>({gi:0,f})),nm=C.hero==='name',N=all.length,[a,b]=document.querySelectorAll('canvas'); if(nm){ r.textContent=C.role+'، '+C.school; y.textContent=C.admin; }
 const slug=f=>f.s||f.id;const loc=all.filter(x=>x.f.s);
 (async()=>{for(const [c,k] of [[a,N],[b,84]]){const l=new (nm?Mosaic:Letter)(c,{passive:true,still:true});await l.ready();l.set(nm?(c===a?loc:loc.slice(0,22)):Array.from({length:k},()=>({gi:0})),1);}await document.fonts.ready;setTimeout(()=>document.title='ok',300)})()
 </script>

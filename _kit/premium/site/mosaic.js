@@ -62,11 +62,11 @@ class Mosaic{
 function nameCover(total){ return `<section class="cover nmc${C.tuck?' tuck':''}"><h1 class="vh">${esc(C.first)} ${esc(C.rest)}</h1>
   <div class="mz"><canvas id="letter" tabindex="0" role="img" aria-label="اسم ${esc(C.first)} مكوّن من ${count(total)}. استخدم السهمين للتنقل بين الشواهد وزر الإدخال لفتح الشاهد."></canvas><div class="pop" id="pop" aria-hidden="true"></div></div>
   <p id="cap" class="tapcap" aria-live="polite"></p>
-  <div class="who"><div><p class="nm" aria-hidden="true">${esc(C.first)} ${esc(C.rest)}</p><p class="role">${esc(C.role)} في ${esc(C.school)}</p><p class="say">الاسم مكوّن من ${count(total)}، وكل واحد منها يُفتح بضغطة.</p></div>
+  <div class="who"><div><p class="nm" aria-hidden="true">${esc(C.first)} ${esc(C.rest)}</p><p class="role">${esc(C.role)}، <span>${esc(C.school)}</span></p><p class="adm">${esc(C.admin)}</p>${C.tags?`<ul class="tags" aria-label="المقررات والمؤهل">${C.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<p class="say">الاسم مكوّن من ${count(total)}، وكل واحد منها يُفتح بضغطة.</p></div>
   <p class="acts"><a class="btn" href="#index" data-scroll="fihris">تصفّح البنود</a><button class="btn ghost" data-do="show">${ic('play')}ابدأ العرض</button></p></div></section>`; }
 /* بطاقة الشاهد: فوق القطعة مع المؤشر، وتحت الاسم مع اللمس */
 function namePop(a,r){ const c=$('#cap'),p=$('#pop'); if(!c) return; const touch=matchMedia('(hover:none)').matches,t=a&&thumb(a.f,480);
-  c.innerHTML=a?`<a href="#${a.k}/${esc(slug(a.f))}">${t?`<img alt="" src="${esc(t)}">`:''}<span><b>${esc(ar(a.f.n))}</b><small>${numOf(a.k)} ${esc(titleOf(a.k))}</small><em>افتح الشاهد</em></span></a>`:touch?'المس أي صورة داخل الاسم لتعرف الشاهد الذي تمثّله.':'';
+  c.innerHTML=a?`<a href="#${a.k}/${esc(slug(a.f))}">${t?`<img alt="" src="${esc(t)}">`:''}<span><b>${esc(ar(a.f.n))}</b><small>${numOf(a.k)} ${esc(titleOf(a.k))}</small><em>افتح الشاهد</em></span></a>`:touch?`الاسم مكوّن من ${count(uniq().length)}. المس أي صورة داخله لتعرف الشاهد الذي تمثّله.`:'';
   if(!a||touch){ p.classList.remove('in'); return; }
   p.innerHTML=`${t?`<img alt="" src="${esc(t)}">`:''}<b>${esc(ar(a.f.n))}</b><small>${numOf(a.k)} ${esc(titleOf(a.k))}</small>`;
   const W=p.parentNode.clientWidth,w=210,h=p.offsetHeight,H=p.parentNode.clientHeight,right=r[0]>W/2; let x=right?r[0]-r[2]/2-w-14:r[0]+r[2]/2+14; x=Math.max(0,Math.min(W-w,x)); p.style.left=x+'px'; p.style.top=Math.max(8,Math.min(H-h+70,r[1]+r[3]/2-h/2))+'px'; p.classList.add('in'); }

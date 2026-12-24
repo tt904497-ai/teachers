@@ -2,10 +2,10 @@
  "slug": "amal",
  "url": "https://tt904497-ai.github.io/teachers/amal/",
  "first": "أمل",
- "rest": "عبدالعزيز الإيداء العنزي",
+ "rest": "عبدالعزيز الإيداء",
  "short": "أمل الإيداء",
- "role": "معلمة اللغة العربية",
- "school": "ثانوية أم المؤمنين زينب بنت جحش بالمدينة المنورة",
+ "role": "معلمة الكفايات اللغوية",
+ "school": "ثانوية أم المؤمنين زينب بنت جحش",
  "admin": "الإدارة العامة للتعليم بمنطقة المدينة المنورة",
  "teaches": "الكفايات اللغوية 2 للصف الثاني الثانوي والكفايات اللغوية 1 للصف الأول الثانوي",
  "principal": "أ. أمل معلا العوفي",
@@ -48,5 +48,11 @@
  "script": "https://script.google.com/macros/s/AKfycbyZRpD1HHUSXPqTSLopUMCR1lNNBipKteueasfeDW2Z_-pJGMCyPXaZtObdpUjTX3eJ/exec?root=1ptbtje7lkl_Pgb714lzmBRnOJVIjDlPa",
  "say": "من عملها يُفتح بضغطة",
  "hero": "name",
- "tuck": true
+ "tuck": true,
+ "tags": [
+  "الكفايات اللغوية 2",
+  "الصف الثاني الثانوي",
+  "القدرات (الجزء اللفظي)",
+  "بكالوريوس لغة عربية"
+ ]
 }
