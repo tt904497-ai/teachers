@@ -1,6 +1,6 @@
 /* نسخة العرض: معلمة ومدرسة افتراضيتان، وكل شاهد نموذج مصمم يُرسم داخل الصفحة باسم من يجرّب. */
 (()=>{
-const WA='201015884613';
+const TG='enjaz_plus';
 const NAME='نورة السالم', SCHOOL='مدرسة الأفق الافتراضية';
 /* ---- أشكال المواد: ترسم على مربع 24 ---- */
 const ell=(q,a)=>{ q.save(); q.translate(12,12); q.rotate(a); q.beginPath(); q.ellipse(0,0,11.2,3.900,0,0,7); q.stroke(); q.restore(); };
@@ -92,7 +92,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(docu
 let added=0; const TGT=['parents','initiatives','extra','classroom','applied','workshops'];
 function add(){ const k=TGT[added++%TGT.length]; F[k]=(F[k]||[]).concat({t:'ملف جديد '+added,d:'report',k:'pdf',id:k+'-new'+added,at:Date.now()}); index(); if(letter){ letter.pick(-1); letter.set(ALL,G.length); } const s=document.querySelector('.say'); if(s) s.innerHTML=s.innerHTML.replace(/^.*? ترسم/,ar(count(ALL.length))+' ترسم'); toast(ar('أُضيف الملف إلى «'+sOf(k)[1]+'»')); }
 /* ---- الشريط والنافذة ---- */
-const wa=()=>`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، شاهدت نسخة العرض من ملف الإنجاز الإلكتروني، وأرغب في معرفة السعر.\nالمادة: '+SUBJ[P.subj].n)}`;
+const wa=()=>`https://t.me/${TG}?text=${encodeURIComponent('السلام عليكم، شاهدت نسخة العرض من ملف الإنجاز الإلكتروني، وأرغب في معرفة السعر.\nالمادة: '+SUBJ[P.subj].n)}`;
 function bar(){ const b=document.createElement('div'); b.id='dbar'; b.innerHTML=`<p><b>نسخة عرض من إنجاز بلس</b><span>المعلمة والمدرسة والملفات افتراضية.</span></p><button data-demo="me">جرّبيه باسمك</button><a class="btn" target="_blank" rel="noopener">اطلبي السعر</a>`; document.body.append(b); const a=b.querySelector('a'); a.href=wa();
   const d=document.createElement('dialog'); d.id='me'; d.setAttribute('aria-labelledby','meT'); document.body.append(d);
   document.addEventListener('click',e=>{ const x=e.target.closest('[data-demo]'); if(!x) return; x.dataset.demo==='add'?add():open(); }); }
