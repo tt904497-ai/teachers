@@ -28,14 +28,18 @@ function index(){
       list.forEach((f,i)=>{ f.n=c[K(f)]>1?`${f.t} (${n[K(f)]=(n[K(f)]||0)+1})`:f.t; ALL.push({gi,k,i,f}); }); };
     add(g[0],GF[g[0]]||[]); g[3].forEach(k=>add(k,F[k]||[])); });
 }
+const light=l=>[...l.filter(a=>!a.f.big),...l.filter(a=>a.f.big)];
 const listOf=k=>ALL.filter(a=>a.k===k);
 const titleOf=k=>{ const g=G.find(g=>g[0]===k); return g?g[1]:sOf(k)[1]; };
 const giOf=k=>G.findIndex(g=>g[0]===k||g[3].includes(k));
 const numOf=k=>{ const gi=giOf(k),j=G[gi][3].indexOf(k); return j<0?ar(gi+1):ar(`${gi+1}.${j+1}`); };
 
+/* ملفات الأوفيس الأكبر من حد معاينة درايف لا صورة لها ولا معاينة: big من البيانات، وBAD من التصفح */
+const BAD=new Set(); window.noThumb=i=>{ if(i.dataset.id) BAD.add(i.dataset.id); i.remove(); };
+const heavy=f=>f.id&&['pptx','docx','xlsx'].includes(f.k)&&(f.big||BAD.has(f.id));
 /* ===== أجزاء مشتركة ===== */
 const strip=(n,cls='')=>`<span class="strip ${cls}" style="--n:${n};--full:${Math.floor(n/40)};--rest:${n%40}" aria-hidden="true">${n?`${n>=40?'<i class="a"></i>':''}${n%40?'<i class="b"></i>':''}`:'<i class="z"></i>'}</span>`;
-const cover=(a,o={})=>{ const f=a.f,t=thumb(f,o.w); return `<span class="cv k-${esc(f.k)}"><span class="fb"><b>${esc(f.n||f.t)}</b><i></i></span>${t?`<img alt="" loading="${o.eager?'eager':'lazy'}" decoding="async" src="${esc(t)}" onload="this.classList.add('ok')" onerror="this.remove()">`:''}</span>`; };
+const cover=(a,o={})=>{ const f=a.f,t=f.big?'':thumb(f,o.w); return `<span class="cv k-${esc(f.k)}"><span class="fb"><b>${esc(f.n||f.t)}</b><i></i></span>${t?`<img alt="" loading="${o.eager?'eager':'lazy'}" decoding="async" src="${esc(t)}" onload="this.classList.add('ok')" onerror="noThumb(this)" data-id="${esc(f.id||'')}">`:''}</span>`; };
 const card=a=>`<a class="ev" href="#${a.k}/${esc(slug(a.f))}">${cover(a)}<b>${esc(a.f.n)}</b><small>${KIND[a.f.k]||'ملف'}${isNew(a.f)?' <em>أضيف حديثًا</em>':''}</small></a>`;
 const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 
@@ -85,7 +89,7 @@ const band=(k,gi,sub)=>`<header class="band"><div class="in">${sub?`<a class="up
   <h1>${esc(titleOf(k))}</h1><div class="meta"><span>${(n=>n?count(n):sub?(TXT[k]?'محتوى نصي':'بلا شواهد بعد'):'بلا شواهد بعد')(sub?cnt(k):gCnt(G[gi]))}${sub?'':' في '+count(G[gi][3].length,'sub')}</span>
   <button data-qr="${k}">${ic('qr')}باركود البند</button><button data-share="${k}">${ic('link')}نسخ الرابط</button></div></div></header>`;
 function group(gi){ const g=G[gi];
-  $('#main').innerHTML=band(g[0],gi,false)+`<div class="in subs">${g[3].map(k=>{ const l=listOf(k); return `<a class="sb${l.length?'':' no'}" href="#${k}"><span class="ico">${icon(k)}</span><span class="tx"><b>${esc(sOf(k)[1])}</b><small>${l.length?count(l.length):TXT[k]?'محتوى نصي':'بلا شواهد بعد'}</small></span><span class="pk">${l.slice(0,3).map(a=>cover(a,{w:300})).join('')}</span></a>`; }).join('')}</div>`
+  $('#main').innerHTML=band(g[0],gi,false)+`<div class="in subs">${g[3].map(k=>{ const l=listOf(k); return `<a class="sb${l.length?'':' no'}" href="#${k}"><span class="ico">${icon(k)}</span><span class="tx"><b>${esc(sOf(k)[1])}</b><small>${l.length?count(l.length):TXT[k]?'محتوى نصي':'بلا شواهد بعد'}</small></span><span class="pk">${light(l).slice(0,3).map(a=>cover(a,{w:300})).join('')}</span></a>`; }).join('')}</div>`
   +(GF[g[0]]&&GF[g[0]].length?`<div class="in"><h2 class="gh">ملفات عامة للبند</h2><div class="grid">${listOf(g[0]).map(card).join('')}</div></div>`:'')+pager(G[gi-1]&&[G[gi-1][0],G[gi-1][1]],G[gi+1]&&[G[gi+1][0],G[gi+1][1]]);
 }
 const pager=(p,n)=>`<nav class="pager in" aria-label="التنقل بين البنود">${p?`<a href="#${p[0]}"><small>السابق</small>${esc(p[1])}</a>`:'<span></span>'}${n?`<a class="nx" href="#${n[0]}"><small>التالي</small>${esc(n[1])}</a>`:''}</nav>`;
@@ -111,7 +115,8 @@ function srcOf(f){ const E=encodeURIComponent(f.id||''), abs=f.src?new URL(local
   if(f.k==='yt') return [`https://youtu.be/${E}`,`https://www.youtube.com/embed/${E}`,'فتح في يوتيوب'];
   return [`https://drive.google.com/file/d/${E}/view`,`https://drive.google.com/file/d/${E}/preview`,'فتح في درايف']; }
 function view(a){ cur=a; const l=listOf(a.k),i=l.indexOf(a),[u,p,lb]=srcOf(a.f);
-  V.innerHTML=`<div class="stage">${a.f.k==='img'&&a.f.src?`<img alt="${esc(a.f.t)}" src="${esc(p)}">`:p?`<p class="wait">يفتح الملف الآن…</p><iframe title="${esc(a.f.n)}" src="${esc(p)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${lb}</a>`}</div>
+  const hv=heavy(a.f);
+  V.innerHTML=`<div class="stage">${hv?`<div class="hv"><i></i><h3>${esc(ar(a.f.n))}</h3><p>حجم هذا الملف أكبر من حد المعاينة في درايف، ويُفتح كاملًا بعد تنزيله.</p><p class="acts"><a class="btn" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(a.f.id)}" target="_blank" rel="noopener">${ic('dl')}تنزيل الملف</a>${a.f.big?'':`<button class="btn ghost" data-v="try">جرّب المعاينة</button>`}</p></div>`:a.f.k==='img'&&a.f.src?`<img alt="${esc(a.f.t)}" src="${esc(p)}">`:p?`<p class="wait">يفتح الملف الآن…</p><iframe title="${esc(a.f.n)}" src="${esc(p)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${lb}</a>`}</div>
   <div class="side"><button class="cl" data-v="x" aria-label="إغلاق">${ic('x')}</button><p class="up">${numOf(a.k)} ${esc(titleOf(a.k))}</p><h2 id="vT">${esc(a.f.n)}</h2><p class="kd">${KIND[a.f.k]||'ملف'}</p>
   <div class="tools"><a target="_blank" rel="noopener" href="${esc(u)}">${ic('open')}<span>${lb}</span></a><button data-v="link">${ic('link')}<span>نسخ الرابط</span></button><button data-v="qr">${ic('qr')}<span>باركود الشاهد</span></button></div>
   <div class="nav"><button data-v="p" ${i?'':'disabled'} aria-label="الشاهد السابق">${ic('prev')}</button><span>${ar(i+1)} من ${ar(l.length)}</span><button data-v="n" ${i<l.length-1?'':'disabled'} aria-label="الشاهد التالي">${ic('next')}</button></div></div>`;
@@ -120,7 +125,7 @@ function view(a){ cur=a; const l=listOf(a.k),i=l.indexOf(a),[u,p,lb]=srcOf(a.f);
 const step=d=>{ const l=listOf(cur.k),a=l[l.indexOf(cur)+d]; if(a){ history.replaceState(history.state,'','#'+a.k+'/'+slug(a.f)); view(a); } };
 function closeV(){ if(!V.open) return; V.close(); V.innerHTML=''; if(inside) history.back(); else { const k=cur.k; history.replaceState(null,'','#'+k); route(); } }
 V.addEventListener('cancel',e=>{ e.preventDefault(); closeV(); });
-V.addEventListener('click',e=>{ const b=e.target.closest('[data-v]'); if(!b) return; const v=b.dataset.v; v==='x'?closeV():v==='n'?step(1):v==='p'?step(-1):v==='link'?copy(cur.k+'/'+slug(cur.f)):qr(cur.k+'/'+slug(cur.f),cur.f.n); });
+V.addEventListener('click',e=>{ const b=e.target.closest('[data-v]'); if(!b) return; const v=b.dataset.v; v==='x'?closeV():v==='try'?(BAD.delete(cur.f.id),view(cur)):v==='n'?step(1):v==='p'?step(-1):v==='link'?copy(cur.k+'/'+slug(cur.f)):qr(cur.k+'/'+slug(cur.f),cur.f.n); });
 V.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') step(1); else if(e.key==='ArrowRight') step(-1); });
 
 /* ===== الروابط والباركود ===== */
@@ -152,7 +157,7 @@ const W=$('#show'); let slides=[],si=0,sl=null;
 function show(){ const doc=G.map((g,i)=>[g,i]).filter(([g,i])=>gCnt(g)&&g[0]!=='g1');
   slides=[()=>`<div class="s0"><canvas id="sl"></canvas><div><h1>${esc(C.first)}<small>${esc(C.rest)}</small></h1><p>${esc(C.role)} في ${esc(C.school)}</p><p class="yr">ملف الإنجاز للعام الدراسي ${esc(C.year)}</p></div></div>`,
     ()=>`<div class="sv">${visHTML()}</div>`,
-    ...doc.map(([g,i])=>()=>{ const all=ALL.filter(a=>a.gi===i),by=g[3].map(k=>listOf(k)).filter(l=>l.length).sort((a,b)=>b.length-a.length),p=[]; for(let r=0;p.length<4&&r<12;r++) by.forEach(l=>{ if(l[r]&&p.length<4) p.push(l[r]); });
+    ...doc.map(([g,i])=>()=>{ const all=ALL.filter(a=>a.gi===i),by=g[3].map(k=>light(listOf(k))).filter(l=>l.length).sort((a,b)=>b.length-a.length),p=[]; for(let r=0;p.length<4&&r<12;r++) by.forEach(l=>{ if(l[r]&&p.length<4) p.push(l[r]); });
       return `<div class="sg"><div class="tx"><span class="no">${ar(i+1)}</span><h1>${esc(g[1])}</h1><p>${count(all.length)}</p><ul>${g[3].filter(cnt).map(k=>`<li>${esc(sOf(k)[1])}<b>${ar(cnt(k))}</b></li>`).join('')}</ul></div><div class="pc n${p.length}">${p.map(a=>`<button data-ev="${a.k}/${esc(slug(a.f))}">${cover(a,{w:800,eager:1})}<b>${esc(a.f.n)}</b></button>`).join('')}</div></div>`; }),
     ()=>`<div class="sz"><div><h1>شكرًا لكم</h1><p>امسح الباركود لتصفّح الملف كاملًا من جوالك.</p></div>${qrSVG(link(''))}</div>`];
   si=0; W.hidden=false; document.documentElement.classList.add('showing'); W.innerHTML=`<div class="deck"></div><div class="ctl"><button data-s="x">${ic('x')}<span>إنهاء العرض</span></button><div class="pg">${slides.map((_,i)=>`<button data-i="${i}" aria-label="شريحة ${ar(i+1)}"></button>`).join('')}</div><button data-s="p" aria-label="السابق">${ic('prev')}</button><button data-s="n" aria-label="التالي">${ic('next')}</button></div>`;
