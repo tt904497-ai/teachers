@@ -39,7 +39,7 @@ const BAD=new Set(); window.noThumb=i=>{ if(i.dataset.id) BAD.add(i.dataset.id);
 const heavy=f=>f.id&&['pptx','docx','xlsx'].includes(f.k)&&(f.big||BAD.has(f.id));
 /* ===== أجزاء مشتركة ===== */
 const strip=(n,cls='')=>`<span class="strip ${cls}" style="--n:${n};--full:${Math.floor(n/40)};--rest:${n%40}" aria-hidden="true">${n?`${n>=40?'<i class="a"></i>':''}${n%40?'<i class="b"></i>':''}`:'<i class="z"></i>'}</span>`;
-const cover=(a,o={})=>{ const f=a.f,t=f.big?'':thumb(f,o.w); return `<span class="cv k-${esc(f.k)}"><span class="fb"><b>${esc(f.n||f.t)}</b><i></i></span>${t?`<img alt="" loading="${o.eager?'eager':'lazy'}" decoding="async" src="${esc(t)}" onload="this.classList.add('ok')" onerror="noThumb(this)" data-id="${esc(f.id||'')}">`:''}</span>`; };
+const cover=(a,o={})=>{ const f=a.f,t=f.big||f.nc?'':thumb(f,o.w); return `<span class="cv k-${esc(f.k)}"><span class="fb"><b>${esc(f.n||f.t)}</b><i></i></span>${t?`<img alt="" loading="${o.eager?'eager':'lazy'}" decoding="async" src="${esc(t)}" onload="this.classList.add('ok')" onerror="noThumb(this)" data-id="${esc(f.id||'')}">`:''}</span>`; };
 const card=a=>`<a class="ev" href="#${a.k}/${esc(slug(a.f))}">${cover(a)}<b>${esc(a.f.n)}</b><small>${KIND[a.f.k]||'ملف'}${isNew(a.f)?' <em>أضيف حديثًا</em>':''}</small></a>`;
 const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 

@@ -1,17 +1,41 @@
 {
- "slug":"ahlam",
- "url":"https://tt904497-ai.github.io/teachers/ahlam/",
- "first":"أحلام",
- "rest":"أحمد محمد عسيري",
- "short":"أحلام عسيري",
- "role":"معلمة اللغة العربية",
- "school":"ثانوية العصر النموذجية بتبوك",
- "admin":"الإدارة العامة للتعليم بمنطقة تبوك",
- "teaches":"الكفايات اللغوية والقدرات (الجزء اللفظي) للصف الثاني الثانوي",
- "principal":"أ. عبير بنت حميد المالكي",
- "year":"1448هـ",
- "glyph":"ض",
- "glyphName":"حرف الضاد",
- "base":"/ahlam-1448/",
- "shelf":[["knowledge",3],["knowledge",2],["achieve",0],["achieve",1],["knowledge",0]]
+ "slug": "ahlam",
+ "url": "https://tt904497-ai.github.io/teachers/ahlam/",
+ "first": "أحلام",
+ "rest": "أحمد محمد عسيري",
+ "short": "أحلام عسيري",
+ "role": "معلمة اللغة العربية",
+ "school": "ثانوية العصر النموذجية بتبوك",
+ "admin": "الإدارة العامة للتعليم بمنطقة تبوك",
+ "teaches": "الكفايات اللغوية والقدرات (الجزء اللفظي) للصف الثاني الثانوي",
+ "principal": "أ. عبير بنت حميد المالكي",
+ "year": "1448هـ",
+ "glyph": "ض",
+ "glyphName": "حرف الضاد",
+ "base": "/ahlam-1448/",
+ "shelf": [
+  [
+   "knowledge",
+   3
+  ],
+  [
+   "knowledge",
+   2
+  ],
+  [
+   "achieve",
+   0
+  ],
+  [
+   "achieve",
+   1
+  ],
+  [
+   "knowledge",
+   0
+  ]
+ ],
+ "nocover": [
+  "growth"
+ ]
 }

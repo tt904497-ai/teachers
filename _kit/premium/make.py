@@ -9,6 +9,9 @@ if os.path.exists('big.txt'):
     for v in d['F'].values():
         for f in v:
             if f.get('id') in B: f['big']=1
+# بنود لا تظهر صور ملفاتها في الواجهة (فيها بيانات شخصية مثل رقم الهوية)
+for k in C.pop('nocover',[]):
+    for f in d['F'].get(k,[]): f['nc']=1
 C['script']=open(A+'script_url.txt').read().strip()
 icons=json.load(open(A+'icons_ar.json')); used={s[3] for s in d['S']}|{g[2] for g in d['G']}|{'مستند','مجلد'}
 icons={k:v for k,v in icons.items() if k in used}
