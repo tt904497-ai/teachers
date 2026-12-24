@@ -38,7 +38,7 @@ function apply(){ const s=SUBJ[P.subj],w=P.name.split(' '); let k=1; if(/^(عب�
 /* ---- الشواهد التجريبية ---- */
 function files(){ const L=SUBJ[P.subj].l,un=['الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة'],o={},f=(k,t,d,kind,x)=>(o[k]=o[k]||[]).push({t,d,k:kind||'pdf',id:k+'-'+((o[k]||[]).length+1),...x});
   const rep=(k,n,t,d,kind)=>{ for(let i=0;i<n;i++) f(k,Array.isArray(t)?t[i%t.length]:t,d,kind); };
-  f('cv','السيرة الذاتية','cv'); f('cv','السيرة الذاتية بالإنجليزية','cv');
+  f('cv','السيرة الذاتية','cv'); f('cv','السيرة الذاتية المختصرة','cv');
   rep('committees',3,['محضر لجنة التحصيل الدراسي','محضر لجنة التميز','قرار تشكيل اللجان'],'minutes'); rep('opplan',4,['برنامج القراءة الصباحية','برنامج الاحتفاء باليوم الوطني','برنامج إثراء الموهوبات','أسبوع المادة'],'report');
   rep('initiatives',3,['مبادرة طالبة تعلّم طالبة','مبادرة خمس دقائق مراجعة','مبادرة ركن الإبداع'],'report'); rep('extra',4,['نشاط يوم الابتكار','نشاط المسابقة الثقافية','زيارة معرض علمي','ركن النشاط المفتوح'],'report');
   f('schedule','جدول الحصص الأسبوعي','sched'); rep('duty',3,['تقرير الإشراف اليومي','تقرير المناوبة','خطة توزيع الإشراف'],'minutes'); rep('queue',2,['برنامج الطابور الصباحي','كلمة الإذاعة المدرسية'],'report'); rep('waiting',4,'تقرير حصة انتظار','report');
@@ -80,7 +80,7 @@ function doc(a){ const f=a.f,r=rnd(f.id+P.subj),s=SUBJ[P.subj],ls=s.l.flat(),pk=
     case 'book': return W('bk b'+((+f.id.split('-')[1]-1)+(f.id.startsWith('k')?0:1))%3,`<div class="bt"><span>${SCHOOL}</span></div><h3>${t}</h3><p>${s.n}</p><div class="bg"></div><div class="bn">إعداد: ${f.id.startsWith('ach')||f.id.startsWith('stu')?'طالبات الصف':nm}</div>`+ft);
     case 'slide': return `<div class="sl t${f.pt==='التمهيد'?0:f.pt==='المراجعة'?2:1}"><span>${esc(f.g)}</span><h3>${esc(f.ls)}</h3><p>${f.pt}</p><div class="bg"></div><small>${s.n} | المعلمة ${nm}</small></div>`;
     case 'cert': return `<div class="ce"><div><small>شهادة حضور</small><p>تشهد جهة التدريب بأن المعلمة</p><h3>${nm}</h3><p>حضرت البرنامج التدريبي</p><b>${t.replace(/^[^:]*:\s*/,'')}</b><span>${4+Math.floor(r()*8)} ساعات تدريبية</span><i></i></div><em>نموذج للعرض</em></div>`;
-    default: return `<div class="ce thx"><div><small>${f.id.startsWith('tha')?'شكر وتقدير':t}</small><p>${f.id.startsWith('tha')?'تتقدم إدارة المدرسة بالشكر والتقدير إلى المعلمة':'تُمنح هذه الشهادة إلى الطالبة'}</p><h3>${f.id.startsWith('tha')?nm:'اسم الطالبة'}</h3><p>${f.id.startsWith('tha')?(/^شكر على/.test(t)?t.replace(/^شكر\s*/,''):'على جهودها المتميزة خلال العام الدراسي')+'، مع تمنياتنا لها بدوام التوفيق':'تقديرًا لاجتهادها وتميزها، مع تمنياتنا لها بدوام التقدم'}</p><i></i></div><em>نموذج للعرض</em></div>`;
+    default: return `<div class="ce thx"><div><small>${f.id.startsWith('tha')?'شكر وتقدير':t}</small><p>${f.id.startsWith('tha')?'نتقدم بالشكر والتقدير إلى المعلمة':'تُمنح هذه الشهادة إلى الطالبة'}</p><h3>${f.id.startsWith('tha')?nm:'اسم الطالبة'}</h3><p>${f.id.startsWith('tha')?(/^شكر على/.test(t)?t.replace(/^شكر\s*/,''):'على جهودها المتميزة خلال العام الدراسي')+'، مع تمنياتنا لها بدوام التوفيق':'تقديرًا لاجتهادها وتميزها، مع تمنياتنا لها بدوام التقدم'}</p><i></i></div><em>نموذج للعرض</em></div>`;
   } }
 /* ---- ضبط مقاس الورقة داخل مكانها ---- */
 function size(el){ const c=el.firstElementChild,w=el.clientWidth,h=el.clientHeight; if(!c||!w||!h) return; const p=c.classList.contains('pp'),W=p?600:800,H=p?848:600,fit=el.classList.contains('sheet')||el.parentNode.classList.contains('frame'),k=fit?Math.min(w/W,h/H):w/W;
