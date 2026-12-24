@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>محلل نتائج الاختبار</title>
-<meta name="claude:search" content="أداة عربية لتحليل نتائج اختبار فصل دراسي. تلصق المعلمة الدرجات من إكسل فيظهر المتوسط ونسبة الاجتياز وتوزيع المستويات وإتقان المهارات وقائمة الدعم والتوصيات في تقرير جاهز للطباعة. Test results analysis, grade analyzer, class report.">
+<meta name="claude:search" content="أداة عربية لتحليل نتائج اختبار فصل دراسي. تلصق المعلمة الدرجات من إكسل فيظهر المتوسط ونسبة الاجتياز وتوزيع المستويات مجانًا، وتضيف النسخة الكاملة بكود تفعيل إتقان المهارات والخطة العلاجية ونتيجة كل طالبة وشعار المدرسة. Test results analysis, grade analyzer, class report.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef0f6,#070f26);--panel:light-dark(#fff,#101b3d);--ink:light-dark(#101a36,#eef1fb);--soft:light-dark(#55607f,#aab4d4);--line:light-dark(#d5dae8,#2a3866);--band:#0b1f4b;--hot:light-dark(#c60d4d,#ff5c93);--blue:light-dark(#2447a8,#86a5ff);--track:light-dark(#e3e7f2,#1f2c57)}
@@ -57,7 +57,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </style>
 <main class="wrap cols">
 <section class="card edit" aria-label="إدخال البيانات">
-  <div class="row sample" id="sample"><span>البيانات الظاهرة تجريبية.</span><button id="fresh">ابدئي بدرجاتك</button></div>
+  <div class="row sample" id="sample"><span>البيانات تجريبية، والتقرير بشكل النسخة الكاملة.</span><button id="fresh">ابدئي بدرجاتك</button></div>
+  <div id="lic"></div>
   <div><h2>بيانات الاختبار</h2><div class="meta" id="meta" style="margin-top:10px"></div></div>
   <div><h2>المهارات ودرجاتها</h2><p class="note">اكتبي كل مهارة ودرجتها العظمى. لو عندك الدرجة الكلية فقط، اتركي خانة واحدة.</p><div id="skills"></div><button id="addk" style="margin-top:8px">إضافة مهارة</button></div>
   <div><h2>درجات الطالبات</h2><p class="note">انسخي الأعمدة من إكسل، ثم اضغطي أول خانة والصقي. استخدمي رقم الطالبة بدل اسمها. اتركي صف الغائبة فارغًا.</p>
@@ -68,7 +69,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </section>
 
 <style>
-.rep{display:grid;gap:24px}
+.rep{display:grid;gap:24px}[hidden]{display:none!important}
+.on{background:light-dark(#dff3f4,#123c4a);border-radius:8px;padding:12px;display:grid;gap:8px;font-size:15px}
+.lock{border:2px solid var(--hot);border-radius:10px;padding:18px;display:grid;gap:12px}.lock ul{margin:0;padding-inline-start:20px}.lock .n{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.lock .n b{font:700 24px/1.2 Alexandria,Tahoma,sans-serif;color:var(--hot)}.lock .btn{justify-self:start}
+.rh img{max-height:80px;max-width:180px;display:block;margin-bottom:8px}.made{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--soft)}
 .rh{border-bottom:3px solid var(--band);padding-bottom:12px}.rh h2{font-size:24px}.rh p{color:var(--soft);font-size:15px}
 :root[data-theme=dark] .rh{border-color:var(--blue)}
 .key{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:12px}
@@ -83,13 +87,15 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .all{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.all th{text-align:start;color:var(--soft);font-weight:500}.all th,.all td{padding:6px 8px;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.key{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 92px}.bar i{grid-row:2;grid-column:1/-1}}
 body.solo .cols{display:block;max-width:820px;margin-top:20px}
-@media print{:root,:root[data-theme]{color-scheme:light!important}@page{size:A4;margin:12mm}body{background:#fff;font-size:13px}.top,.edit,footer,.np{display:none!important}.wrap{max-width:none;padding:0}.cols{display:block;margin:0}.card{box-shadow:none;padding:0}.rep{gap:16px}.bar,.key,.two{break-inside:avoid}.all tr{break-inside:avoid}#recs{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{:root,:root[data-theme]{color-scheme:light!important}@page{size:A4;margin:12mm}body{background:#fff;font-size:13px}.top,.edit,footer,.np,#msg{display:none!important}h3{break-after:avoid}.scroll{overflow:visible}.wrap{max-width:none;padding:0}.cols{display:block;margin:0}.card{box-shadow:none;padding:0}.rep{gap:16px}.bar,.key,.two{break-inside:avoid}.all tr{break-inside:avoid}#recs{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <section class="card rep" id="report" aria-label="التقرير">
   <div id="out" class="rep"></div>
-  <div><div class="row" style="justify-content:space-between"><h3>التوصيات</h3><button class="np" id="regen">إعادة كتابة التوصيات</button></div>
+  <div id="recwrap"><div class="row" style="justify-content:space-between"><h3>التوصيات</h3><button class="np" id="regen">إعادة كتابة التوصيات</button></div>
   <div id="recs" role="textbox" aria-multiline="true" aria-label="التوصيات، قابلة للتعديل" contenteditable="plaintext-only"></div></div>
   <div id="tbl"></div>
+  <div id="lock" class="lock np"></div>
+  <p id="made" class="made"></p>
 </section>
 </main>
 
@@ -113,6 +119,38 @@ const sample=()=>({meta:{school:'مدرسة تجريبية',teacher:'',subject:'
   rows:RAW.split(' ').map((r,i)=>({id:String(i+1),s:[...r].map(c=>c==='x'?'':c)})),levels:LEVELS.map(l=>({...l})),pass:50,master:80,recs:null,sample:true});
 const valid=s=>s&&s.meta&&Array.isArray(s.skills)&&s.skills.length&&Array.isArray(s.rows)&&Array.isArray(s.levels);
 let S,hist=[],R;
+// النسخة الكاملة: كود موقّع فيه الاسم وتاريخ الانتهاء
+const PUB={"kty":"EC","crv":"P-256","x":"ugKN3uSWFi6Ri2cGwzZ7gg-o1Twue53UIk9MqxiLqDQ","y":"xtAtzEU7uHmCINwXABo696K_mtID9pSSmIT6uglGDp0"},WA='https://wa.me/201015884613?text=';
+let LIC=null,LOGO='',OLD='';
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put1=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function readKey(raw){
+  try{const m=String(raw).match(/([\w-]{20,})\.([\w-]{80,})/);if(!m)return null;
+    const k=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64(m[2]),new TextEncoder().encode(m[1])))return null;
+    const d=JSON.parse(new TextDecoder().decode(b64(m[1])));return d.n&&/^\d{4}-\d\d-\d\d$/.test(d.e)?{...d,raw:m[0]}:null;
+  }catch{return null}
+}
+async function activate(raw,loud){
+  const d=await readKey(raw);
+  if(!d){if(loud)say('الكود غير صحيح. انسخيه كاملًا من رسالة الواتساب.');return}
+  if(d.e<today()){OLD=d.e;draw();if(loud)say('انتهت مدة هذا الكود يوم '+d.e+'.');return}
+  LIC=d;OLD='';put1('enjaz-key',d.raw);draw();if(loud)say('تم تفعيل النسخة الكاملة.');
+}
+const pristine=()=>{if(!S.sample)return false;const o=sample();return JSON.stringify([S.skills,S.rows])===JSON.stringify([o.skills,o.rows])};
+const isFull=()=>!!LIC||pristine();
+function drawLic(){
+  $('lic').innerHTML=LIC?`<div class="on"><span>النسخة الكاملة باسم: <b>${esc(LIC.n)}</b>، سارية حتى ${esc(LIC.e)}</span><label>شعار المدرسة على التقرير<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>${LOGO?'<button id="nologo">حذف الشعار</button>':''}</div>`
+  :`${OLD?`<p class="warn">انتهت مدة النسخة الكاملة يوم ${esc(OLD)}. <a href="${WA+encodeURIComponent('السلام عليكم، أرغب في تجديد كود محلل النتائج')}">جددي عبر واتساب</a></p>`:''}<details><summary>عندي كود النسخة الكاملة</summary><div class="row"><input id="code" dir="ltr" aria-label="كود التفعيل" placeholder="الصقي الكود هنا" style="flex:1 1 180px;width:auto"><button id="act">تفعيل</button></div></details>`;
+}
+function drawLock(full){
+  $('recwrap').hidden=$('tbl').hidden=!full;$('csv').hidden=!full;$('lock').hidden=full||!R.n;$('made').hidden=!!LIC;
+  $('made').textContent=pristine()?'نموذج ببيانات تجريبية. إنجاز بلس، واتساب \u2066+20 101 588 4613\u2069':'أُعد بمحلل النتائج المجاني من إنجاز بلس، واتساب \u2066+20 101 588 4613\u2069';
+  if(full||!R.n)return;
+  const low=R.skills.filter(k=>k.p<S.master).length,need=R.ok.filter(o=>o.p<S.pass).length;
+  $('lock').innerHTML=`<h3>باقي تحليل اختبارك في النسخة الكاملة</h3>${R.skills.length>1?`<div class="n"><span>مهارات متوسطها أقل من ${f(S.master)}%</span><b>${low}</b></div>`:''}<div class="n"><span>طالبات يحتجن خطة علاجية</span><b>${need}</b></div><ul>${R.skills.length>1?'<li>أي مهارة تحتاج إعادة شرح</li>':''}<li>توصيات وخطة علاجية وإثرائية مكتوبة</li><li>نتيجة كل طالبة في جدول، مع ملف CSV</li><li>شعار مدرستك على التقرير</li></ul><a class="btn main" href="${WA+encodeURIComponent('السلام عليكم، أرغب في كود النسخة الكاملة لمحلل النتائج')}">اطلبي الكود عبر واتساب</a>`;
+}
 const boot=data=>{
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
   S=valid(data)?data:valid(saved)?saved:sample();draw();
@@ -156,11 +194,12 @@ function autoRecs(){
 }
 const bar=(n,p,t,low)=>`<div class="bar${low?' low':''}"><span>${esc(n)}</span><i><u style="width:${Math.max(0,Math.min(100,p))}%"></u></i><em>${esc(t)}</em></div>`;
 function report(){
-  R=calc();const m=S.meta,sub=[m.subject,m.klass,m.teacher&&'المعلمة: '+m.teacher,m.date].filter(Boolean).map(esc).join(' · ');
+  if(LIC)S.meta[LIC.t==='s'?'school':'teacher']=LIC.n;
+  R=calc();const full=isFull(),m=S.meta,sub=[m.subject,m.klass,m.teacher&&'المعلمة: '+m.teacher,m.date].filter(Boolean).map(esc).join(' · ');
   const w=[];
   if(R.bad.length)w.push(`صفوف فيها درجة غير صحيحة أو أعلى من العظمى، ولم تدخل في التحليل: ${R.bad.map(esc).join('، ')}`);
   if(R.part.length)w.push(`صفوف فيها خانات فارغة حُسبت صفرًا: ${R.part.map(esc).join('، ')}`);
-  let h=`<div class="rh"><p>${esc(m.school)}</p><h2>تحليل نتائج ${esc(m.test||'الاختبار')}</h2><p>${sub}</p></div>`;
+  let h=`<div class="rh">${LIC&&LOGO?`<img src="${esc(LOGO)}" alt="شعار المدرسة">`:''}<p>${esc(m.school)}</p><h2>تحليل نتائج ${esc(m.test||'الاختبار')}</h2><p>${sub}</p></div>`;
   if(w.length)h+=`<div class="warn">${w.join('<br>')}</div>`;
   if(!R.n)h+='<p>اكتبي الدرجات أو الصقيها، وسيظهر التحليل هنا.</p>';
   else{
@@ -169,13 +208,14 @@ function report(){
     h+=`<div class="key"><div class="hot"><b>${f(R.passed/R.n*100)}%</b><span>نسبة الاجتياز</span></div><div><b>${f(R.avg)}%</b><span>متوسط الصف</span></div><div><b>${f(R.hi)}%</b><span>أعلى نتيجة</span></div><div><b>${f(R.lo)}%</b><span>أقل نتيجة</span></div></div>
     <p class="note">اختبرت ${R.n} طالبة، ولم تختبر ${R.absent.length}. الوسيط ${f(R.med)}%، والانحراف المعياري ${f(R.sd)}. الدرجة العظمى ${f(R.full)}.</p>
     <div><h3>توزيع المستويات</h3>${cnt.map(l=>bar(l.n,l.c/R.n*100,`${l.c} (${f(l.c/R.n*100)}%)`,l.min<S.pass)).join('')}</div>`;
-    if(R.skills.length>1)h+=`<div><h3>إتقان المهارات</h3>${R.skills.map(k=>bar(k.n,k.p,f(k.p)+'%',k.p===low&&low<S.master)).join('')}<p class="note" style="margin-top:8px">عدد من أتقنّ المهارة (${f(S.master)}% فأكثر): ${R.skills.map(k=>esc(k.n)+' '+k.m).join('، ')}.</p></div>`;
+    if(full&&R.skills.length>1)h+=`<div><h3>إتقان المهارات</h3>${R.skills.map(k=>bar(k.n,k.p,f(k.p)+'%',k.p===low&&low<S.master)).join('')}<p class="note" style="margin-top:8px">عدد من أتقنّ المهارة (${f(S.master)}% فأكثر): ${R.skills.map(k=>esc(k.n)+' '+k.m).join('، ')}.</p></div>`;
     const tags=a=>a.length?`<div class="tags">${a.map(o=>`<span>${esc(o.id)}</span>`).join('')}</div>`:'<p class="note">لا يوجد</p>';
-    h+=`<div class="two"><div><h3>يحتجن دعمًا</h3>${tags(need)}</div><div><h3>مستوى ${esc(top.n)}</h3>${tags(R.ok.filter(o=>o.lv===top.n))}</div></div>`;
+    if(full)h+=`<div class="two"><div><h3>يحتجن دعمًا</h3>${tags(need)}</div><div><h3>مستوى ${esc(top.n)}</h3>${tags(R.ok.filter(o=>o.lv===top.n))}</div></div>`;
   }
   $('out').innerHTML=h;
-  const rc=$('recs');if(document.activeElement!==rc)rc.textContent=S.recs??autoRecs();
-  $('tbl').innerHTML=R.n?`<h3>نتيجة كل طالبة</h3><div class="scroll"><table class="all"><thead><tr><th>الرقم</th><th>المجموع</th><th>النسبة</th><th>المستوى</th>${S.skills.length>1?'<th>أضعف مهارة</th>':''}</tr></thead><tbody>${R.ok.map(o=>`<tr><td>${esc(o.id)}</td><td>${f(o.t)}</td><td>${f(o.p)}%</td><td>${esc(o.lv)}</td>${S.skills.length>1?`<td>${esc(o.weak||'لا يوجد')}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'';
+  drawLock(full);
+  const rc=$('recs');if(!full)rc.textContent='';else if(document.activeElement!==rc)rc.textContent=S.recs??autoRecs();
+  $('tbl').innerHTML=full&&R.n?`<h3>نتيجة كل طالبة</h3><div class="scroll"><table class="all"><thead><tr><th>الرقم</th><th>المجموع</th><th>النسبة</th><th>المستوى</th>${S.skills.length>1?'<th>أضعف مهارة</th>':''}</tr></thead><tbody>${R.ok.map(o=>`<tr><td>${esc(o.id)}</td><td>${f(o.t)}</td><td>${f(o.p)}%</td><td>${esc(o.lv)}</td>${S.skills.length>1?`<td>${esc(o.weak||'لا يوجد')}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'';
   $('sample').hidden=!S.sample;$('sample').style.display=S.sample?'':'none';save();
 }
 function drawGrid(){
@@ -185,12 +225,18 @@ function draw(){
   $('meta').innerHTML=META.map(([k,l])=>`<label>${l}<input id="m-${k}" data-m="${k}" value="${esc(S.meta[k])}"></label>`).join('');
   $('skills').innerHTML=S.skills.map((k,i)=>`<div class="sk"><input id="kn-${i}" data-k="${i}" data-p="n" value="${esc(k.n)}" aria-label="اسم المهارة ${i+1}" placeholder="اسم المهارة"><input id="kx-${i}" data-k="${i}" data-p="max" inputmode="decimal" value="${esc(k.max)}" aria-label="الدرجة العظمى للمهارة ${i+1}"><button data-kd="${i}" aria-label="حذف المهارة ${i+1}" ${S.skills.length<2?'disabled':''}>×</button></div>`).join('');
   $('levels').innerHTML=`<div class="meta"><label>نسبة الاجتياز %<input id="pass" inputmode="decimal" value="${esc(S.pass)}"></label><label>حد إتقان المهارة %<input id="master" inputmode="decimal" value="${esc(S.master)}"></label></div><p class="note" style="margin-top:12px">اسم كل مستوى وأقل نسبة له:</p>${S.levels.map((l,i)=>`<div class="sk" style="grid-template-columns:minmax(0,1fr) 84px"><input id="ln-${i}" data-l="${i}" data-p="n" value="${esc(l.n)}" aria-label="اسم المستوى ${i+1}"><input id="lx-${i}" data-l="${i}" data-p="min" inputmode="decimal" value="${esc(l.min)}" aria-label="أقل نسبة للمستوى ${i+1}" ${i===S.levels.length-1?'disabled':''}></div>`).join('')}`;
-  $('undo').disabled=!hist.length;drawGrid();report();
+  $('undo').disabled=!hist.length;drawLic();drawGrid();report();
+  if(LIC){const i=$('m-'+(LIC.t==='s'?'school':'teacher'));i.value=LIC.n;i.readOnly=true}
 }
 const pct=(v,old)=>{const n=num(v);return Number.isFinite(n)&&n!==null&&n>=0&&n<=100?n:old};
-document.querySelector('.edit').addEventListener('focusin',e=>{if(e.target.matches('input'))mark()});
+$('lic').addEventListener('click',e=>{if(e.target.id==='act')activate($('code').value,true);if(e.target.id==='nologo'){LOGO='';put1('enjaz-logo',null);draw()}});
+$('lic').addEventListener('change',async e=>{
+  if(e.target.id!=='logo'||!e.target.files[0])return;
+  try{const b=await createImageBitmap(e.target.files[0]),k=Math.min(1,480/b.width,240/b.height),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);LOGO=c.toDataURL('image/png');put1('enjaz-logo',LOGO);draw();say('أُضيف الشعار إلى التقرير.')}catch{say('لم نتمكن من قراءة الصورة. جربي PNG أو JPG.')}
+});
+document.querySelector('.edit').addEventListener('focusin',e=>{if(e.target.matches('input')&&!e.target.closest('#lic'))mark()});
 document.querySelector('.edit').addEventListener('input',e=>{
-  const t=e.target,d=t.dataset;
+  const t=e.target,d=t.dataset;if(t.closest('#lic'))return;
   if(d.m)S.meta[d.m]=t.value;
   else if(d.r!==undefined){const r=S.rows[d.r];if(d.c==='-1')r.id=t.value;else{r.s[d.c]=t.value;t.parentElement.className=isBad(t.value,+d.c)?'bad':''}}
   else if(d.k!==undefined){S.skills[d.k][d.p]=t.value;drawGrid()}
@@ -237,6 +283,7 @@ $('print').onclick=()=>{
   attempt('تقرير-تحليل-النتائج.html',`<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><title>تقرير تحليل النتائج</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap"><style>${css}</style></head><body class="solo"><main class="wrap cols"><button class="np main" onclick="print()" style="margin-bottom:14px">طباعة أو حفظ PDF</button>${c.outerHTML}</main></body></html>`,'text/html');
 };
 $('csv').onclick=()=>{
+  if(!isFull())return;
   if(!R.n)return say('أدخلي الدرجات أولًا.');
   const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
   const rows=[['الرقم',...S.skills.map((k,i)=>k.n||'مهارة '+(i+1)),'المجموع','النسبة %','المستوى','أضعف مهارة'],...R.ok.map(o=>[o.id,...o.s,f(o.t),f(o.p),o.lv,o.weak])];
@@ -244,6 +291,9 @@ $('csv').onclick=()=>{
 };
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+LOGO=get('enjaz-logo')||'';
+const link=()=>{if(!/^#k=/.test(location.hash))return false;const h=location.hash;history.replaceState(null,'',location.pathname);activate(h,true);return true};
+addEventListener('hashchange',link);if(!link()&&get('enjaz-key'))activate(get('enjaz-key'));
 }
 </script>
 </body>
