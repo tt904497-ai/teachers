@@ -21,3 +21,8 @@
 - `local/spec.py`: كل شاهد: البند، العنوان، صفحاته، وأماكن التغطية (أسماء الطالبات، رقم الهوية) بنسب مئوية. `local/pub.py` يطلع `build/files` و`files.json`، و`local/data.py` يبني `data.json` (البنود + النصوص) و`structure.json` لفولدر الدرايف.
 - `config.json`: `data` مسار data.json، و`theme` (nili/zumurrud/annab/layl)، و`hideEmpty` يخفي البند الفارغ لحد ما المعلمة ترفع فيه، و`certs` و`shelfLead` و`cvTitle` و`say` للعناوين.
 - الملف الذي فيه تغطية ينزل PDF من الصور المغطاة، مش الأصل.
+
+## واجهة «الاسم من الشواهد» (hero: name)
+- في config.json: `"hero":"name"` و`"theme":"toot"`، ومعهما `"tuck":true` لو النصف الأيمن من الاسم ليس فيه حرف نازل تحت السطر (مثل أمل)، فيدخل النص تحت الاسم ويكبر الاسم.
+- `make.py` يستدعي `name.py`: يرسم الاسم من خط ليلزار ويبني `mosaic.webp` من الصور المصغرة المحلية (يحتاج `pip install uharfbuzz fonttools brotli pillow`). ملفات درايف تُحمَّل صورها وقت العرض.
+- بدون `hero` يعمل الموقع بحرف المادة كما كان. موقع أمل الإيداء أول موقع بهذه الواجهة.

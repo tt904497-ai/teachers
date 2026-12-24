@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="{{theme}}">
+<html lang="ar" dir="rtl" data-theme="{{theme}}" data-hero="{{hero}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -19,8 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preload" href="fonts/reem-kufi-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/glyph.woff2" as="font" type="font/woff2" crossorigin>
+{{preload}}
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -48,7 +47,7 @@
 
 <script src="data.js"></script>
 <script src="qrcode.js"></script>
-<script src="letter.js"></script>
+<script src="{{herojs}}"></script>
 <script src="app.js"></script>
 </body>
 </html>

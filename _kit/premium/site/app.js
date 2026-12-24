@@ -48,11 +48,11 @@ const pic=a=>a.f.d?`<span class="dc">${DM.doc(a)}</span>`:`<img alt="${esc(a.f.t
 const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 
 /* ===== الصفحة الرئيسية ===== */
-let letter=null;
+let letter=null; const NAME=C.hero==='name', Hero=NAME?Mosaic:Letter;
 function home(){
   const total=ALL.length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), th=listOf('thanks'), certs=th.length?th:C.certs?listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g):[], cT=th.length||!C.certs?'شهادات الشكر':C.certs.title;
   $('#main').innerHTML=`
-  <section class="cover">
+  ${NAME?nameCover(total):`<section class="cover">
     <div class="who">
       <h1><span>${esc(C.first)}</span><small>${esc(C.rest)}</small></h1>
       <p class="role">${esc(C.role)} في ${esc(C.school)}</p>
@@ -63,7 +63,7 @@ function home(){
       <canvas id="letter" tabindex="0" role="img" aria-label="${count(total)} ترسم ${esc(C.glyphName)}. استخدم السهمين للتنقل بين الشواهد وزر الإدخال لفتح الشاهد."></canvas>
       <div class="cap" aria-live="polite"><p id="cap"></p><div class="seg" role="group" aria-label="طريقة عرض النقاط"><button data-mode="letter" aria-pressed="true">${esc(C.glyphName)}</button><button data-mode="bars" aria-pressed="false">توزيع البنود</button></div>${DM?DM.homeExtra:''}</div>
     </div>
-  </section>
+  </section>`}
   <section class="fihris" id="fihris"><div class="in">
     <h2>الفهرس</h2><p class="lead">${count(G.length,'it')} وفق نموذج متابعة الأداء الوظيفي للمعلمات. اضغط على البند لعرض بنوده الفرعية.</p>
     <ol>${G.map((g,i)=>{ const n=gCnt(g); return `<li><button aria-expanded="false" aria-controls="p-${g[0]}"><span class="no">${ar(i+1)}</span><span class="ti">${esc(g[1])}</span>${n||!g[3].some(k=>TXT[k])?strip(n):'<span></span>'}<span class="ct">${n?count(n):g[3].some(k=>TXT[k])?'محتوى نصي':'بلا شواهد بعد'}</span>${ic('down')}</button>
@@ -75,8 +75,8 @@ function home(){
   <section class="bio"><div class="in"><div class="vis">${visHTML()}</div><div class="cvx"><h2>${esc(C.cvTitle||'السيرة الذاتية')}</h2>${TXT.cv||''}<p class="acts">${listOf('cv').map(a=>`<a class="lnk" href="#cv/${esc(slug(a.f))}">${esc(a.f.t)}</a>`).join('')}</p></div></div></section>`;
   arabize($('#main'));
   fit(); if(letter) letter.stop();
-  letter=new Letter($('#letter'),{onHover:caption,onOpen:openA}); caption(null);
-  letter.ready().then(()=>letter.set(ALL,G.length,true));
+  const h=letter=new Hero($('#letter'),{onHover:NAME?namePop:caption,onOpen:openA}); NAME?namePop(null):caption(null);
+  h.ready().then(()=>{ h.set(ALL,G.length,!NAME||!home.seen); home.seen=1; });
   /* الفهرس */
   $$('.fihris ol>li>button').forEach(b=>b.onclick=()=>{ const o=b.getAttribute('aria-expanded')==='true'; $$('.fihris ol>li>button[aria-expanded=true]').forEach(x=>x!==b&&x.setAttribute('aria-expanded','false')); b.setAttribute('aria-expanded',String(!o)); });
   /* الشهادات */
@@ -162,7 +162,7 @@ M.addEventListener('click',e=>{ if(e.target===M||e.target.closest('[data-x]')||e
 /* ===== وضع العرض ===== */
 const W=$('#show'); let slides=[],si=0,sl=null;
 function show(){ const doc=G.map((g,i)=>[g,i]).filter(([g,i])=>gCnt(g)&&g[0]!=='g1');
-  slides=[()=>`<div class="s0"><canvas id="sl"></canvas><div><h1>${esc(C.first)}<small>${esc(C.rest)}</small></h1><p>${esc(C.role)} في ${esc(C.school)}</p><p class="yr">ملف الإنجاز للعام الدراسي ${esc(C.year)}</p></div></div>`,
+  slides=[()=>`<div class="s0${NAME?' sm':''}"><canvas id="sl"></canvas><div><h1>${esc(C.first)} <small>${esc(C.rest)}</small></h1><p>${esc(C.role)} في ${esc(C.school)}</p><p class="yr">ملف الإنجاز للعام الدراسي ${esc(C.year)}</p></div></div>`,
     ()=>`<div class="sv">${visHTML()}</div>`,
     ...doc.map(([g,i])=>()=>{ const all=ALL.filter(a=>a.gi===i),by=g[3].map(k=>light(listOf(k))).filter(l=>l.length).sort((a,b)=>b.length-a.length),p=[]; for(let r=0;p.length<4&&r<12;r++) by.forEach(l=>{ if(l[r]&&p.length<4) p.push(l[r]); });
       return `<div class="sg"><div class="tx"><span class="no">${ar(i+1)}</span><h1>${esc(g[1])}</h1><p>${count(all.length)}</p><ul>${g[3].filter(cnt).map(k=>`<li>${esc(sOf(k)[1])}<b>${ar(cnt(k))}</b></li>`).join('')}</ul></div><div class="pc n${p.length}">${p.map(a=>`<button data-ev="${a.k}/${esc(slug(a.f))}">${cover(a,{w:800,eager:1})}<b>${esc(a.f.n)}</b></button>`).join('')}</div></div>`; }),
@@ -170,7 +170,7 @@ function show(){ const doc=G.map((g,i)=>[g,i]).filter(([g,i])=>gCnt(g)&&g[0]!=='
   si=0; W.hidden=false; document.documentElement.classList.add('showing'); W.innerHTML=`<div class="deck"></div><div class="ctl"><button data-s="x">${ic('x')}<span>إنهاء العرض</span></button><div class="pg">${slides.map((_,i)=>`<button data-i="${i}" aria-label="شريحة ${ar(i+1)}"></button>`).join('')}</div><button data-s="p" aria-label="السابق">${ic('prev')}</button><button data-s="n" aria-label="التالي">${ic('next')}</button></div>`;
   const de=document.documentElement; if(de.requestFullscreen&&innerWidth>700) de.requestFullscreen().catch(()=>{}); slide(0); }
 function slide(i){ if(i<0||i>=slides.length) return; si=i; if(sl){ sl.stop(); sl=null; } const d=$('.deck',W); d.innerHTML=slides[i](); arabize(d); d.firstElementChild.classList.add('in-s'); $$('.pg button',W).forEach((b,j)=>b.setAttribute('aria-current',String(j===i))); $('[data-s=p]',W).disabled=!i; $('[data-s=n]',W).disabled=i===slides.length-1;
-  if(!i){ sl=new Letter($('#sl'),{passive:true}); sl.ready().then(()=>sl&&sl.set(ALL,G.length,true)); } }
+  if(!i){ sl=new Hero($('#sl'),{passive:true}); sl.ready().then(()=>sl&&sl.set(ALL,G.length,true)); } }
 function endShow(){ if(W.hidden) return; W.hidden=true; W.innerHTML=''; if(sl){ sl.stop(); sl=null; } document.documentElement.classList.remove('showing'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
 W.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.ev){ const [k,...r]=b.dataset.ev.split('/'); location.hash='#'+k+'/'+r.join('/'); } else if(b.dataset.i) slide(+b.dataset.i); else if(b.dataset.s==='x') endShow(); else slide(si+(b.dataset.s==='n'?1:-1)); });
 let tx=0; W.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}); W.addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>60) slide(si+(d>0?1:-1)); },{passive:true});
@@ -181,7 +181,7 @@ async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الط
   P.innerHTML=`<section class="p0"><canvas id="pl"></canvas><h1>${esc(C.first)} ${esc(C.rest)}</h1><p>${esc(C.role)}، ${esc(C.school)}</p><p>ملف الإنجاز للعام الدراسي ${esc(C.year)}</p><div class="pq">${qrSVG(link(''))}<span>الملف كاملًا</span></div></section>
   <section class="p1"><h2>بنود الملف وشواهده</h2>${G.map((g,i)=>`<div class="pg1"><div><h3>${ar(i+1)}. ${esc(g[1])}</h3><ul>${g[3].map(k=>`<li><span>${esc(sOf(k)[1])}</span><b>${cnt(k)?count(cnt(k)):TXT[k]?'نص':'—'}</b></li>`).join('')}</ul></div>${qrSVG(link(g[0]))}</div>`).join('')}
   <div class="sig"><p>المعلمة: ${esc(C.first)} ${esc(C.rest)}</p><p>مديرة المدرسة: ${esc(C.principal)}</p></div></section>`;
-  arabize(P); P.classList.add('prep'); const c=$('#pl'),l=new Letter(c,{passive:true,still:true}); await l.ready(); l.set(ALL,G.length); await new Promise(r=>setTimeout(r,250)); const im=new Image(); im.src=c.toDataURL(); await im.decode().catch(()=>{}); c.replaceWith(im); l.stop(); P.classList.remove('prep'); $('#toast').classList.remove('on'); window.print(); }
+  arabize(P); P.classList.add('prep'); const c=$('#pl'),l=new Hero(c,{passive:true,still:true}); await l.ready(); l.set(ALL,G.length); await new Promise(r=>setTimeout(r,250)); const im=new Image(); im.src=c.toDataURL(); await im.decode().catch(()=>{}); c.replaceWith(im); l.stop(); P.classList.remove('prep'); $('#toast').classList.remove('on'); window.print(); }
 
 /* ===== ربط الدرايف ===== */
 const jsonp=url=>new Promise((res,rej)=>{ const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{done();rej('timeout')},25000),done=()=>{clearTimeout(t);delete window[cb];s.remove()}; window[cb]=d=>{done();res(d)}; s.onerror=()=>{done();rej('net')}; s.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.head.append(s); });
