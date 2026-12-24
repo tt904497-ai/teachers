@@ -1,0 +1,6 @@
+<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><meta name=robots content=noindex><title>جارٍ</title><pre id=o>جارٍ الفحص</pre><script src="data.js"></script><script>
+const L=Object.entries(F0).flatMap(([k,v])=>v.filter(f=>f.id).map((f,i)=>({k,f}))),bad=[];
+const t=(a,n)=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>8);i.onerror=()=>r(false);i.src=`https://drive.google.com/thumbnail?id=${a.f.id}&sz=w200&r=${n}`;});
+(async()=>{let q=L.slice();for(let n=0;n<4&&q.length;n++){const f=[];for(let i=0;i<q.length;i+=6){const s=q.slice(i,i+6),r=await Promise.all(s.map(a=>t(a,n)));r.forEach((x,j)=>x||f.push(s[j]));await new Promise(r=>setTimeout(r,250));}q=f;await new Promise(r=>setTimeout(r,1500));}
+o.textContent='DONE '+q.length+' of '+L.length+'\n'+q.map(a=>a.k+'|'+a.f.k+'|'+a.f.id+'|'+(a.f.g||'')+'|'+a.f.t).join('\n');document.title='تم';})()
+</script>
