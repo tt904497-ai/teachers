@@ -11,7 +11,7 @@ for x in E:
     for n,s in enumerate(x['src']):
         im=ImageOps.exif_transpose(Image.open(s)).convert('RGB'); W,H=im.size
         for b in x['mask'].get(n,[]):
-            d=ImageDraw.Draw(im); q=[b[0]*W/100,b[1]*H/100,b[2]*W/100,b[3]*H/100]; d.rounded_rectangle(q,radius=(q[3]-q[1])*.28,fill=x['col'] or (205,214,212))
+            d=ImageDraw.Draw(im); q=[b[0]*W/100,b[1]*H/100,b[2]*W/100,b[3]*H/100]; d.rounded_rectangle(q,radius=min((q[3]-q[1])*.28,10),fill=x['col'] or (205,214,212))
         if x['rot']: im=im.rotate(x['rot'],expand=True)
         if x['crop']: c=x['crop']; W,H=im.size; im=im.crop((int(c[0]*W/100),int(c[1]*H/100),int(c[2]*W/100),int(c[3]*H/100)))
         mw=1600 if im.width>im.height else 1240
@@ -19,7 +19,8 @@ for x in E:
         pages.append(im)
     r={'t':x['t'],'k':x['k'],'s':'n'+key}
     if x['g']: r['g']=x['g']
-    if x['mask']: r['note']='حُجب رقم الهوية الوطنية.' if x['leaf'] in ('growth','volunteer') else 'حُجبت أسماء الطالبات حفاظًا على خصوصيتهن.'
+    if x['mask']: r['note']='حُجب رقم الهوية الوطنية.' if x['leaf'] in ('growth','volunteer','committees') else 'حُجبت أسماء الطالبات حفاظًا على خصوصيتهن.'
+    if x.get('note'): r['note']=x['note']
     if x['leaf']=='booklet': r['note']='مختارات من ست صفحات من الملزمة الأصلية.'
     for n,im in enumerate(pages): im.save(f'{OUT}/p/{key}-{n+1}.webp',quality=80,method=5)
     t=pages[0].copy(); t.thumbnail((640,640)); t.save(f'{OUT}/t/{key}.webp',quality=78,method=5); r['th']=f't/{key}.webp'
