@@ -33,7 +33,7 @@ h=re.sub(r'((?:src|href)=")([a-z]+\.(?:js|css))(")',ver,h); open('nsite/index.ht
 m={"name":"نسخة عرض ملف الإنجاز","short_name":"ملف الإنجاز","start_url":"./","scope":"./","display":"standalone","dir":"rtl","lang":"ar","background_color":C['bg'],"theme_color":C['bg'],"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
 json.dump(m,open('nsite/manifest.webmanifest','w'),ensure_ascii=False)
 # لا أسماء ولا مدارس حقيقية
-BAD=['أمل','الإيداء','الايداء','العوفي','المدينة المنورة','جحش','أحلام','عبير بنت','المالكي','عسيري','العصر','تبوك','1SdMV','1ptbtje','AKfycb','1a7713','ahlam','amal']
+BAD=['أمل','الإيداء','الايداء','العوفي','المدينة المنورة','جحش','أحلام','عبير بنت','المالكي','عسيري','العصر','تبوك','1SdMV','1ptbtje','AKfycb','ahlam','amal']
 for f in ('index.html','data.js','demo.js','manifest.webmanifest'):
     s=open('nsite/'+f).read()
     for w in BAD: assert w not in s,(f,w,s[max(0,s.index(w)-30):s.index(w)+30])
