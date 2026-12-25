@@ -1,0 +1,9 @@
+<!doctype html><html dir=rtl lang=ar data-theme="toot" data-hero="name"><meta charset=utf-8><link rel=stylesheet href="app.css"><style>
+body{background:var(--nili);color:#fff;margin:0}#og{position:relative;width:1200px;height:630px;background:var(--nili)}#og canvas{position:absolute;left:52px;top:36px;width:800px;height:480px}
+#og>div{position:absolute;right:56px;bottom:40px;text-align:right}#og h1{font:400 78px/1.15 Lalezar}#og p{font-size:27px;line-height:1.6;color:var(--mist)}
+#ic{width:512px;height:512px;display:grid;place-items:center;background:var(--nili)}#ic canvas{width:450px;height:330px}</style>
+<body><div id=og><canvas></canvas><div><h1>اسمك من شواهدك</h1><p>ملف إنجاز إلكتروني، اكتبي اسمك وجرّبيه</p></div></div><div id=ic><canvas></canvas></div>
+<script src="data.js"></script><script src="mosaic.js"></script><script>
+const slug=f=>f.id,ALLT=Object.keys(C.tiles.m).map(k=>({gi:0,f:{id:k}})),[a,b]=document.querySelectorAll('canvas'); C.sheet='mosaic-arabic.webp';
+(async()=>{for(const [c,l] of [[a,ALLT],[b,ALLT.slice(0,24)]]){const m=new Mosaic(c,{passive:true,still:true});await m.ready();m.set(l,1);}await document.fonts.ready;setTimeout(()=>document.title='ok',400)})()
+</script>

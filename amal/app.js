@@ -94,7 +94,7 @@ function caption(a){ const c=$('#cap'); if(!c) return; const touch=matchMedia('(
 
 /* ===== صفحة البند ===== */
 const band=(k,gi,sub)=>`<header class="band"><div class="in">${sub?`<a class="up" href="#${G[gi][0]}">${ar(gi+1)}. ${esc(G[gi][1])}</a>`:`<a class="up" href="#home">الفهرس</a>`}
-  <h1>${esc(titleOf(k))}</h1><div class="meta"><span>${(n=>n?count(n):(sub?TXT[k]:G[gi][3].some(x=>TXT[x]))?'محتوى نصي':'بلا شواهد بعد')(sub?cnt(k):gCnt(G[gi]))}${sub?'':' في '+count(G[gi][3].length,'sub')}</span>
+  <h1>${esc(titleOf(k))}</h1><div class="meta"><span>${(n=>n?count(n):(sub?TXT[k]:G[gi][3].some(x=>TXT[x]))?'محتوى نصي':'بلا شواهد بعد')(sub?cnt(k):gCnt(G[gi]))}${sub?'':' في '+count(G[gi][3].length,'sub').replace('بندان فرعيان','بندين فرعيين')}</span>
   <button data-qr="${k}">${ic('qr')}باركود البند</button><button data-share="${k}">${ic('link')}نسخ الرابط</button></div></div></header>`;
 function group(gi){ const g=G[gi];
   $('#main').innerHTML=band(g[0],gi,false)+`<div class="in subs">${g[3].map(k=>{ const l=listOf(k); return `<a class="sb${l.length?'':' no'}" href="#${k}"><span class="ico">${icon(k)}</span><span class="tx"><b>${esc(sOf(k)[1])}</b><small>${l.length?count(l.length):TXT[k]?'محتوى نصي':'بلا شواهد بعد'}</small></span><span class="pk">${light(l).slice(0,3).map(a=>cover(a,{w:300})).join('')}</span></a>`; }).join('')}</div>`

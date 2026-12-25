@@ -26,3 +26,9 @@
 - في config.json: `"hero":"name"` و`"theme":"toot"`، ومعهما `"tuck":true` لو النصف الأيمن من الاسم ليس فيه حرف نازل تحت السطر (مثل أمل)، فيدخل النص تحت الاسم ويكبر الاسم.
 - `make.py` يستدعي `name.py`: يرسم الاسم من خط ليلزار ويبني `mosaic.webp` من الصور المصغرة المحلية (يحتاج `pip install uharfbuzz fonttools brotli pillow`). ملفات درايف تُحمَّل صورها وقت العرض.
 - بدون `hero` يعمل الموقع بحرف المادة كما كان. موقع أمل الإيداء أول موقع بهذه الواجهة.
+
+## نسخة عرض «الاسم من الشواهد» (teachers/demo-name)
+نفس تصميم `hero:"name"` بمعلمة ومدرسة افتراضيتين و114 شاهدًا مرسومًا داخل الصفحة. أي اسم يُكتب في «جرّبيه باسمك» يتكوّن من صور الشواهد.
+- البناء: `python3 demo-name/build.py`، ثم خادم على 8123 يخدم `nsite/` في `/teachers/demo-name/`، ثم `tiles.py` ثم `build.py` ثم `art.py` ثم `build.py`، وانسخ `nsite/` إلى `teachers/demo-name/`.
+- `mosaic.js` بدون `C.name` يرسم الاسم من خط ليلزار في المتصفح، و`tuck:"auto"` يضع النص تحت الاسم إذا سمح شكله.
+- رابط مخصص: `teachers/demo-name/#for/<الاسم>/<المادة>/<اللون>`؛ الألوان: toot nili zumurrud annab layl.
