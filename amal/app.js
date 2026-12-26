@@ -235,6 +235,6 @@ document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowe
   if(!W.hidden&&!V.open){ if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)&&!(e.target.dataset&&e.target.dataset.ev)){ e.preventDefault(); slide(si+1); } else if(['ArrowRight','PageUp'].includes(e.key)){ e.preventDefault(); slide(si-1); } else if(e.key==='Escape') endShow(); } });
 addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>40),{passive:true});
 if(DM){ DM.boot(); trim(); index(); } else { try{ ED=JSON.parse(store.get(EK)||'null'); }catch(e){} derive(); } foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
-const sync=d=>{ const ck=cur&&cur.k+'/'+slug(cur.f), ch=drive(d); if(ck) cur=ALL.find(a=>a.k+'/'+slug(a.f)===ck)||cur; if(ch){ const y=scrollY,v=V.open; if(!v&&W.hidden) render(page); scrollTo(0,y); if(!v&&location.hash.includes('/')) route(); } };
+const sync=d=>{ const ck=cur&&cur.k+'/'+slug(cur.f), ch=drive(d); if(ck) cur=ALL.find(a=>a.k+'/'+slug(a.f)===ck)||cur; if(ch){ const y=scrollY,v=V.open,hk=decodeURIComponent(location.hash.slice(1)).split('/')[0]; if(!v&&W.hidden) render(page==='home'&&hk&&giOf(hk)>=0?hk:page); /* بند كان فارغًا قبل وصول ملفات المعلمة */ scrollTo(0,y); if(!v&&location.hash.includes('/')) route(); } };
 /* النسخة المحفوظة أولًا لأنها أسرع، ثم الأحدث إذا انتهت مدتها */
 if(C.script) jsonp(C.script+(C.script.includes('?')?'&':'?')+'fast=1').then(d=>{ sync(d); if(d&&d.stale) return jsonp(C.script).then(sync); }).catch(()=>{});
