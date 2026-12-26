@@ -14,6 +14,7 @@ const PARENT_NAME   = 'ملفات إنجاز في صورة موقع إلكترو
 const ROOT_NAME     = 'ملف إنجاز – أحلام عسيري (ارفعي ملفاتك هنا)'; // أول معلمة (الافتراضي لو الموقع ما بعتش root)
 const TEACHER_EMAIL = '';
 const CACHE_SECONDS = 120;
+const OLD_SECONDS   = 21600; // نسخة احتياطية من الفهرس تفتح بسرعة لحد ما الجديد يجهز
 const EDIT_PAGE     = 'https://tt904497-ai.github.io/teachers/edit/';
 const EDIT_FILE     = 'تعديلات الموقع (لا تحذفي هذا الملف).json';
 const MAX_MB        = 30;
@@ -262,40 +263,77 @@ function route_(p) {
     rootId = f.getId();
   }
   if (!rootId) return JSON.stringify({ ok: false, error: 'لا يوجد فولدر' });
-  const cache = CacheService.getScriptCache(), ck = 'idx:' + rootId;
-  let json = p.refresh ? null : cache.get(ck);
-  if (!json) {
-    json = JSON.stringify(buildIndex_(rootId));
-    try { cache.put(ck, json, CACHE_SECONDS); } catch (err) { /* أكبر من حد الكاش: يتقري من الدرايف كل مرة */ }
-  }
+  const cache = CacheService.getScriptCache();
+  let json = p.refresh ? null : cache.get('idx:' + rootId);
+  if (!json && p.fast) { json = cache.get('old:' + rootId); if (json) return json.replace('{"ok":true', '{"ok":true,"stale":1'); }
+  return json || putIndex_(rootId, buildIndex_(rootId));
+}
+
+function putIndex_(id, d) {
+  const json = JSON.stringify(d), cache = CacheService.getScriptCache();
+  try { cache.put('idx:' + id, json, CACHE_SECONDS); cache.put('old:' + id, json, OLD_SECONDS); } catch (err) { /* أكبر من حد الكاش: يتقري من الدرايف كل مرة */ }
   return json;
+}
+
+// بعد تعديل من صفحة المعلمة: يتعدل الفهرس المحفوظ بدل قراءة الدرايف كله من جديد
+function touchIndex_(id, change) {
+  const cache = CacheService.getScriptCache(), json = cache.get('old:' + id);
+  if (!json) { cache.remove('idx:' + id); return; }
+  const d = JSON.parse(json); change(d); putIndex_(id, d);
 }
 
 function buildIndex_(id) {
   const root = DriveApp.getFolderById(id);
-  const groups = [];
+  const groups = [], ids = [], subIds = [];
   const mains = root.getFolders();
   while (mains.hasNext()) {
     const m = mains.next();
-    const g = { name: m.getName(), id: m.getId(), files: listFiles_(m), subs: [] };
+    const g = { name: m.getName(), id: m.getId(), files: [], subs: [] };
+    ids.push(g.id);
     const subs = m.getFolders();
-    while (subs.hasNext()) {
-      const s = subs.next();
-      g.subs.push({ name: s.getName(), id: s.getId(), files: listFiles_(s), folders: listFolders_(s) });
-    }
+    while (subs.hasNext()) { const s = subs.next(), o = { name: s.getName(), id: s.getId(), files: [], folders: [] }; ids.push(o.id); subIds.push(o.id); g.subs.push(o); }
     g.subs.sort(function (a, b) { return a.name.localeCompare(b.name, 'ar', { numeric: true }); });
     groups.push(g);
   }
   groups.sort(function (a, b) { return a.name.localeCompare(b.name, 'ar', { numeric: true }); });
+  const files = inFolders_(ids, 'searchFiles'), folders = files && inFolders_(subIds, 'searchFolders');
+  groups.forEach(function (g) {
+    g.files = files ? sortFiles_(files[g.id] || []) : listFiles_(DriveApp.getFolderById(g.id));
+    g.subs.forEach(function (s) {
+      const f = files && folders ? null : DriveApp.getFolderById(s.id);
+      s.files = f ? listFiles_(f) : sortFiles_(files[s.id] || []);
+      s.folders = f ? listFolders_(f) : (folders[s.id] || []).map(function (x) { return { id: x.getId(), name: x.getName() }; });
+    });
+  });
   return { ok: true, updated: new Date().toISOString(), groups: groups, edits: readEdits_(root) };
 }
+
+// كل محتوى الفولدرات ببحث واحد بدل ما يفتحها واحد واحد. ولو الملفات كتير أو البحث فشل يرجّع null ونقرأ بالطريقة العادية
+function inFolders_(ids, how) {
+  const out = {};
+  try {
+    for (let i = 0; i < ids.length; i += 40) {
+      const it = DriveApp[how]('(' + ids.slice(i, i + 40).map(function (x) { return "'" + x + "' in parents"; }).join(' or ') + ') and trashed = false');
+      let n = 0;
+      while (it.hasNext()) {
+        if (++n > 80) return null;
+        const f = it.next(), ps = f.getParents();
+        while (ps.hasNext()) { const p = ps.next().getId(); if (ids.indexOf(p) >= 0) (out[p] = out[p] || []).push(f); }
+      }
+    }
+  } catch (err) { return null; }
+  return out;
+}
+
+function info_(f) { return { id: f.getId(), name: f.getName(), mime: f.getMimeType(), t: f.getDateCreated().getTime() }; }
+function sortFiles_(a) { return a.map(info_).sort(function (x, y) { return x.t - y.t; }); }
 
 function listFiles_(folder) {
   const out = [], it = folder.getFiles();
   while (it.hasNext()) {
     const f = it.next();
     if (f.isTrashed()) continue;
-    out.push({ id: f.getId(), name: f.getName(), mime: f.getMimeType(), t: f.getDateCreated().getTime() });
+    out.push(info_(f));
   }
   out.sort(function (a, b) { return a.t - b.t; });
   return out;
@@ -332,11 +370,23 @@ function edit_(q) {
   const w = t.length > 15 && PropertiesService.getScriptProperties().getProperty('T_' + t);
   if (!w) return { ok: false, code: 'link', error: 'اللينك غير صالح' };
   const who = JSON.parse(w), root = DriveApp.getFolderById(who.r);
-  const fresh = function () { CacheService.getScriptCache().remove('idx:' + who.r); };
-  if (q.do === 'load')   { const d = buildIndex_(who.r); d.slug = who.s; d.maxMb = MAX_MB; return d; }
-  if (q.do === 'save')   { const d = saveEdits_(root, q.patch || {}); fresh(); return { ok: true, edits: d }; }
-  if (q.do === 'upload') { const f = upload_(root, q); fresh(); return { ok: true, file: f }; }
-  if (q.do === 'trash')  { trash_(root, String(q.id || '')); fresh(); return { ok: true }; }
+  if (q.do === 'load') { // السريع: التعديلات فورًا، والملفات من النسخة المحفوظة إن وُجدت
+    const old = CacheService.getScriptCache().get('old:' + who.r), d = old ? JSON.parse(old) : { ok: true, groups: [], part: 1 };
+    if (!old) d.edits = readEdits_(root);
+    d.slug = who.s; d.maxMb = MAX_MB; return d;
+  }
+  if (q.do === 'index')  { const d = buildIndex_(who.r); putIndex_(who.r, d); return d; }
+  if (q.do === 'save')   { const e = saveEdits_(root, q.patch || {}); touchIndex_(who.r, function (d) { d.edits = e; }); return { ok: true, edits: e }; }
+  if (q.do === 'upload') {
+    const u = upload_(root, q);
+    touchIndex_(who.r, function (d) { let hit = 0; d.groups.forEach(function (g) { g.subs.forEach(function (s) { if (s.id === u.sub) { s.files.push(u.file); hit = 1; } }); }); if (!hit) d.groups = buildIndex_(who.r).groups; });
+    return { ok: true, file: u.file };
+  }
+  if (q.do === 'trash') {
+    const id = String(q.id || ''); trash_(root, id);
+    touchIndex_(who.r, function (d) { d.groups.forEach(function (g) { g.subs.forEach(function (s) { s.files = s.files.filter(function (f) { return f.id !== id; }); }); }); });
+    return { ok: true };
+  }
   return { ok: false, error: 'طلب غير معروف' };
 }
 
@@ -357,7 +407,7 @@ function upload_(root, q) {
   if (data.length * 0.75 > MAX_MB * 1048576) throw new Error('حجم الملف أكبر من ' + MAX_MB + ' ميجابايت');
   const folder = leafFolder_(root, +q.g, +q.j, q.gn, q.ln);
   const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(data), TYPES[ext], title + '.' + ext));
-  return { id: f.getId(), name: f.getName(), mime: f.getMimeType(), t: f.getDateCreated().getTime() };
+  return { file: info_(f), sub: folder.getId() };
 }
 
 // فولدر البند: بالرقم زي «03.4 …»، ولو مش موجود يتعمل

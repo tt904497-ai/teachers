@@ -29,19 +29,26 @@ const mk=(m,n)=>/pdf/.test(m)?'pdf':/^image\//.test(m)?'img':/^video\//.test(m)?
 const loc=u=>/^(https?:|\/)/.test(u)?u:BASE+(C.base||'')+u;
 const thumb=f=>LOCAL.get(f.id)||(f.th?loc(f.th):f.src?(f.k==='img'?loc(f.src):''):f.k==='yt'?`https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/mqdefault.jpg`:f.id&&f.k!=='folder'?`https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w240`:'');
 const HID=/^\s*مخفي\s*[-–:_]?\s*/;
+const linkFile=l=>{ const u=String(l.u),m=r=>(u.match(r)||[])[1],y=m(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/),d=m(/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|(?:open|uc)\?(?:.*&)?id=)([\w-]{20,})/),o=m(/drive\.google\.com\/drive\/(?:u\/\d+\/)?(?:mobile\/)?folders\/([\w-]{20,})/),
+    g=u.match(/docs\.google\.com\/(presentation|document|spreadsheets)\/(?:u\/\d+\/)?d\/(?!e\/)([\w-]{20,})/),c=u.match(/canva\.com\/design\/([\w-]+)\/([\w-]+)\/(?:view|watch)/),q=m(/(docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform)/);
+  return {t:String(l.t),at:l.at,lk:1,...(y?{id:y,k:'yt'}:d?{id:d,k:'file'}:o?{id:o,k:'folder'}:g?{id:g[2],u,em:`https://docs.google.com/${g[1]}/d/${g[2]}/preview`,k:{presentation:'pptx',document:'docx',spreadsheets:'xlsx'}[g[1]]}:c?{u:`https://www.canva.com/design/${c[1]}/${c[2]}/view?embed`,k:'canva'}:q?{u,em:`https://${q}?embedded=true`,k:'link'}:{u,k:'link'})}; };
+/* ما أُضيف أو حُذف في هذه الجلسة، حتى لا يختفي إذا وصل فهرس أقدم منه */
+const NEW=[],GONE=new Set(),no_=(x,re)=>+(String(x.name).replace(HID,'').match(re)||[])[1];
+function keep(){ const G=IDX.groups=IDX.groups||[]; G.forEach(g=>(g.subs||[]).forEach(s=>s.files=(s.files||[]).filter(f=>!GONE.has(f.id))));
+  NEW.forEach(x=>{ if(GONE.has(x.f.id)) return; let g=G.find(z=>no_(z,/^\s*(\d+)/)===x.g); if(!g) G.push(g={name:x.g+'- '+x.gn,subs:[]}); let y=g.subs.find(z=>no_(z,/^\s*\d+\s*[.\-_]\s*(\d+)/)===x.j); if(!y) g.subs.push(y={name:`${x.g}.${x.j} ${x.n}`,files:[]}); y.files=y.files||[]; if(!y.files.some(f=>f.id===x.f.id)) y.files.push(x.f); }); }
 function build(){ LV=[]; const seen=new Map();
   GR=G0.map((g,i)=>({n:g[1],l:g[3].map((k,j)=>{ const l={k,n:(S0.find(s=>s[0]===k)||[k,k])[1],g:i+1,j:j+1,gn:g[1],f:(F0[k]||[]).filter(f=>!f.x).map(f=>{ const o={...f,sl:slug(f)}; if(f.id) seen.set(f.id,o); return o; })}; LV.push(l); return l; })}));
   ((IDX&&IDX.groups)||[]).forEach(x=>{ const m=String(x.name).replace(HID,'').match(/^\s*(\d+)/),g=m&&GR[+m[1]-1]; if(!g) return; const base=g.l.slice();
     (x.subs||[]).forEach(y=>{ const nm=String(y.name).replace(HID,''),q=nm.match(/^\s*(\d+)\s*[.\-_]\s*(\d+)\s*[-–.)]?\s*(.*)$/); let l=q&&base[+q[2]-1]; if(!l){ if(!(y.files||[]).length) return; l={k:'d'+y.id,n:(q?q[3]:nm).trim(),gn:g.n,f:[]}; g.l.push(l); LV.push(l); }
       (y.files||[]).forEach(f=>{ if(seen.has(f.id)) return; const o={id:f.id,sl:f.id,t:String(f.name).replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/_/g,' ').trim(),k:mk(f.mime||'',f.name),at:f.t,own:1}; seen.set(f.id,o); l.f.push(o); }); }); });
-  Object.entries(ED.links||{}).forEach(([id,v])=>{ const l=LV.find(l=>l.k===v.k); if(l) l.f.push({sl:'r'+id,rid:id,t:v.t,u:v.u,k:'link',at:v.at,own:1}); });
+  Object.entries(ED.links||{}).forEach(([id,v])=>{ const l=LV.find(l=>l.k===v.k); if(l) l.f.push({...linkFile(v),sl:'r'+id,rid:id,own:1}); });
   LV.forEach(l=>l.f.forEach(f=>{ f.l=l; f.o=f.t; f.t=(ED.title||{})[f.sl]||f.t; f.hid=!!(ED.hide||{})[f.sl]; })); }
 const all=()=>LV.flatMap(l=>l.f);
 const upl=()=>LV.filter(l=>l.g);
 
 /* ===== التنقل بين الشاشات ===== */
 let view='home', dirty=null, busy=false;
-const VW={home,add,text,sec:x=>section(x),items,lnk};
+const VW={home,add,text,sec:x=>section(x),items};
 function show(v,a){ view=v; $('#back').hidden=v==='home'; M.innerHTML=''; dirty=null; VW[v](a); scrollTo(0,0); const h=$('h1',M); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } }
 const go=(v,a)=>{ history.pushState({v,a},''); show(v,a); };
 const back=()=>history.back();
@@ -57,19 +64,19 @@ SH.addEventListener('click',e=>{ if(e.target===SH) SH.close(); }); PK.addEventLi
 async function work(b,label,fn){ if(b.getAttribute('aria-busy')) return; const t=b.textContent; b.textContent=label; b.setAttribute('aria-busy','true'); try{ await fn(); return true; }catch(e){ toast(e instanceof Bad?e.message:'حدث خطأ غير متوقع. حاولي مرة أخرى.'); if(!(e instanceof Bad)) console.error(e); return false; }finally{ b.textContent=t; b.removeAttribute('aria-busy'); } }
 
 /* ===== الرئيسية ===== */
-const th=f=>`<span class="th">${{img:'صورة',pdf:'PDF',docx:'وورد',pptx:'عرض',xlsx:'جدول',vid:'فيديو',yt:'فيديو',link:'رابط',folder:'مجلد'}[f.k]||'ملف'}${(u=>u?`<img alt="" loading="lazy" src="${esc(u)}" onerror="this.remove()">`:'')(thumb(f))}</span>`;
+const th=f=>`<span class="th">${{canva:'كانفا',img:'صورة',pdf:'PDF',docx:'وورد',pptx:'عرض',xlsx:'جدول',vid:'فيديو',yt:'فيديو',link:'رابط',folder:'مجلد'}[f.k]||'ملف'}${(u=>u?`<img alt="" loading="lazy" src="${esc(u)}" onerror="this.remove()">`:'')(thumb(f))}</span>`;
 const row=(f,sub)=>`<button class="it${f.hid?' hid':''}" data-it="${esc(f.sl)}">${th(f)}<span><b>${esc(ar(f.t))}</b><small>${f.hid?'مخفي من الملف':esc(sub||KIND[f.k]||'ملف')}</small></span>${ic('next')}</button>`;
 const bind=()=>$$('[data-it]',M).forEach(b=>b.onclick=()=>item(all().find(f=>f.sl===b.dataset.it)));
 function home(){ const rec=all().filter(f=>f.own&&f.at).sort((a,b)=>b.at-a.at).slice(0,6);
   M.innerHTML=`<div class="lead"><div class="in"><h1>أهلًا أ. ${esc(C.first)}</h1><p>أي تعديل هنا يظهر في ملفك مباشرة بعد حفظه.</p>
     <button class="add" data-go="add">${ic('up')}<span><b>إضافة ملف</b><small>صورة أو PDF أو وورد أو عرض تقديمي</small></span></button></div></div>
   <div class="in"><ul class="menu">
-    <li><button data-go="lnk">${ic('link')}<span><b>إضافة رابط</b><small>فيديو يوتيوب أو عرض كانفا أو ملف درايف</small></span>${ic('next')}</button></li>
+    <li><button data-go="add" data-a="link">${ic('link')}<span><b>إضافة رابط</b><small>فيديو يوتيوب أو عرض كانفا أو ملف درايف</small></span>${ic('next')}</button></li>
     <li><button data-go="text">${ic('pen')}<span><b>تعديل الكلام</b><small>المؤهلات والدورات والرؤية والرسالة وبقية النصوص</small></span>${ic('next')}</button></li>
     <li><button data-go="items">${ic('list')}<span><b>تعديل الشواهد</b><small>تغيير عنوان شاهد أو إخفاؤه</small></span>${ic('next')}</button></li></ul>
   ${rec.length?`<section class="sec"><h2>آخر ما أضفتِه</h2>${rec.map(f=>row(f,f.l.n)).join('')}</section>`:''}
   <p class="note"><b>هذا الرابط خاص بك.</b> من يملكه يستطيع التعديل على ملفك، فلا ترسليه لأحد. لمشاركة الملف استخدمي «فتح الملف» في الأعلى.</p></div>`;
-  $$('[data-go]',M).forEach(b=>b.onclick=()=>go(b.dataset.go)); bind(); }
+  $$('[data-go]',M).forEach(b=>b.onclick=()=>go(b.dataset.go,b.dataset.a)); bind(); }
 
 /* ===== اختيار البند ===== */
 let lastLeaf=null;
@@ -93,42 +100,44 @@ async function shrink(f,ext){ if(!['jpg','jpeg','png','webp','heic'].includes(ex
   const z=Math.min(1,2400/Math.max(b.width,b.height)); if(z===1&&ext==='png'&&f.size<1.5e6) return [f,ext];
   const c=document.createElement('canvas'); c.width=Math.round(b.width*z); c.height=Math.round(b.height*z); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.imageSmoothingQuality='high'; x.drawImage(b,0,0,c.width,c.height); const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)); return o?[o,'jpg']:[f,ext]; }
 const b64=f=>new Promise((a,b)=>{ const r=new FileReader(); r.onload=()=>a(String(r.result).split(',')[1]||''); r.onerror=()=>b(new Bad('تعذرت قراءة الملف من الجهاز.')); r.readAsDataURL(f); });
-function add(){ let L=[],n=0;
-  M.innerHTML=`<div class="in"><div class="title"><h1>إضافة ملف</h1></div><div class="f"><ul class="files"></ul><label class="drop">${ic('up')}<span></span><input class="vh" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.mp4,.mov,image/*"></label></div>
-  ${pickHTML}<label class="ck"><input type="checkbox" id="priv"><span><b>راجعتُ الملفات</b> ولا يظهر فيها رقم هوية أو رقم جوال أو أسماء طالبات. الملف متاح لكل من لديه رابط ملف الإنجاز.</span></label>
+const cnt2=(f,l)=>[f&&files(f),l&&(l===1?'رابط واحد':l===2?'رابطان':ar(l)+(l<11?' روابط':' رابطًا'))].filter(Boolean).join(' و');
+const url=v=>{ v=v.trim(); if(!v) return ''; if(!/^https?:\/\//i.test(v)) v='https://'+v; v=v.replace(/^http:/i,'https:'); try{ return /\.[a-z]{2,}$/i.test(new URL(v).hostname)&&!/[\s"'<>]/.test(v)?v:''; }catch(e){ return ''; } };
+const canvaEdit=u=>/canva\.com\/design\/[^?#]*\/edit/i.test(u);
+function add(first){ let L=[],n=0;
+  M.innerHTML=`<div class="in"><div class="title"><h1>إضافة ملف أو رابط</h1></div><div class="f"><ul class="files"></ul><label class="drop">${ic('up')}<span></span><input class="vh" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.mp4,.mov,image/*"></label></div>
+  <button class="lkb">${ic('link')}<span><b>إضافة رابط</b><small>يوتيوب أو كانفا أو درايف أو أي موقع</small></span></button>
+  ${pickHTML}<label class="ck"><input type="checkbox" id="priv"><span><b>راجعتُ ما أضفتُه</b> ولا يظهر فيه رقم هوية أو رقم جوال أو أسماء طالبات. ملف الإنجاز متاح لكل من لديه رابطه.</span></label>
   <div class="bar"><button class="btn" id="send">إضافة إلى الملف</button></div></div>`;
-  const ul=$('.files',M),dr=$('.drop',M),inp=$('input[type=file]',M),leaf=picker(),ck=$('#priv');
-  const lab=()=>{ dr.classList.toggle('sm',!!L.length); $('span',dr).innerHTML=L.length?'إضافة ملفات أخرى':'اختاري الملف أو صوّريه<br><small>يمكنك اختيار أكثر من ملف</small>'; };
+  const ul=$('.files',M),dr=$('.drop',M),inp=$('input[type=file]',M),leaf=picker(),ck=$('#priv'),lb=$('.lkb',M);
+  const lab=()=>{ dr.classList.toggle('sm',!!L.length); $('span',dr).innerHTML=L.length?'اختيار ملفات من الجهاز':'اختاري الملف أو صوّريه<br><small>يمكنك اختيار أكثر من ملف</small>'; };
+  const put=(o,html)=>{ const li=o.li=document.createElement('li'); li.innerHTML=html; $('.ib',li).onclick=()=>{ L=L.filter(x=>x!==o); li.remove(); lab(); }; ul.append(li); L.push(o); o.ti=$('.ti',li); o.ti.oninput=e=>good(e.target); return li; };
+  const title=(o,v,ph)=>`<label for="${o.id}">العنوان في الملف</label><input type="text" class="ti" id="${o.id}" maxlength="160" placeholder="${ph}" value="${esc(v)}">`;
   const take=fs=>{ good(dr); [...fs].forEach(f=>{ const ext=(f.name.split('.').pop()||'').toLowerCase(); if(!HAVE.includes(ext)){ toast('هذا النوع من الملفات غير مدعوم: '+f.name.slice(-30)); return; }
-      const o={f,ext,id:'n'+(++n),img:/^image\//.test(f.type)||['jpg','jpeg','png','webp','gif','heic'].includes(ext)}; if(o.img) o.url=URL.createObjectURL(f); L.push(o);
-      const li=o.li=document.createElement('li'); li.innerHTML=`${th({k:{doc:'docx',docx:'docx',ppt:'pptx',pptx:'pptx',xls:'xlsx',xlsx:'xlsx',pdf:'pdf',mp4:'vid',mov:'vid'}[ext]||'img'})}<div><label for="${o.id}">العنوان في الملف</label><input type="text" id="${o.id}" maxlength="160" placeholder="مثال: شهادة حضور ورشة" value="${esc(nice(f.name))}"><small></small></div><button class="ib" aria-label="إزالة الملف">${ic('x')}</button>`;
+      const o={f,ext,id:'n'+(++n),img:/^image\//.test(f.type)||['jpg','jpeg','png','webp','gif','heic'].includes(ext)}; if(o.img) o.url=URL.createObjectURL(f);
+      const li=put(o,`${th({k:{doc:'docx',docx:'docx',ppt:'pptx',pptx:'pptx',xls:'xlsx',xlsx:'xlsx',pdf:'pdf',mp4:'vid',mov:'vid'}[ext]||'img'})}<div>${title(o,nice(f.name),'مثال: شهادة حضور ورشة')}<small class="st"></small></div><button class="ib" aria-label="إزالة الملف">${ic('x')}</button>`);
       if(o.url){ const i=new Image(); i.alt=''; i.onerror=()=>i.remove(); i.src=o.url; $('.th',li).append(i); }
-      $('small',li).textContent=size(f.size); $('input',li).oninput=e=>good(e.target); $('.ib',li).onclick=()=>{ L=L.filter(x=>x!==o); li.remove(); lab(); }; ul.append(li);
-      if(!o.img&&f.size>MAXMB*1048576){ o.big=1; const s=$('small',li); s.className='no'; s.textContent=`حجم الملف ${size(f.size)}، والحد الأقصى ${ar(MAXMB)} ميجابايت. ارفعيه على درايف أو يوتيوب ثم أضيفيه من «إضافة رابط».`; } }); lab(); };
-  inp.onchange=()=>{ take(inp.files); inp.value=''; }; lab(); ck.onchange=()=>good(ck.parentNode);
+      const s=$('.st',li); s.textContent=size(f.size); if(!o.img&&f.size>MAXMB*1048576){ o.big=1; s.className='st no'; s.textContent=`حجم الملف ${size(f.size)}، والحد الأقصى ${ar(MAXMB)} ميجابايت. ارفعيه على درايف أو يوتيوب ثم أضيفي رابطه.`; } }); lab(); };
+  const addLink=()=>{ good(dr); const o={link:1,id:'n'+(++n)},li=put(o,`${th({k:'link'})}<div><label for="u${o.id}">الرابط</label><input type="url" class="u" id="u${o.id}" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://"><small class="st">الصقي الرابط هنا</small><div style="margin-top:12px">${title(o,'','مثال: فيديو الدرس التطبيقي')}</div></div><button class="ib" aria-label="إزالة الرابط">${ic('x')}</button>`), u=o.u=$('.u',li);
+      u.oninput=()=>{ good(u); const v=url(u.value),f=v?linkFile({u:v,t:''}):null,s=$('.st',li),t=document.createElement('div'); s.textContent=!f?'الصقي الرابط هنا':canvaEdit(v)?'':f.k==='canva'?'عرض كانفا، ويُعرض داخل ملفك':f.k==='yt'?'فيديو يوتيوب، ويُعرض داخل ملفك':f.id||f.em?'من جوجل. اجعلي مشاركته «أي شخص لديه الرابط»':/canva\.(com|link)/.test(v)?'رابط كانفا، ويفتح في صفحة كانفا':'رابط يفتح في صفحة جديدة'; t.innerHTML=th(f||{k:'link'}); $('.th',li).replaceWith(t.firstElementChild); }; lab(); return u; };
+  lb.onclick=()=>{ const u=addLink(); u.scrollIntoView({block:'center'}); u.focus({preventScroll:true}); };
+  inp.onchange=()=>{ take(inp.files); inp.value=''; }; ck.onchange=()=>good(ck.parentNode); lab(); if(first==='link') addLink();
   ['dragover','drop','dragleave'].forEach(t=>dr.addEventListener(t,e=>{ e.preventDefault(); dr.classList.toggle('over',t==='dragover'); if(t==='drop') take(e.dataTransfer.files); }));
-  dirty=()=>L.some(o=>!o.done);
+  dirty=()=>L.some(o=>!o.done&&(o.f||o.u.value.trim()||o.ti.value.trim()));
+  const lock=v=>$$('.files input,.files .ib,.pickb,.chips button,#priv,.drop input,.lkb',M).forEach(x=>x.disabled=v);
   $('#send').onclick=async e=>{ if(busy) return; let first=null; const no=(el,m)=>{ bad(el,m); first=first||el; };
-    if(!L.length) no(dr,'اختاري ملفًا أولًا.'); L.forEach(o=>{ const i=$('input',o.li); if(o.big) first=first||i; else if(!o.done&&!i.value.trim()) no(i,'اكتبي عنوانًا للملف.'); });
-    if(!leaf()) no($('.pickb',M),'اختاري البند الذي يظهر فيه الملف.'); if(!ck.checked) no(ck.parentNode,'راجعي الملفات ثم ضعي علامة هنا.');
+    if(!L.length) no(dr,'اختاري ملفًا أو أضيفي رابطًا أولًا.');
+    L.forEach(o=>{ if(o.done) return; if(o.big){ first=first||o.ti; return; } if(o.link){ const v=url(o.u.value); if(!v) no(o.u,'الصقي رابطًا كاملًا يبدأ بـ https.'); else if(canvaEdit(v)) no(o.u,'هذا رابط تعديل خاص بك. من كانفا اضغطي «مشاركة» ثم انسخي «رابط العرض العام» (Public view link).'); } if(!o.ti.value.trim()) no(o.ti,o.link?'اكتبي عنوانًا للرابط.':'اكتبي عنوانًا للملف.'); });
+    if(!leaf()) no($('.pickb',M),'اختاري البند الذي يظهر فيه.'); if(!ck.checked) no(ck.parentNode,'راجعي ما أضفتِه ثم ضعي علامة هنا.');
     if(first){ first.scrollIntoView({block:'center',behavior:'smooth'}); if(first.matches('input,button')) first.focus({preventScroll:true}); if(L.some(o=>o.big)) toast('أزيلي الملف الكبير أولًا'); return; }
-    const to=leaf(),btn=e.currentTarget,todo=L.filter(o=>!o.done); busy=true; btn.setAttribute('aria-busy','true'); M.querySelectorAll('.files input,.files .ib,.pickb,.chips button,#priv,.drop input').forEach(x=>x.disabled=true); let k=0,fail=0;
-    for(const o of todo){ k++; btn.textContent=todo.length>1?`يُرفع الملف ${ar(k)} من ${ar(todo.length)}…`:'يُرفع الملف…'; const s=$('small',o.li),t=$('input',o.li).value.trim(); s.className=''; s.textContent='يُرفع الآن، وقد يستغرق الملف الكبير دقيقة…'; o.li.scrollIntoView({block:'center',behavior:'smooth'});
-      try{ const [b,x]=await shrink(o.f,o.ext); if(b.size>MAXMB*1048576) throw new Bad('حجم الملف أكبر من المسموح.'); const d=await api({do:'upload',g:to.g,j:to.j,gn:to.gn,ln:to.n,title:t,ext:x,data:await b64(b)});
-        o.done=1; s.className='ok'; s.textContent='أُضيف'; $('.ib',o.li).remove(); if(o.url) LOCAL.set(d.file.id,o.url);
-        let g=(IDX.groups=IDX.groups||[]).find(z=>+(String(z.name).replace(HID,'').match(/^\s*(\d+)/)||[])[1]===to.g); if(!g) IDX.groups.push(g={name:to.g+'- '+to.gn,subs:[]}); let y=g.subs.find(z=>+(String(z.name).replace(HID,'').match(/^\s*\d+\s*[.\-_]\s*(\d+)/)||[])[1]===to.j); if(!y) g.subs.push(y={name:`${to.g}.${to.j} ${to.n}`,files:[]}); y.files.push(d.file); }
-      catch(x){ fail++; s.className='no'; s.textContent=x instanceof Bad?x.message:'لم يُرفع الملف. حاولي مرة أخرى.'; if(!M.contains(btn)) { busy=false; return; } } }
-    busy=false; btn.removeAttribute('aria-busy'); btn.textContent=fail?'إعادة المحاولة':'إضافة إلى الملف'; M.querySelectorAll('.files input,.files .ib,.pickb,.chips button,#priv,.drop input').forEach(x=>x.disabled=false); lastLeaf=to.k; build();
-    if(!fail) finish(`أُضيف ${files(todo.length)}`,`في بند «${to.n}».`,to.k,'إضافة ملف آخر','add'); else toast('لم يُرفع '+files(fail)); }; }
+    const to=leaf(),btn=e.currentTarget,todo=L.filter(o=>!o.done&&o.f),lks=L.filter(o=>!o.done&&o.link),nf=L.filter(o=>o.f).length,nl=L.length-nf; busy=true; btn.setAttribute('aria-busy','true'); lock(true); let k=0,fail=0;
+    const say=(o,c,t)=>{ const s=$('.st',o.li); s.className='st '+c; s.textContent=t; }, ok=o=>{ o.done=1; say(o,'ok','أُضيف'); $('.ib',o.li).remove(); };
+    if(lks.length){ btn.textContent='يُحفظ الرابط…'; const p={},t=Date.now(); lks.forEach((o,i)=>p[(t+i).toString(36)]={k:to.k,t:o.ti.value.trim(),u:url(o.u.value)}); try{ await patch({links:p}); lks.forEach(ok); }catch(x){ fail+=lks.length; lks.forEach(o=>say(o,'no',x instanceof Bad?x.message:'لم يُحفظ الرابط. حاولي مرة أخرى.')); } }
+    for(const o of todo){ k++; btn.textContent=todo.length>1?`يُرفع الملف ${ar(k)} من ${ar(todo.length)}…`:'يُرفع الملف…'; say(o,'','يُرفع الآن، وقد يستغرق الملف الكبير دقيقة…'); o.li.scrollIntoView({block:'center',behavior:'smooth'});
+      try{ const [b,x]=await shrink(o.f,o.ext); if(b.size>MAXMB*1048576) throw new Bad('حجم الملف أكبر من المسموح.'); const d=await api({do:'upload',g:to.g,j:to.j,gn:to.gn,ln:to.n,title:o.ti.value.trim(),ext:x,data:await b64(b)}); ok(o); if(o.url) LOCAL.set(d.file.id,o.url); NEW.push({g:to.g,j:to.j,gn:to.gn,n:to.n,f:d.file}); keep(); }
+      catch(x){ fail++; say(o,'no',x instanceof Bad?x.message:'لم يُرفع الملف. حاولي مرة أخرى.'); } }
+    busy=false; btn.removeAttribute('aria-busy'); btn.textContent=fail?'إعادة المحاولة':'إضافة إلى الملف'; lock(false); lastLeaf=to.k; build();
+    if(!fail) finish('أُضيف '+cnt2(nf,nl),`في بند «${to.n}».`,to.k,'إضافة المزيد','add'); else toast('لم يكتمل الحفظ. راجعي الملاحظات الحمراء.'); }; }
 function finish(t,p,k,again,v){ dirty=null; M.innerHTML=`<div class="in done">${ic('ok')}<h1 tabindex="-1">${esc(t)}</h1><p>${esc(p)}</p><div class="acts"><a class="btn" target="_blank" rel="noopener" href="${esc(BASE+'#'+k)}">شاهديه في ملفك</a><button class="btn line">${esc(again)}</button></div></div>`; $('.done button',M).onclick=()=>show(v); scrollTo(0,0); $('h1',M).focus({preventScroll:true}); }
-
-/* ===== إضافة رابط ===== */
-function lnk(){ M.innerHTML=`<div class="in"><div class="title"><h1>إضافة رابط</h1><p>إذا كان الرابط من درايف فاجعلي مشاركته «أي شخص لديه الرابط».</p></div>
-  <div class="f"><label for="u">الرابط</label><input type="url" id="u" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://"></div><div class="f"><label for="lt">العنوان في الملف</label><input type="text" id="lt" maxlength="160" placeholder="مثال: فيديو الدرس التطبيقي"></div>${pickHTML}<div class="bar"><button class="btn" id="send">إضافة إلى الملف</button></div></div>`;
-  const u=$('#u'),t=$('#lt'),leaf=picker(); u.oninput=()=>good(u); t.oninput=()=>good(t); dirty=()=>!!(u.value.trim()||t.value.trim());
-  $('#send').onclick=e=>{ let first=null; const no=(el,m)=>{ bad(el,m); first=first||el; }; let v=u.value.trim(); if(v&&!/^https?:\/\//i.test(v)) v='https://'+v; v=v.replace(/^http:/i,'https:'); let okU=false; try{ okU=/\.[a-z]{2,}$/i.test(new URL(v).hostname)&&!/[\s"'<>]/.test(v); }catch(x){}
-    if(!okU) no(u,'الصقي رابطًا كاملًا يبدأ بـ https.'); if(!t.value.trim()) no(t,'اكتبي عنوانًا للرابط.'); if(!leaf()) no($('.pickb',M),'اختاري البند الذي يظهر فيه الرابط.'); if(first){ first.scrollIntoView({block:'center'}); first.focus({preventScroll:true}); return; }
-    const to=leaf(); work(e.currentTarget,'يُحفظ…',async()=>{ await patch({links:{[Date.now().toString(36)]:{k:to.k,t:t.value.trim(),u:v}}}); lastLeaf=to.k; finish('أُضيف الرابط',`في بند «${to.n}».`,to.k,'إضافة رابط آخر','lnk'); }); }; }
 
 /* ===== تعديل الكلام ===== */
 const dom=h=>{ const d=document.createElement('div'); d.innerHTML=h||''; return d; };
@@ -170,18 +179,20 @@ function draw(){ const ls=$('#ls'); if(!ls) return; const w=norm(qv).split(' ').
   else ls.innerHTML=GR.map((g,i)=>{ const n=g.l.reduce((s,l)=>s+l.f.length,0); return n?`<details data-g="${i}"${openG.has(i)?' open':''}><summary><span>${ar(i+1)}. ${esc(g.n)}</span><small>${ar(n)}</small>${ic('down')}</summary>${g.l.filter(l=>l.f.length).map(l=>`<div class="lf"><h3>${esc(l.n)}</h3>${l.f.map(f=>row(f)).join('')}</div>`).join('')}</details>`:''; }).join('');
   $$('details',ls).forEach(d=>d.ontoggle=()=>openG[d.open?'add':'delete'](+d.dataset.g)); bind(); }
 const refresh=()=>{ const y=scrollY; if(view==='items') draw(); else if(view==='home') home(); scrollTo(0,y); };
-function item(f){ if(!f) return; const drv=f.id&&f.own;
+function item(f){ if(!f) return; const drv=!f.rid&&f.own;
   sheet('تعديل الشاهد',`<p style="color:var(--mut)">${esc(f.l.gn)}، ${esc(f.l.n)}</p><div class="f" style="margin-top:14px"><label for="it">العنوان</label><textarea id="it" rows="1" maxlength="160">${esc(f.t)}</textarea>${f.t!==f.o?`<p class="hint">العنوان الأصلي: ${esc(ar(f.o))}</p>`:''}</div>`,[
     ['btn','حفظ العنوان',b=>{ const v=$('#it').value.replace(/\s+/g,' ').trim(); if(!v) return bad($('#it'),'اكتبي عنوانًا.'); if(v===f.t) return SH.close(); work(b,'يُحفظ…',async()=>{ await patch({title:{[f.sl]:v===f.o?null:v}}); SH.close(); refresh(); toast('حُفظ العنوان'); }); }],
     ['btn line',f.hid?'إظهاره في الملف':'إخفاؤه من الملف',b=>work(b,'يُحفظ…',async()=>{ await patch({hide:{[f.sl]:f.hid?null:1}}); SH.close(); refresh(); toast(f.hid?'عاد الشاهد إلى الملف':'أُخفي الشاهد، ويمكنك إظهاره في أي وقت'); })],
     ['btn line','فتحه',BASE+'#'+f.l.k+(f.hid?'':'/'+encodeURIComponent(f.sl))],
-    ...(f.own?[['btn red','حذفه',()=>sheet('حذف الشاهد نهائيًا؟',`<p>يُحذف «${esc(ar(f.t))}» من ملفك.${drv?' إذا أردتِ إبعاده مؤقتًا فاختاري الإخفاء.':''}</p>`,[['btn red','نعم، احذفيه',b=>work(b,'يُحذف…',async()=>{ if(drv){ await api({do:'trash',id:f.id}); IDX.groups.forEach(g=>(g.subs||[]).forEach(s=>s.files=(s.files||[]).filter(x=>x.id!==f.id))); if((ED.title||{})[f.sl]||(ED.hide||{})[f.sl]) await patch({title:{[f.sl]:null},hide:{[f.sl]:null}}); build(); } else await patch({links:{[f.rid]:null},title:{[f.sl]:null},hide:{[f.sl]:null}}); SH.close(); refresh(); toast('حُذف الشاهد'); })],['btn line','إلغاء',()=>item(f)]])]]:[])]);
+    ...(f.own?[['btn red','حذفه',()=>sheet('حذف الشاهد نهائيًا؟',`<p>يُحذف «${esc(ar(f.t))}» من ملفك.${drv?' إذا أردتِ إبعاده مؤقتًا فاختاري الإخفاء.':''}</p>`,[['btn red','نعم، احذفيه',b=>work(b,'يُحذف…',async()=>{ if(drv){ await api({do:'trash',id:f.id}); GONE.add(f.id); keep(); if((ED.title||{})[f.sl]||(ED.hide||{})[f.sl]) await patch({title:{[f.sl]:null},hide:{[f.sl]:null}}); build(); } else await patch({links:{[f.rid]:null},title:{[f.sl]:null},hide:{[f.sl]:null}}); SH.close(); refresh(); toast('حُذف الشاهد'); })],['btn line','إلغاء',()=>item(f)]])]]:[])]);
   const t=$('#it'); grow(t); t.oninput=()=>{ grow(t); good(t); }; }
 
 /* ===== البداية ===== */
 (async()=>{ if(!SLUG) return dead(); BASE=new URL('../'+SLUG+'/',location.href).href;
   try{ await script(BASE+'data.js?t='+Math.floor(Date.now()/3e5)); }catch(e){ return dead(); }
   EXEC=C.script.split('?')[0]; document.documentElement.dataset.theme=C.theme||'toot'; document.title='تعديل ملف '+C.short; $('#ht').textContent='تعديل ملف '+C.short; const s=$('#site'); s.href=BASE; s.hidden=false; $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--a').trim();
-  const load=async()=>{ try{ IDX=await api({do:'load'}); if(IDX.slug!==SLUG) return dead(); MAXMB=IDX.maxMb||MAXMB; ED=IDX.edits||{}; build(); history.replaceState({v:'home'},''); show('home'); }catch(e){ if($('.load',M)||$('#re')){ M.innerHTML=`<div class="in title"><h1>تعذر فتح ملفك</h1><p>${esc(e.message)}</p><p style="margin-top:22px"><button class="btn" id="re">إعادة المحاولة</button></p></div>`; $('#re').onclick=()=>{ M.innerHTML='<div class="in"><p class="load"><i></i>يفتح ملفك الآن…</p></div>'; load(); }; } } };
+  /* الصفحة تفتح بالمحفوظ، ثم تُحدَّث قائمة المرفوع في الخلفية */
+  const later=()=>api({do:'index'}).then(d=>{ IDX.groups=d.groups||[]; keep(); build(); if(!SH.open&&!busy) refresh(); }).catch(()=>{});
+  const load=async()=>{ try{ IDX=await api({do:'load'}); if(IDX.slug!==SLUG) return dead(); MAXMB=IDX.maxMb||MAXMB; ED=IDX.edits||{}; build(); history.replaceState({v:'home'},''); show('home'); if(IDX.part||Date.now()-Date.parse(IDX.updated)>12e4) later(); }catch(e){ if($('.load',M)||$('#re')){ M.innerHTML=`<div class="in title"><h1>تعذر فتح ملفك</h1><p>${esc(e.message)}</p><p style="margin-top:22px"><button class="btn" id="re">إعادة المحاولة</button></p></div>`; $('#re').onclick=()=>{ M.innerHTML='<div class="in"><p class="load"><i></i>يفتح ملفك الآن…</p></div>'; load(); }; } } };
   load(); })();
 }
