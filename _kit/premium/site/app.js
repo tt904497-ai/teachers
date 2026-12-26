@@ -189,6 +189,8 @@ async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الط
 
 /* ===== ربط الدرايف ===== */
 const jsonp=url=>new Promise((res,rej)=>{ const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{done();rej('timeout')},25000),done=()=>{clearTimeout(t);delete window[cb];s.remove()}; window[cb]=d=>{done();res(d)}; s.onerror=()=>{done();rej('net')}; s.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.head.append(s); });
+/* fetch بلا كوكيز أولًا: وسم السكربت يفشل في المتصفح المسجل فيه أكثر من حساب جوجل */
+const getJ=u=>fetch(u,{credentials:'omit'}).then(r=>r.json()).catch(()=>jsonp(u));
 const mk=(m,n)=>/pdf/.test(m)?'pdf':/^image\//.test(m)?'img':/^video\//.test(m)?'vid':/presentation|powerpoint/.test(m)?'pptx':/spreadsheet|excel/.test(m)?'xlsx':/document|word/.test(m)?'docx':({pdf:'pdf',ppt:'pptx',pptx:'pptx',doc:'docx',docx:'docx',xls:'xlsx',xlsx:'xlsx'})[(n.split('.').pop()||'').toLowerCase()]||'file';
 const dFile=f=>({id:f.id,t:String(f.name).replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/_/g,' ').trim(),k:mk(f.mime||'',String(f.name)),at:f.t});
 function drive(d){ if(!d||!d.ok) return false; const sig=sigOf(); S=S0.map(s=>s.slice()); G=Gall=G0.map(g=>[g[0],g[1],g[2],g[3].slice()]); FB=JSON.parse(JSON.stringify(F0)); GB={}; const HID=/^\s*مخفي\s*[-–:_]?\s*/, hg=new Set(), hs=new Set();
@@ -237,4 +239,4 @@ addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>40),{
 if(DM){ DM.boot(); trim(); index(); } else { try{ ED=JSON.parse(store.get(EK)||'null'); }catch(e){} derive(); } foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
 const sync=d=>{ const ck=cur&&cur.k+'/'+slug(cur.f), ch=drive(d); if(ck) cur=ALL.find(a=>a.k+'/'+slug(a.f)===ck)||cur; if(ch){ const y=scrollY,v=V.open,hk=decodeURIComponent(location.hash.slice(1)).split('/')[0]; if(!v&&W.hidden) render(page==='home'&&hk&&giOf(hk)>=0?hk:page); /* بند كان فارغًا قبل وصول ملفات المعلمة */ scrollTo(0,y); if(!v&&location.hash.includes('/')) route(); } };
 /* النسخة المحفوظة أولًا لأنها أسرع، ثم الأحدث إذا انتهت مدتها */
-if(C.script) jsonp(C.script+(C.script.includes('?')?'&':'?')+'fast=1').then(d=>{ sync(d); if(d&&d.stale) return jsonp(C.script).then(sync); }).catch(()=>{});
+if(C.script) getJ(C.script+(C.script.includes('?')?'&':'?')+'fast=1').then(d=>{ sync(d); if(d&&d.stale) return getJ(C.script).then(sync); }).catch(()=>{});
