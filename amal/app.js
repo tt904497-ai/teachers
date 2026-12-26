@@ -205,7 +205,7 @@ function drive(d){ if(!d||!d.ok) return false; const sig=sigOf(); S=S0.map(s=>s.
 
 /* ===== تعديلات المعلمة (صفحة teachers/edit) ===== */
 const lis=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`, ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join('');
-const TX={intro:d=>ps(d),conclusion:d=>ps(d),goals:d=>lis(d),vision:d=>`<div class="vbox"><h3>الرؤية</h3><p>${esc(d.v)}</p></div><div class="vbox"><h3>الرسالة</h3><p>${esc(d.m)}</p></div>`,
+const TX={intro:d=>ps(d),conclusion:d=>ps(d),goals:d=>lis(d),vision:d=>d.map(([h,p])=>`<div class="vbox"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(''),
   cv:d=>`<div class="cards">${d.cards.map(([b,t])=>`<div><b>${esc(b)}</b>${esc(t).replace(/\n+/g,'<br>')}</div>`).join('')}</div>${(d.secs||[]).filter(x=>x[1].length).map(([h,l])=>`${h?`<h3>${esc(h)}</h3>`:''}${lis(l)}`).join('')}`};
 const linkFile=l=>{ const u=String(l.u),m=r=>(u.match(r)||[])[1],y=m(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/),d=m(/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|(?:open|uc)\?(?:.*&)?id=)([\w-]{20,})/),o=m(/drive\.google\.com\/drive\/(?:u\/\d+\/)?(?:mobile\/)?folders\/([\w-]{20,})/),
     g=u.match(/docs\.google\.com\/(presentation|document|spreadsheets)\/(?:u\/\d+\/)?d\/(?!e\/)([\w-]{20,})/),c=u.match(/canva\.com\/design\/([\w-]+)\/([\w-]+)\/(?:view|watch)/),q=m(/(docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform)/);

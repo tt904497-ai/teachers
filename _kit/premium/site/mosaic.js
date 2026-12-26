@@ -76,7 +76,7 @@ function nameCover(total){ return `<section class="cover nmc${C.tuck===true?' tu
   <div class="who"><div><p class="nm" aria-hidden="true">${esc(C.first)} ${esc(C.rest)}</p><p class="role">${esc(C.role)}، <span>${esc(C.school)}</span></p><p class="adm">${esc(C.admin)}</p>${C.tags?`<ul class="tags" aria-label="المقررات والمؤهل">${C.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<p class="say">الاسم مكوّن من ${count(total)}، وكل واحد منها يُفتح بضغطة.</p></div>
   <p class="acts"><a class="btn" href="#index" data-scroll="fihris">تصفّح البنود</a><button class="btn ghost" data-do="show">${ic('play')}ابدأ العرض</button></p></div></section>`; }
 /* بطاقة الشاهد: فوق القطعة مع المؤشر، وتحت الاسم مع اللمس */
-function namePop(a,r){ const c=$('#cap'),p=$('#pop'); if(!c) return; const touch=matchMedia('(hover:none)').matches,t=a?a.f.d?`<span class="dc" aria-hidden="true">${DM.doc(a)}</span>`:(u=>u?`<img alt="" src="${esc(u)}">`:'')(thumb(a.f,480)):'';
+function namePop(a,r){ const c=$('#cap'),p=$('#pop'); if(!c) return; const touch=matchMedia('(hover:none)').matches,t=a?a.f.d?`<span class="dc" aria-hidden="true">${DM.doc(a)}</span>`:(u=>u?`<img alt="" src="${esc(u)}">`:'')(a.f.nc||a.f.big?'':thumb(a.f,480)):'';
   c.innerHTML=a?`<a href="#${a.k}/${esc(slug(a.f))}">${t}<span><b>${esc(ar(a.f.n))}</b><small>${numOf(a.k)} ${esc(titleOf(a.k))}</small><em>افتح الشاهد</em></span></a>`:touch?`الاسم مكوّن من ${count(uniq().length)}. المس أي صورة داخله لتعرف الشاهد الذي تمثّله.`:'';
   if(!a||touch){ p.classList.remove('in'); return; }
   p.innerHTML=`${t}<b>${esc(ar(a.f.n))}</b><small>${numOf(a.k)} ${esc(titleOf(a.k))}</small>`;

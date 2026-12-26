@@ -145,7 +145,7 @@ const tx=n=>{ const c=n.cloneNode(true); $$('br',c).forEach(b=>b.replaceWith('\n
 const SECS={
   cv:{n:'بطاقة المعلمة',s:'المؤهلات وسنوات التعليم والدورات',from:h=>{ const d=dom(h),cards=$$('.cards>div',d).map(c=>{ const b=$('b',c),l=b?tx(b):''; if(b) b.remove(); return [l,tx(c)]; }),secs=[]; let t=''; $$('h3,ul',d).forEach(e=>{ if(e.tagName==='H3') t=tx(e); else { secs.push([t,$$('li',e).map(tx)]); t=''; } }); return cards.length?{cards,secs}:null; }},
   tags:{n:'كلمات الغلاف',s:'الكلمات القصيرة تحت الاسم',from:()=>C.tags&&C.tags.length?C.tags.slice():null},
-  vision:{n:'الرؤية والرسالة',from:h=>{ const p=$$('.vbox p',dom(h)).map(tx); return p.length===2?{v:p[0],m:p[1]}:null; }},
+  vision:{n:'الرؤية والرسالة',from:h=>{ const l=$$('.vbox',dom(h)).filter(b=>$('p',b)).map(b=>[$('h3',b)?tx($('h3',b)):'',tx($('p',b))]); return l.length?l:null; }},
   intro:{n:'المقدمة',from:h=>paras(h)}, goals:{n:'أهداف الملف',from:h=>{ const l=$$('li',dom(h)).map(tx); return l.length?l:null; }}, conclusion:{n:'الخاتمة',from:h=>paras(h)}};
 const paras=h=>{ const d=dom(h),p=$$('p',d).map(tx); return p.length&&!$('ul,table,h3',d)?p:null; };
 const base=k=>SECS[k].from(k==='tags'?'':TXT[k]);
@@ -158,15 +158,15 @@ function section(k){ const s=SECS[k],now=JSON.parse(JSON.stringify((ED.text||{})
   const line=(v='')=>`<div class="row" data-r>${area(v,'سطر')}${del('حذف السطر')}</div>`, crd=([a,b]=['',''])=>`<div class="row cardr" data-c><div><input type="text" maxlength="80" aria-label="العنوان" placeholder="العنوان، مثل: المؤهلات" value="${esc(a)}">${area(b,a||'النص')}</div>${del('حذف الخانة')}</div>`;
   const list=(a,l)=>`<div data-l>${a.map(line).join('')}</div><button class="txtb" data-more>${esc(l)}</button>`;
   const body=k==='cv'?`<div data-l>${now.cards.map(crd).join('')}</div><button class="txtb" data-more="c">إضافة خانة</button>${now.secs.map(([h,l])=>`<div class="f" data-sec><label for="h${++id}">عنوان القائمة</label><input type="text" id="h${id}" maxlength="120" value="${esc(h)}">${list(l,'إضافة سطر')}</div>`).join('')}`
-    :k==='vision'?`<div class="f"><label for="tv">الرؤية</label><textarea id="tv" rows="1" maxlength="1500">${esc(now.v)}</textarea></div><div class="f"><label for="tm">الرسالة</label><textarea id="tm" rows="1" maxlength="1500">${esc(now.m)}</textarea></div>`
+    :k==='vision'?now.map(([h,p],i)=>`<div class="f"><label for="v${i}">${esc(h)}</label><textarea id="v${i}" data-v="${esc(h)}" rows="1" maxlength="1500">${esc(p)}</textarea></div>`).join('')
     :`<div class="f">${list(now,k==='tags'?'إضافة كلمة':k==='goals'?'إضافة هدف':'إضافة فقرة')}</div>`;
   M.innerHTML=`<div class="in"><div class="title"><h1>${esc(k!=='cv'&&k!=='tags'&&(S0.find(x=>x[0]===k)||[])[1]||s.n)}</h1></div>${body}<div class="bar"><button class="btn" id="save">حفظ</button>${(ED.text||{})[k]?'<button class="btn line" id="orig">النص الأصلي</button>':''}</div></div>`;
   const wire=r=>{ $$('textarea',r).forEach(t=>{ grow(t); t.oninput=()=>grow(t); }); $$('[data-del]',r).forEach(b=>b.onclick=()=>b.closest('.row').remove()); }; wire(M); if(document.fonts) document.fonts.ready.then(()=>$$('textarea',M).forEach(grow));
   $$('[data-more]',M).forEach(b=>b.onclick=()=>{ const l=b.previousElementSibling,d=dom(b.dataset.more==='c'?crd():line()).firstElementChild; l.append(d); wire(d); $('input,textarea',d).focus(); });
   const rows=r=>$$('[data-r] textarea',r).map(t=>t.value.replace(/\s+/g,' ').trim()).filter(Boolean);
-  const read=()=>k==='cv'?{cards:$$('[data-c]',M).map(c=>[$('input',c).value.trim(),$('textarea',c).value.trim()]).filter(c=>c[1]),secs:$$('[data-sec]',M).map(x=>[$('input',x).value.trim(),rows(x)])}:k==='vision'?{v:$('#tv').value.trim(),m:$('#tm').value.trim()}:rows(M);
+  const read=()=>k==='cv'?{cards:$$('[data-c]',M).map(c=>[$('input',c).value.trim(),$('textarea',c).value.trim()]).filter(c=>c[1]),secs:$$('[data-sec]',M).map(x=>[$('input',x).value.trim(),rows(x)])}:k==='vision'?$$('[data-v]',M).map(t=>[t.dataset.v,t.value.replace(/\s+/g,' ').trim()]):rows(M);
   const was=JSON.stringify(read()); dirty=()=>JSON.stringify(read())!==was;
-  $('#save').onclick=e=>{ const v=read(),empty=k==='cv'?!v.cards.length:k==='vision'?!(v.v&&v.m):!v.length&&k!=='tags'; if(empty){ toast(k==='vision'?'اكتبي الرؤية والرسالة معًا':'لا يمكن حفظ القسم فارغًا'); return; }
+  $('#save').onclick=e=>{ const v=read(),empty=k==='cv'?!v.cards.length:k==='vision'?v.some(x=>!x[1]):!v.length&&k!=='tags'; if(empty){ toast(k==='vision'?'لا تتركي خانة فارغة':'لا يمكن حفظ القسم فارغًا'); return; }
     if(!dirty()){ toast('لا يوجد تعديل جديد'); return; } work(e.currentTarget,'يُحفظ…',async()=>{ await patch({text:{[k]:v}}); dirty=null; toast('حُفظ التعديل ويظهر الآن في ملفك'); back(); }); };
   const o=$('#orig'); if(o) o.onclick=()=>sheet('الرجوع إلى النص الأصلي','<p>يُحذف تعديلك في هذا القسم ويعود الكلام كما كان أول مرة.</p>',[['btn','الرجوع إلى الأصلي',b=>work(b,'يُحفظ…',async()=>{ await patch({text:{[k]:null}}); SH.close(); dirty=null; toast('عاد النص الأصلي'); back(); })],['btn line','إلغاء',()=>SH.close()]]); }
 
