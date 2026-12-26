@@ -1,5 +1,0 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><style>body{margin:0;background:#555;overflow:hidden;font:12px sans-serif;color:#fff}#g{display:grid;grid-template-columns:repeat(6,320px);width:1920px}i{width:320px;height:480px;display:block;font-style:normal;position:relative}img{width:316px;height:462px;object-fit:contain;object-position:top;display:block}</style><div id=g></div><script src="../ahlam/data.js"></script><script>
-const Q=new URLSearchParams(location.search),K=Q.get('k').split(','),p=+Q.get('p')||0,L=K.flatMap(k=>(F0[k]||[]).map((f,i)=>({...f,n:k+' '+i}))).filter(f=>f.id).slice(p*12,p*12+12);
-g.innerHTML=L.map(f=>`<i>${f.n}<img src="https://drive.google.com/thumbnail?id=${f.id}&sz=w640"></i>`).join('');
-Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))).then(()=>{document.title='READY '+L.length;document.body.append(Object.assign(document.createElement('b'),{textContent:'READY',style:'position:absolute;top:965px;left:0'}))});
-</script>

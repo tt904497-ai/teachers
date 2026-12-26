@@ -1,7 +1,0 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><style>body{margin:0;background:#fff;overflow:hidden}#g{display:grid;grid-template-columns:repeat(20,96px);width:1920px}i{width:96px;height:128px;background:#f0f;display:block;overflow:hidden}img{width:96px;height:128px;object-fit:cover;object-position:50% 12%;display:block}</style><div id=g></div><script src="../ahlam/data.js"></script><script>
-const L=Object.values(F0).flat().filter(f=>f.id&&!f.nc), p=+new URLSearchParams(location.search).get('p')||0, S=L.slice(p*140,p*140+140); let done=0,bad=0,q=0;
-g.innerHTML=S.map(()=>'<i></i>').join(''); const C2=[...g.children];
-async function one(i){ for(let t=0;t<4;t++){ const ok=await new Promise(r=>{ const m=new Image(); m.onload=()=>{ C2[i].replaceChildren(m); r(1); }; m.onerror=()=>r(0); m.src='https://drive.google.com/thumbnail?id='+S[i].id+'&sz=w240'+(t?'&r='+t:''); }); if(ok) return 1; await new Promise(r=>setTimeout(r,900*(t+1))); } return 0; }
-async function w(){ while(q<S.length){ const i=q++; (await one(i))?done++:bad++; document.title=`load ${done}+${bad}/${S.length}`; } }
-Promise.all([w(),w(),w(),w(),w(),w()]).then(()=>{ document.title=`READY ${done} ok ${bad} bad`; const d=document.createElement('p'); d.id='rd'; d.textContent='READY'; d.style.cssText='position:absolute;top:950px;left:0;margin:0'; document.body.append(d); });
-</script>
