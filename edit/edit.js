@@ -188,7 +188,7 @@ function item(f){ if(!f) return; const drv=!f.rid&&f.own;
   const t=$('#it'); grow(t); t.oninput=()=>{ grow(t); good(t); }; }
 
 /* ===== البداية ===== */
-(async()=>{ if(!SLUG) return dead(); BASE=new URL('../'+SLUG+'/',location.href).href;
+(async()=>{ if(!SLUG) return dead(); BASE=new URL({ahlam:'/ahlam-1448/'}[SLUG]||'../'+SLUG+'/',location.href).href; /* أحلام موقعها على رابطها الأصلي */
   try{ await script(BASE+'data.js?t='+Math.floor(Date.now()/3e5)); }catch(e){ return dead(); }
   EXEC=C.script.split('?')[0]; document.documentElement.dataset.theme=C.theme||'toot'; document.title='تعديل ملف '+C.short; $('#ht').textContent='تعديل ملف '+C.short; const s=$('#site'); s.href=BASE; s.hidden=false; $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--a').trim();
   /* الصفحة تفتح بالمحفوظ، ثم تُحدَّث قائمة المرفوع في الخلفية */

@@ -2,21 +2,22 @@
 import json,re,os,sys,math,shutil,glob,hashlib
 sys.path.insert(0,'/home/claude/ahl'); import name
 from PIL import Image,ImageOps,ImageDraw,ImageStat
-SRC='/home/claude/amal/prem/site/'; T='/home/claude/teachers/ahlam/'; OUT='/home/claude/ahl/www/teachers/ahlam/'; OLD='/home/claude/ahl/data.old.js'
-if not os.path.exists(OLD): shutil.copy(T+'data.js',OLD)
+SRC='/home/claude/amal/prem/site/'; OUT='/home/claude/ahlam-1448/'; OLD='/home/claude/ahl/data.old.js'
+# الموقع يُنشر على رابط أحلام الأصلي ahlam-1448، و teachers/ahlam يحوّل إليه
+DROP={'تجميعات القدرات (الجزء اللفظي)'} # مصممته تمنع نشره، فأُخفي بطلب محمد
 os.makedirs(OUT+'fonts',exist_ok=True)
 for f in ['app.js','app.css','mosaic.js','qrcode.js']: shutil.copy(SRC+f,OUT+f)
 for f in glob.glob(SRC+'fonts/*'): shutil.copy(f,OUT+'fonts/')
-for f in glob.glob(T+'fonts/*'): shutil.copy(f,OUT+'fonts/')
 s=open(OLD).read(); m=re.match(r'const C=(\{.*?\});\n(const S0=.*)',s,re.S); C=json.loads(m.group(1)); rest=m.group(2)
 F=json.loads(re.search(r'const F0=(\{.*?\});\nconst ICONS',rest,re.S).group(1))
+F={k:[f for f in v if f['t'] not in DROP] for k,v in F.items()}
 if os.path.exists('/home/claude/ahl/patch.json'): # شهادات استُبدلت بنسخة مغطاة
     P=json.load(open('/home/claude/ahl/patch.json'))
     for v in F.values():
         for i,f in enumerate(v):
             if f.get('id') in P: v[i]=P[f['id']]
     rest=re.sub(r'const F0=\{.*?\};\nconst ICONS',lambda _:'const F0='+json.dumps(F,ensure_ascii=False,separators=(',',':'))+';\nconst ICONS',rest,count=1,flags=re.S)
-C.update(certs={'key':'growth','title':'التطوير المهني'},theme='nili',hero='name',tuck=True,say='من عملها يُفتح بضغطة',tags=['الكفايات اللغوية','القدرات (الجزء اللفظي)','الصف الثاني الثانوي','بكالوريوس لغة عربية','مدرب معتمد (TOT)'])
+C.update(url='https://tt904497-ai.github.io/ahlam-1448/',base='',certs={'key':'growth','title':'التطوير المهني'},theme='nili',hero='name',tuck=True,say='من عملها يُفتح بضغطة',tags=['الكفايات اللغوية','القدرات (الجزء اللفظي)','الصف الثاني الثانوي','بكالوريوس لغة عربية','مدرب معتمد (TOT)'])
 C['name']=name.outline(C['first'],SRC+'fonts/lalezar-arabic-400-normal.woff2')
 # الصور المصغرة: صفحتان من صور درايف + الملفات المحلية + بطاقة مرسومة لما لا صورة له
 slug=lambda f: f.get('s') or f.get('id') or re.sub(r'[^\w-]+','-',re.sub(r'/.*view.*$','',re.sub(r'^https?://www\.canva\.com/design/','canva-',f.get('src') or f.get('u') or f['t'])),flags=re.A)
@@ -30,13 +31,13 @@ L=[f for v in F.values() for f in v]; w,h,cols=80,107,18; S=Image.new('RGB',(col
 for i,f in enumerate(L):
     p=f.get('th') or (f.get('src') if f.get('k')=='img' else None)
     if f.get('id') in order and not f.get('big'): im=grid(order.index(f['id'])); t='drive'
-    elif p: q=(OUT if f.get('loc') else '/home/claude/ahlam-1448/')+p.lstrip('/').replace('teachers/ahlam/',''); im=Image.open(q).convert('RGB'); t='local'
+    elif p: q=(OUT if f.get('loc') else '/home/claude/ahlam-1448/')+p.lstrip('/'); im=Image.open(q).convert('RGB'); t='local'
     else: im=drawn(f); t='drawn'
     st[t]=st.get(t,0)+1; im=ImageOps.fit(im,(w,h),Image.LANCZOS,centering=(.5,.12)); S.paste(im,(i%cols*w,i//cols*h)); mp[slug(f)]=[i,round(ImageStat.Stat(im.convert('L')).mean[0])]
 S.save(OUT+'mosaic.webp',quality=76,method=6); assert len(mp)==len(L),(len(mp),len(L)); C['tiles']=dict(w=w,h=h,cols=cols,m=mp); print(st,S.size,os.path.getsize(OUT+'mosaic.webp')//1024,'KB')
 open(OUT+'data.js','w').write('const C='+json.dumps(C,ensure_ascii=False,separators=(',',':'))+';\n'+rest)
 json.dump({k:v for k,v in C.items() if k not in('name','tiles')},open('/home/claude/ahl/config.json','w'),ensure_ascii=False,indent=1)
-BG='#17264F'; shutil.copy(T+'manifest.webmanifest',OUT); [shutil.copy(T+x,OUT) for x in('og.jpg','icon-192.png','icon-512.png') if not os.path.exists(OUT+x)]
+BG='#17264F'
 PL='<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>'
 R=dict(C,bg=BG,herojs='mosaic.js',preload='<link rel="preload" href="mosaic.webp" as="image">\n'+PL%'fonts/lalezar-arabic-400-normal.woff2')
 hh=open('/home/claude/ahl/index.tpl.html').read()
