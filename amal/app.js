@@ -52,7 +52,7 @@ const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 /* ===== الصفحة الرئيسية ===== */
 let letter=null; const NAME=C.hero==='name', Hero=NAME?Mosaic:Letter;
 function home(){
-  const total=uniq().length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), th=listOf('thanks'), certs=th.length?th:C.certs?listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g):[], cT=th.length||!C.certs?'شهادات الشكر':C.certs.title;
+  const total=uniq().length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), cG=[C.certs&&[C.certs.title,listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g)],['شهادات الشكر',listOf('thanks')]].filter(g=>g&&g[1].length), certs=cG.flatMap(g=>g[1]);
   $('#main').innerHTML=`
   ${NAME?nameCover(total):`<section class="cover">
     <div class="who">
@@ -71,7 +71,7 @@ function home(){
     <ol>${G.map((g,i)=>{ const n=gCnt(g); return `<li><button aria-expanded="false" aria-controls="p-${g[0]}"><span class="no">${ar(i+1)}</span><span class="ti">${esc(g[1])}</span>${n||!g[3].some(k=>TXT[k])?strip(n):'<span></span>'}<span class="ct">${n?count(n):g[3].some(k=>TXT[k])?'محتوى نصي':'بلا شواهد بعد'}</span>${ic('down')}</button>
       <div class="pn" id="p-${g[0]}"><div><ul>${g[3].map(k=>`<li><a href="#${k}"><span class="ico">${icon(k)}</span><span>${esc(sOf(k)[1])}</span><small>${cnt(k)?ar(cnt(k)):TXT[k]?'نص':''}</small></a></li>`).join('')}</ul></div></div></li>`; }).join('')}</ol>
   </div></section>
-  ${certs.length?`<section class="certs"><div class="in"><div class="list"><h2>${esc(cT)}</h2><ul>${certs.map((a,i)=>`<li><button data-c="${i}" aria-pressed="${!i}">${esc(a.f.t.replace(/^(شكر وتقدير|خطاب شكر|شهادة شكر)\s*[–-]\s*/,''))}</button></li>`).join('')}</ul></div>
+  ${certs.length?`<section class="certs${certs.length>8?' long':''}"><div class="in"><div class="list">${cG.map(g=>`<h2>${esc(g[0])}</h2><ul>${g[1].map(a=>{ const i=certs.indexOf(a); return `<li><button data-c="${i}" aria-pressed="${!i}">${esc(a.f.t.replace(/^(شكر وتقدير|خطاب شكر|شهادة شكر)\s*[–-]\s*/,''))}</button></li>`; }).join('')}</ul>`).join('')}</div>
     <a class="frame" href="#${certs[0].k}/${esc(slug(certs[0].f))}">${pic(certs[0])}</a></div></section>`:''}
   ${picks.length?`<section class="shelf"><div class="in"><h2>أعمال بارزة</h2><p class="lead">${esc(C.shelfLead||'إنتاج المعلمة المعرفي وملفات إنجاز طالباتها.')}</p></div><div class="row">${picks.map(a=>`<a href="#${a.k}/${esc(slug(a.f))}">${cover(a,{w:600})}<b>${esc(a.f.t)}</b></a>`).join('')}</div></section>`:''}
   <section class="bio"><div class="in"><div class="vis">${visHTML()}</div><div class="cvx"><h2>${esc(C.cvTitle||'السيرة الذاتية')}</h2>${TXT.cv||''}<p class="acts">${listOf('cv').map(a=>`<a class="lnk" href="#cv/${esc(slug(a.f))}">${esc(a.f.t)}</a>`).join('')}</p></div></div></section>`;
