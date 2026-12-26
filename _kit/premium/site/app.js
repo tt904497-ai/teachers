@@ -17,6 +17,8 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 
 /* ===== البيانات ===== */
 let S=S0.map(s=>s.slice()), G=G0.map(g=>[g[0],g[1],g[2],g[3].slice()]), F=JSON.parse(JSON.stringify(F0)), GF={};
+/* FB وGB: كل الملفات قبل تعديلات المعلمة، وED: تعديلاتها من صفحة التعديل */
+let FB=JSON.parse(JSON.stringify(F0)), GB={}, ED=null; const TXT0={...TXT}, TAGS0=C.tags;
 const KIND={vid:'فيديو',canva:'عرض كانفا',pdf:'ملف PDF',docx:'مستند وورد',img:'صورة',xlsx:'جدول بيانات',pptx:'عرض تقديمي',folder:'مجلد',yt:'فيديو',link:'رابط',file:'ملف'};
 const sOf=k=>S.find(s=>s[0]===k)||[k,k,null,''], icon=k=>ICONS[(sOf(k)[3]||'').trim()]||ICONS['مستند'], gIcon=g=>ICONS[(g[2]||'').trim()]||ICONS['مجلد'];
 const local=u=>/^(https?:|\/)/.test(u)?u:C.base+u;
@@ -189,15 +191,31 @@ async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الط
 const jsonp=url=>new Promise((res,rej)=>{ const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>{done();rej('timeout')},25000),done=()=>{clearTimeout(t);delete window[cb];s.remove()}; window[cb]=d=>{done();res(d)}; s.onerror=()=>{done();rej('net')}; s.src=url+(url.includes('?')?'&':'?')+'callback='+cb; document.head.append(s); });
 const mk=(m,n)=>/pdf/.test(m)?'pdf':/^image\//.test(m)?'img':/^video\//.test(m)?'vid':/presentation|powerpoint/.test(m)?'pptx':/spreadsheet|excel/.test(m)?'xlsx':/document|word/.test(m)?'docx':({pdf:'pdf',ppt:'pptx',pptx:'pptx',doc:'docx',docx:'docx',xls:'xlsx',xlsx:'xlsx'})[(n.split('.').pop()||'').toLowerCase()]||'file';
 const dFile=f=>({id:f.id,t:String(f.name).replace(/\.[A-Za-z0-9]{2,5}$/,'').replace(/_/g,' ').trim(),k:mk(f.mime||'',String(f.name)),at:f.t});
-function drive(d){ if(!d||!d.ok) return false; const sig=JSON.stringify([S,G,ALL.length]); if(C.hideEmpty) G=Gall; const HID=/^\s*مخفي\s*[-–:_]?\s*/, hg=new Set(), hs=new Set();
+function drive(d){ if(!d||!d.ok) return false; const sig=sigOf(); if(C.hideEmpty) G=Gall; const HID=/^\s*مخفي\s*[-–:_]?\s*/, hg=new Set(), hs=new Set();
   const join=(a,b)=>{ const have=new Set((a||[]).map(f=>f.id)); return (a||[]).concat(b.filter(f=>!have.has(f.id))); };
   (d.groups||[]).forEach(x=>{ let nm=String(x.name); const hid=HID.test(nm); nm=nm.replace(HID,''); const m=nm.match(/^\s*(\d+)\s*[-–.)_]?\s*(.*)$/); let gi=m?+m[1]-1:-1; const t=(m?m[2]:nm).trim();
     if(!(gi>=0&&gi<G.length&&G[gi][0].startsWith('g'))){ G.push(['dg'+x.id,t||nm,'مجلد',[]]); gi=G.length-1; } else if(t) G[gi][1]=t; const g=G[gi]; if(hid){ hg.add(g[0]); return; }
-    if(x.files&&x.files.length) GF[g[0]]=join(GF[g[0]],x.files.map(dFile));
+    if(x.files&&x.files.length) GB[g[0]]=join(GB[g[0]],x.files.map(dFile));
     const base=g[3].slice(); (x.subs||[]).forEach(y=>{ let sn=String(y.name); const sh=HID.test(sn); sn=sn.replace(HID,''); const q=sn.match(/^\s*(\d+)\s*[.\-_]\s*(\d+)\s*[-–.)]?\s*(.*)$/),st=(q?q[3]:sn).trim(); let key=q&&+q[2]>=1?base[+q[2]-1]:null;
       if(!key){ key='d'+y.id; if(!S.some(s=>s[0]===key)){ S.push([key,st||sn,null,'مستند']); g[3].push(key); } } else if(st) sOf(key)[1]=st; if(sh){ hs.add(key); return; }
-      F[key]=join(F[key],(y.files||[]).map(dFile).concat((y.folders||[]).map(f=>({id:f.id,t:f.name,k:'folder'})))); }); });
-  G.forEach(g=>g[3]=g[3].filter(k=>!hs.has(k))); G=G.filter(g=>!hg.has(g[0])); trim(); index(); return sig!==JSON.stringify([S,G,ALL.length]); }
+      FB[key]=join(FB[key],(y.files||[]).map(dFile).concat((y.folders||[]).map(f=>({id:f.id,t:f.name,k:'folder'})))); }); });
+  G.forEach(g=>g[3]=g[3].filter(k=>!hs.has(k))); G=Gall=G.filter(g=>!hg.has(g[0])); ED=d.edits||null; store.set(EK,ED?JSON.stringify(ED):''); derive(); return sig!==sigOf(); }
+
+/* ===== تعديلات المعلمة (صفحة teachers/edit) ===== */
+const lis=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`, ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join('');
+const TX={intro:d=>ps(d),conclusion:d=>ps(d),goals:d=>lis(d),vision:d=>`<div class="vbox"><h3>الرؤية</h3><p>${esc(d.v)}</p></div><div class="vbox"><h3>الرسالة</h3><p>${esc(d.m)}</p></div>`,
+  cv:d=>`<div class="cards">${d.cards.map(([b,t])=>`<div><b>${esc(b)}</b>${esc(t).replace(/\n+/g,'<br>')}</div>`).join('')}</div>${(d.secs||[]).filter(x=>x[1].length).map(([h,l])=>`${h?`<h3>${esc(h)}</h3>`:''}${lis(l)}`).join('')}`};
+const linkFile=l=>{ const u=String(l.u),y=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/),d=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/),o=u.match(/drive\.google\.com\/drive\/(?:u\/\d\/)?folders\/([\w-]{20,})/);
+  return {t:String(l.t),at:l.at,...(y?{id:y[1],k:'yt'}:d?{id:d[1],k:'file'}:o?{id:o[1],k:'folder'}:{u,k:'link'})}; };
+/* المجموعة الافتراضية لملف جديد في بند مقسّم (مثل شهادات التطوير المهني) */
+const defG=k=>{ const c={}; (F0[k]||[]).forEach(f=>f.g&&(c[f.g]=(c[f.g]||0)+1)); return C.certs&&C.certs.key===k&&C.certs.g||Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; };
+function derive(){ if(C.hideEmpty) G=Gall; const e=ED||{},ti=e.title||{},hi=e.hide||{},tx=e.text||{};
+  const fx=(l,k)=>l.filter(f=>!hi[slug(f)]).map(f=>{ const s=slug(f),g=!f.g&&f.at&&defG(k); return ti[s]||g?{...f,...(ti[s]?{t:String(ti[s])}:{}),...(g?{g}:{})}:f; });
+  F={}; Object.keys(FB).forEach(k=>F[k]=fx(FB[k],k)); GF={}; Object.keys(GB).forEach(k=>GF[k]=fx(GB[k],k));
+  Object.entries(e.links||{}).forEach(([id,l])=>{ if(!l||!/^https:\/\//i.test(l.u)||!G.some(g=>g[3].includes(l.k))) return; const f={...linkFile(l),s:'r'+id}; F[l.k]=(F[l.k]||[]).concat(fx([f],l.k)); });
+  Object.keys(TX).forEach(k=>{ TXT[k]=TXT0[k]; if(TXT[k]===undefined) delete TXT[k]; if(tx[k]) try{ TXT[k]=`<div class="txt">${TX[k](tx[k])}</div>`; }catch(x){} });
+  C.tags=Array.isArray(tx.tags)?tx.tags.map(String).filter(Boolean):TAGS0; trim(); index(); }
+const EK='edits-'+C.slug, sigOf=()=>JSON.stringify([S,G,F,GF,TXT,C.tags]);
 
 /* ===== التوجيه ===== */
 function foot(){ $('#foot').innerHTML=`<div class="in"><div>${qrSVG(link(''))}</div><div><h2>الملف في جوالك</h2><p>امسح الباركود، أو أرسل الرابط لمن تريد أن يطّلع على الملف.</p><p class="acts"><button class="btn" data-share="">${ic('link')}نسخ رابط الملف</button><button class="btn ghost" data-do="print">${ic('print')}نسخة للطباعة</button></p></div><dl><div><dt>المدرسة</dt><dd>${esc(C.school)}</dd></div><div><dt>الإدارة</dt><dd>${esc(C.admin)}</dd></div><div><dt>مديرة المدرسة</dt><dd>${esc(C.principal)}</dd></div><div><dt>العام الدراسي</dt><dd>${esc(C.year)}</dd></div></dl></div>`; arabize($('#foot')); }
@@ -215,5 +233,5 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-do],[data
 document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$('dialog[open]'))){ e.preventDefault(); if(!Q.open) find(); return; }
   if(!W.hidden&&!V.open){ if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)&&!(e.target.dataset&&e.target.dataset.ev)){ e.preventDefault(); slide(si+1); } else if(['ArrowRight','PageUp'].includes(e.key)){ e.preventDefault(); slide(si-1); } else if(e.key==='Escape') endShow(); } });
 addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>40),{passive:true});
-if(DM) DM.boot(); trim(); index(); foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
+if(DM){ DM.boot(); trim(); index(); } else { try{ ED=JSON.parse(store.get(EK)||'null'); }catch(e){} derive(); } foot(); route(); if(document.fonts) document.fonts.ready.then(()=>page==='home'&&fit());
 if(C.script) jsonp(C.script).then(d=>{ const ck=cur&&cur.k+'/'+slug(cur.f), ch=drive(d); if(ck) cur=ALL.find(a=>a.k+'/'+slug(a.f)===ck)||cur; if(ch){ const y=scrollY,v=V.open; if(!v&&W.hidden) render(page); scrollTo(0,y); if(!v&&location.hash.includes('/')) route(); } }).catch(()=>{});

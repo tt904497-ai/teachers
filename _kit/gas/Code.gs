@@ -5,6 +5,7 @@
  * الموقع بيبعت رقم فولدرها (?root=ID) والسكربت يرجّع ملفاتها.
  * إنشاء فولدر معلمة جديدة: ?action=new&key=المفتاح&name=الاسم
  * مشاركة فولدر مع معلمة:  ?action=share&key=المفتاح&root=ID&email=الإيميل
+ * لينك التعديل لمعلمة:   ?action=link&key=المفتاح&root=ID&slug=اسم-الموقع   (زوّد &renew=1 لتغيير اللينك وإلغاء القديم)
  * (المفتاح محفوظ في خصائص السكربت ويظهر في السجل عند تشغيل organize)
  */
 
@@ -13,6 +14,9 @@ const PARENT_NAME   = 'ملفات إنجاز في صورة موقع إلكترو
 const ROOT_NAME     = 'ملف إنجاز – أحلام عسيري (ارفعي ملفاتك هنا)'; // أول معلمة (الافتراضي لو الموقع ما بعتش root)
 const TEACHER_EMAIL = '';
 const CACHE_SECONDS = 120;
+const EDIT_PAGE     = 'https://tt904497-ai.github.io/teachers/edit/';
+const EDIT_FILE     = 'تعديلات الموقع (لا تحذفي هذا الملف).json';
+const MAX_MB        = 30;
 
 // ===== هيكل الفولدرات (نفس بنود الموقع) =====
 const STRUCTURE = [
@@ -237,6 +241,13 @@ function route_(p) {
       f.addEditor(String(p.email));
       return JSON.stringify({ ok: true });
     }
+    if (p.action === 'link') {
+      const f = DriveApp.getFolderById(p.root);
+      if (!isChildOf_(f, parent_().getId())) return JSON.stringify({ ok: false, error: 'الفولدر مش جوه الفولدر الأب' });
+      const slug = String(p.slug || '').replace(/[^\w-]/g, '');
+      if (!slug) return JSON.stringify({ ok: false, error: 'slug مطلوب' });
+      return JSON.stringify({ ok: true, link: EDIT_PAGE + '#' + slug + '.' + editToken_(f.getId(), slug, !!p.renew) });
+    }
     if (p.action === 'list') {
       const it = parent_().getFolders(), arr = [];
       while (it.hasNext()) { const f = it.next(); arr.push({ id: f.getId(), name: f.getName() }); }
@@ -255,7 +266,7 @@ function route_(p) {
   let json = p.refresh ? null : cache.get(ck);
   if (!json) {
     json = JSON.stringify(buildIndex_(rootId));
-    if (json.length < 95000) cache.put(ck, json, CACHE_SECONDS);
+    try { cache.put(ck, json, CACHE_SECONDS); } catch (err) { /* أكبر من حد الكاش: يتقري من الدرايف كل مرة */ }
   }
   return json;
 }
@@ -276,7 +287,7 @@ function buildIndex_(id) {
     groups.push(g);
   }
   groups.sort(function (a, b) { return a.name.localeCompare(b.name, 'ar', { numeric: true }); });
-  return { ok: true, updated: new Date().toISOString(), groups: groups };
+  return { ok: true, updated: new Date().toISOString(), groups: groups, edits: readEdits_(root) };
 }
 
 function listFiles_(folder) {
@@ -295,3 +306,116 @@ function listFolders_(folder) {
   while (it.hasNext()) { const f = it.next(); out.push({ id: f.getId(), name: f.getName() }); }
   return out;
 }
+
+// ===== صفحة التعديل: كل معلمة ليها لينك خاص =====
+// اللينك فيه رمز سري، والرمز مربوط بفولدر المعلمة وحدها، فما يقدرش يوصل لفولدر غيرها.
+function editToken_(rootId, slug, renew) {
+  const props = PropertiesService.getScriptProperties();
+  const old = props.getProperty('E_' + rootId);
+  if (old && !renew) { props.setProperty('T_' + old, JSON.stringify({ r: rootId, s: slug })); return old; }
+  if (old) props.deleteProperty('T_' + old);
+  const t = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(4, 28);
+  props.setProperty('T_' + t, JSON.stringify({ r: rootId, s: slug }));
+  props.setProperty('E_' + rootId, t);
+  return t;
+}
+
+function doPost(e) {
+  let out;
+  try { out = edit_(JSON.parse(e.postData.contents)); }
+  catch (err) { out = { ok: false, error: String((err && err.message) || err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function edit_(q) {
+  const t = String(q.token || '').replace(/[^\w]/g, '');
+  const w = t.length > 15 && PropertiesService.getScriptProperties().getProperty('T_' + t);
+  if (!w) return { ok: false, code: 'link', error: 'اللينك غير صالح' };
+  const who = JSON.parse(w), root = DriveApp.getFolderById(who.r);
+  const fresh = function () { CacheService.getScriptCache().remove('idx:' + who.r); };
+  if (q.do === 'load')   { const d = buildIndex_(who.r); d.slug = who.s; d.maxMb = MAX_MB; return d; }
+  if (q.do === 'save')   { const d = saveEdits_(root, q.patch || {}); fresh(); return { ok: true, edits: d }; }
+  if (q.do === 'upload') { const f = upload_(root, q); fresh(); return { ok: true, file: f }; }
+  if (q.do === 'trash')  { trash_(root, String(q.id || '')); fresh(); return { ok: true }; }
+  return { ok: false, error: 'طلب غير معروف' };
+}
+
+const TYPES = {
+  pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', heic: 'image/heic',
+  doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  mp4: 'video/mp4', mov: 'video/quicktime'
+};
+
+function upload_(root, q) {
+  const ext = String(q.ext || '').toLowerCase(), title = clean_(q.title, 180).replace(/[\\\/]/g, '-');
+  if (!TYPES[ext]) throw new Error('نوع الملف غير مدعوم');
+  if (!title) throw new Error('العنوان مطلوب');
+  const data = String(q.data || '');
+  if (!data) throw new Error('الملف فارغ');
+  if (data.length * 0.75 > MAX_MB * 1048576) throw new Error('حجم الملف أكبر من ' + MAX_MB + ' ميجابايت');
+  const folder = leafFolder_(root, +q.g, +q.j, q.gn, q.ln);
+  const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(data), TYPES[ext], title + '.' + ext));
+  return { id: f.getId(), name: f.getName(), mime: f.getMimeType(), t: f.getDateCreated().getTime() };
+}
+
+// فولدر البند: بالرقم زي «03.4 …»، ولو مش موجود يتعمل
+function leafFolder_(root, g, j, gn, ln) {
+  if (!(g >= 1 && g <= 40 && j >= 1 && j <= 40)) throw new Error('البند غير معروف');
+  const pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  const find = function (parent, re) { const it = parent.getFolders(); while (it.hasNext()) { const f = it.next(); if (re.test(f.getName())) return f; } return null; };
+  const main = find(root, new RegExp('^\\s*(?:مخفي\\s*[-–:_]?\\s*)?0*' + g + '\\s*[-–.)_]')) || root.createFolder(pad(g) + '- ' + clean_(gn, 120));
+  return find(main, new RegExp('^\\s*(?:مخفي\\s*[-–:_]?\\s*)?0*' + g + '\\s*[.\\-_]\\s*0*' + j + '(?!\\d)')) || main.createFolder(pad(g) + '.' + j + ' ' + clean_(ln, 120));
+}
+
+function trash_(root, id) {
+  const f = DriveApp.getFileById(id);
+  if (!inside_(f, root.getId(), 4)) throw new Error('الملف ليس في هذا الملف');
+  f.setTrashed(true); // يفضل في سلة المحذوفات ٣٠ يوم
+}
+
+function inside_(x, rootId, depth) {
+  const ps = x.getParents();
+  while (ps.hasNext()) { const p = ps.next(); if (p.getId() === rootId || (depth > 1 && inside_(p, rootId, depth - 1))) return true; }
+  return false;
+}
+
+function editsFile_(root) { const it = root.getFilesByName(EDIT_FILE); return it.hasNext() ? it.next() : null; }
+
+function readEdits_(root) {
+  const f = editsFile_(root);
+  if (!f) return null;
+  try { return JSON.parse(f.getBlob().getDataAsString('UTF-8')); } catch (e) { return null; }
+}
+
+// التعديل بيوصل كأجزاء: {text:{cv:{…}}, title:{رقم الشاهد:العنوان}, hide:{رقم الشاهد:1}, links:{رقم:{k,t,u,at}}}، وقيمة null ترجّع الأصل
+function saveEdits_(root, patch) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const f = editsFile_(root), d = (f && readEdits_(root)) || {};
+    if (f && !Object.keys(d).length && f.getSize() > 2) throw new Error('تعذرت قراءة التعديلات السابقة، حاولي مرة أخرى');
+    ['text', 'title', 'hide', 'links'].forEach(function (a) {
+      const b = patch[a];
+      if (!b) return;
+      d[a] = d[a] || {};
+      Object.keys(b).forEach(function (k) {
+        if (!/^[\w-]{1,140}$/.test(k) || k.slice(0, 2) === '__') return;
+        const v = b[k];
+        if (v === null) { delete d[a][k]; return; }
+        if (a === 'title') d[a][k] = clean_(v, 180);
+        else if (a === 'hide') d[a][k] = 1;
+        else if (a === 'links') { if (/^https:\/\/[^\s"'<>]+$/i.test(String(v.u))) d[a][k] = { k: clean_(v.k, 40), t: clean_(v.t, 180), u: String(v.u).slice(0, 900), at: Date.now() }; }
+        else d[a][k] = v;
+      });
+    });
+    d.v = 1; d.at = Date.now();
+    const json = JSON.stringify(d);
+    if (json.length > 60000) throw new Error('النص أطول من المسموح');
+    if (f) f.setContent(json); else root.createFile(EDIT_FILE, json, 'application/json');
+    return d;
+  } finally { lock.releaseLock(); }
+}
+
+function clean_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
