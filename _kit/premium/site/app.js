@@ -69,7 +69,7 @@ function home(){
     </div>
   </section>`}
   <section class="fihris" id="fihris"><div class="in">
-    <h2>الفهرس</h2><p class="lead">${count(G.length,'it')} وفق نموذج متابعة الأداء الوظيفي للمعلمات. اضغط على البند لعرض بنوده الفرعية.</p>
+    <h2>الفهرس</h2><p class="lead">${count(G.length,'it')} ${C.lead?esc(C.lead):'وفق نموذج متابعة الأداء الوظيفي للمعلمات'}. اضغط على البند لعرض بنوده الفرعية.</p>
     <ol>${G.map((g,i)=>{ const n=gCnt(g); return `<li><button aria-expanded="false" aria-controls="p-${g[0]}"><span class="no">${ar(i+1)}</span><span class="ti">${esc(g[1])}</span>${n||!g[3].some(k=>TXT[k])?strip(n):'<span></span>'}<span class="ct">${n?count(n):g[3].some(k=>TXT[k])?'محتوى نصي':'بلا شواهد بعد'}</span>${ic('down')}</button>
       <div class="pn" id="p-${g[0]}"><div><ul>${g[3].map(k=>`<li><a href="#${k}"><span class="ico">${icon(k)}</span><span>${esc(sOf(k)[1])}</span><small>${cnt(k)?ar(cnt(k)):TXT[k]?'نص':''}</small></a></li>`).join('')}</ul></div></div></li>`; }).join('')}</ol>
   </div></section>

@@ -1,0 +1,59 @@
+{
+ "slug": "dalia",
+ "url": "https://tt904497-ai.github.io/teachers/dalia/",
+ "first": "داليا",
+ "rest": "مهلي محيلان العنزي",
+ "short": "داليا العنزي",
+ "role": "معلمة الرياضيات",
+ "school": "ابتدائية مدارس الملك عبدالعزيز النموذجية بتبوك",
+ "admin": "الإدارة العامة للتعليم بمنطقة تبوك",
+ "teaches": "الرياضيات للصف الأول الابتدائي",
+ "principal": "أ. بدرية غرم الله الزهراني",
+ "year": "1448هـ",
+ "glyph": "د",
+ "glyphName": "حرف الدال",
+ "base": "",
+ "theme": "zumurrud",
+ "data": "/home/claude/dal/build/data.json",
+ "hideEmpty": true,
+ "cvTitle": "بطاقة المعلمة",
+ "shelfLead": "مختارات من شواهد الملف.",
+ "certs": {
+  "key": "growth",
+  "g": "شهادات التطوير المهني",
+  "title": "التطوير المهني"
+ },
+ "shelf": [
+  [
+   "impact",
+   0
+  ],
+  [
+   "worksheets",
+   0
+  ],
+  [
+   "dist",
+   0
+  ],
+  [
+   "traits",
+   0
+  ],
+  [
+   "workshops",
+   0
+  ]
+ ],
+ "script": "https://script.google.com/macros/s/AKfycbyZRpD1HHUSXPqTSLopUMCR1lNNBipKteueasfeDW2Z_-pJGMCyPXaZtObdpUjTX3eJ/exec?root=1C0_eqHfPBZupaYyvjy5is6AgHdyCWHOG",
+ "say": "من عملها يُفتح بضغطة",
+ "hero": "name",
+ "tuck": true,
+ "tags": [
+  "الصف الأول الابتدائي",
+  "بكالوريوس رياضيات",
+  "دبلوم عالٍ تربوي",
+  "خبرة 13 سنة"
+ ],
+ "lead": "من الهوية المهنية إلى التأمل والتحسين المستمر"
+}
