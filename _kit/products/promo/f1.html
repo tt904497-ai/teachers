@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><link rel="stylesheet" href="/teachers/madrasa/app.css"><link rel="stylesheet" href="film.css">
+<style>
+#s{background:#D9E2E5;font-family:"Readex Pro";color:#15242C}
+.hook{width:940px;background:#15242C;color:#fff;border-radius:14px;padding:44px 50px 48px;text-align:center;font-weight:700;font-size:92px;line-height:1.36;z-index:40;box-shadow:0 26px 60px #0005}
+.pw{width:600px;height:848px;transform-origin:50% 50%;box-shadow:0 16px 40px #15243040;background:#fff;border-radius:4px;overflow:hidden}.pw.ld{width:800px;height:600px}.pw>*{visibility:inherit!important;position:absolute;top:0;left:0}
+.cab{width:1010px;height:1392px;background:#C9D5D9;border:14px solid #46565F;border-radius:10px;transform-origin:50% 0;z-index:5}
+.shf{position:absolute;left:0;width:982px;height:56px;background:#46565F;border-top:5px solid #6B7D87;color:#fff;font-weight:500;font-size:29px;line-height:50px;z-index:3}.shf span{position:absolute;display:flex;align-items:center;gap:14px}.shf i{width:24px;height:24px;border-radius:4px;background:var(--c);box-shadow:0 0 0 3px #fff}
+.dv{position:absolute;width:14px;background:#46565F;z-index:4;margin:0;padding:0}
+.bx{width:226px;height:366px;z-index:2;transform-origin:50% 100%}.bx .box{height:366px;width:226px;border-radius:9px 9px 0 0;transition:none;box-shadow:inset -14px 0 0 #0000001F,inset 12px 0 0 #FFFFFF24,0 0 0 2px #0000002E}.bx .box::before{inset:-15px 16px auto;height:15px;background:repeating-linear-gradient(90deg,#fff 0 11px,#D5DDE0 11px 13px)}.bx .lb{inset:22px 14px auto!important;min-height:206px!important;padding:14px 4px!important;border-radius:5px!important}.bx b{font-size:34px!important;line-height:1.4!important}.bx .lb span{font-size:27px!important;border-top-width:3px!important}.bx .ring{width:58px!important;height:58px!important;border-width:9px!important;bottom:36px!important;display:block}
+.tg{position:absolute;z-index:6;left:113px;top:296px;margin:-32px 0 0 -90px;width:180px;height:64px;line-height:64px;text-align:center;background:#FFE27A;color:#3A2A00;font-weight:700;font-size:32px;border-radius:7px;box-shadow:0 5px 10px #0005}.tg.ok{background:#CFEBDD;color:#0D4A35}
+.msg{width:900px;background:#fff;border-radius:34px 34px 8px 34px;padding:40px 48px;font-size:42px;line-height:1.65;z-index:45;box-shadow:0 34px 80px #0006;white-space:pre-line}.msg b{display:inline-block;background:#15242C;color:#fff;border-radius:12px;padding:10px 34px;margin-top:22px;font-weight:500}
+.big{width:620px;height:1300px;z-index:10}.big .box{width:620px;height:1300px;border-radius:22px 22px 0 0;box-shadow:inset -38px 0 0 #0000001F,inset 30px 0 0 #FFFFFF24;transition:none}.big .box::before{display:none}.big .ring{width:150px!important;height:150px!important;border-width:24px!important;bottom:90px!important;display:block}
+.lbx{width:470px;height:880px;background:#fff;border-radius:8px;overflow:hidden;text-align:center;z-index:12;box-shadow:0 10px 24px #0005;color:#15242C}.lbx i{display:block;height:74px;background:#A63D2F}.lbx small{display:block;font-size:34px;color:#4A5D67;margin-top:34px}.lbx b{display:block;font-size:66px;line-height:1.35;margin:30px 0 34px}.lbx svg{width:320px;height:320px}.lbx p{font-size:32px;margin:26px 0 0;line-height:1.5}
+.cap{background:#D9E2E5;padding-block:26px!important;margin-top:-26px;font-size:76px}.note{background:#D9E2E5;opacity:1!important;width:auto!important;left:50%!important;translate:-50% 0;padding:4px 26px;border-radius:8px;white-space:nowrap}
+.cap.sm{font-size:70px}
+.scan{width:380px;height:10px;border-radius:5px;background:#FFE27A;box-shadow:0 0 40px 12px #FFE27A99;z-index:30}
+</style><body><div id="s"></div>
+<script src="/teachers/madrasa/config.js"></script><script src="/teachers/madrasa/scenes.js"></script><script src="/teachers/madrasa/qrcode.js"></script><script src="/teachers/madrasa/docs.js"></script><script src="film.js"></script><script>
+const C=SCHOOL,SS=C.sections,dm=Object.fromEntries(C.domains.map(d=>[d.id,d]));window.DUR=26.7;window.CUT=[6.9,.8];
+/* ١) الشواهد مبعثرة */
+const pool=[];SS.forEach((s,i)=>s.items.forEach(it=>it.ev.forEach(f=>pool.push([f,s,i]))));
+const pick=[0,4,7,9,12,14,16,18,21,24,26,28,30,33,36,38,41,43].map(i=>pool[i]).filter(Boolean);
+const spots=[[170,200,-14],[560,150,8],[920,240,17],[120,560,11],[930,600,-12],[180,1010,-20],[540,1060,5],[900,1010,14],[90,1390,9],[430,1420,-11],[760,1400,7],[1010,1430,-18],[250,1740,16],[620,1760,-7],[930,1760,12],[340,330,-5],[760,380,-9],[520,1580,13]];
+const papers=pick.map(([f,s,i],k)=>{const e=el(Docs.doc(f,s),S,'pw'+(Docs.land(f)?' ld':''));e.style.zIndex=6+k%7;return{e,i,k,W:Docs.land(f)?800:600,H:Docs.land(f)?600:848}});
+/* ٢) الخزانة */
+const cab=el('',S,'cab'),X=[748,506,250,8],Y=[60,502,944],rows=[[0,1,2,3],[4,5,6,7],[8,9,10,11]];
+const lab=[[['idara',982-20]],[['taleem',962],['nawatij',462]],[['beea',962],['khotat',462]]];
+lab.forEach((l,r)=>{const h=document.createElement('div');h.className='shf';h.style.top=Y[r]+366+'px';h.innerHTML=l.map(([d,x])=>`<span style="right:${982-x}px;--c:${dm[d].c}"><i></i>${dm[d].t}</span>`).join('');cab.append(h);if(r){const v=document.createElement('div');v.className='dv';v.style.cssText=`left:484px;top:${Y[r]-20}px;height:386px`;cab.append(v)}});
+const need=s=>s.items.reduce((a,it)=>a+Math.max(0,it.need-it.ev.length),0),cnt=s=>s.items.reduce((a,it)=>a+it.ev.length,0),nEv=n=>n<11?n+' شواهد':n+' شاهدًا';
+const boxes=[];rows.forEach((r,ri)=>r.forEach((k,ci)=>{const s=SS[k],e=el(`<span class="box" style="--c:${dm[s.d].c};--f:0%"><span class="lb"><b>${s.t}</b><span>${nEv(cnt(s))}</span></span><span class="ring"></span></span>`,cab,'bx');const t=3.0+k*.09;an(e,[t,{x:X[ci],y:Y[ri]-520,o:0}],[t+.04,{o:1}],[t+.36,{y:Y[ri]},'i'],[t+.44,{y:Y[ri]-9}],[t+.52,{y:Y[ri]}]);if(k%2===0)sfx(t+.36,'thud',.5+ri*.1);const m=need(s),g=el(m?'ناقص '+m:'مكتمل',e,'tg'+(m?'':' ok'));boxes.push({e,g,s,m,x:X[ci],y:Y[ri]})}));
+an(cab,[0,{x:35,y:1980}],[2.7,{x:35,y:1980}],[3.4,{y:330},'o'],[8.0,{y:330,s:1,x:35}],[8.7,{s:1.7,x:252,y:174},'io'],[13.6,{s:1.7}],[14.2,{s:1,x:35,y:330}],[19.2,{y:330}],[19.8,{y:1980},'i']);sfx(2.75,'swoosh');
+/* الأوراق تطير إلى ملفاتها */
+papers.forEach((p,k)=>{const[x,y,r]=spots[k],sc=.62,B=boxes[p.i],t=3.55+k*.12,cx=x-p.W/2,cy=y-p.H/2,bx=35+14+B.x+113-p.W/2,by=330+14+B.y-10-p.H/2,rx=(k%2?14:-14);
+ an(p.e,[0,{x:cx,y:cy,s:sc,r,o:1}],[2.5,{x:cx+rx,y:cy-22,r:r+(k%2?3:-3)},'l'],[t,{x:cx+rx*1.3,y:cy-34},'l'],[t+.42,{x:bx,y:by-70,s:.16,r:0},'io'],[t+.56,{y:by+30,s:.1,o:1},'i'],[t+.6,{o:0}]);if(k%3===0)sfx(t+.05,'paper',.6)});
+fn(t=>boxes.forEach((B,i)=>{const my=papers.filter(p=>p.i===i).map(p=>3.55+p.k*.12+.55),n=cnt(B.s),base=seg(3.9+i*.12,4.8+i*.12,t),f=(18+n*14)*Math.max(base,0)+(i===2?14*seg(12.05,12.3,t):0);B.e.querySelector('.box').style.setProperty('--f',Math.min(100,f)+'%');B.e.style.zIndex=2;if(i===2)B.e.querySelector('.lb span').textContent=nEv(cnt(B.s)+(t>12.15?1:0))}));
+const hook=el('شواهد المدرسة موزعة في كل مكان؟',S,'hook');an(hook,[0,{x:70,y:640,s:1}],[.25,{s:1.03},'o'],[.5,{s:1}],[2.7,{y:640,o:1}],[3.05,{y:520,o:0,s:.94},'i']);sfx(.02,'hit',.8);
+cap('كلها في خزانة واحدة',3.5,7.9,150);
+/* ٣) المسؤولة تضيف */
+boxes.forEach((B,i)=>{const own=i===2,a=own?8.5:14.35+i*.07;an(B.g,[0,{o:0,r:-5,y:-60}],[a,{o:0,y:-60,r:-26}],[a+.3,{o:1,y:0,r:-5},'b']);if(!own&&i%2)sfx(a+.2,'tick',.6)});
+fn(t=>{const g=boxes[2].g,d=t>12.15;g.textContent=d?'مكتمل':'ناقص 1';g.className='a tg'+(d?' ok':'')});an(boxes[2].e.appendChild(Object.assign(document.createElement('i'))),[0,{o:0}]);
+const ph=phone(['m1','m2','m3']);an(ph,[8.6,{x:210,y:1960}],[9.3,{y:900},'o'],[13.3,{y:900}],[13.9,{y:2000},'i']);sfx(8.7,'swoosh',.7);fn(t=>show(ph,0,t,[10.15,11.35]));
+const k=620/390,BTN=221.390625,SUB=462.59375;const T1=[210+20+195*k,900+20+BTN*k],T2=[210+20+277*k,900+20+SUB*k];
+tap(T1[0],T1[1],10.05);tap(T2[0],Math.min(T2[1],1880),11.2);
+/* الملف يطير من الجوال إلى الخزانة */
+const chip=el(Docs.doc(SS[2].items[1].ev[0],SS[2]),S,'pw');chip.style.zIndex=48;an(chip,[11.4,{x:240,y:900,s:.2,o:0}],[11.5,{o:1}],[12.05,{x:240,y:-40,s:.28,r:-6},'o'],[12.25,{y:330,s:.1},'i'],[12.3,{o:0}]);sfx(11.45,'paper');sfx(12.2,'ding');
+cap('كل مسؤولة تضيف في ملفها',8.75,13.8,135,'sm');
+/* ٤) المديرة */
+cap('والمديرة تعرف الناقص',14.3,16.3,150);cap('وترسل تذكيرًا جاهزًا',16.45,19.3,150);
+const M=el('السلام عليكم أستاذة بدور الماجد،\nشكرًا لجهودك في ملف «الأمن والسلامة».\nبقي لاكتماله:\n- فحص أدوات السلامة: شاهد واحد\n- التوعية بالسلامة: شاهد واحد',S,'msg');an(M,[16.5,{x:90,y:820,s:.2,o:0}],[16.95,{x:90,y:760,s:1,o:1},'b'],[18.9,{y:760,o:1}],[19.2,{y:640,o:0},'i']);sfx(16.6,'pop');tap(35+14+boxes[9].x+113,330+14+boxes[9].y+296,16.35);
+/* ٥) الباركود */
+const qr=(()=>{const q=qrcode(0,'M');q.addData(C.url+'#malaf/salama');q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#15242C"/></svg>`})();
+const big=el('<span class="box" style="--c:#A63D2F"><span class="ring"></span></span>',S,'big');an(big,[19.3,{x:230,y:1960}],[19.9,{y:470},'o'],[23.1,{y:470}]);
+const lb=el(`<i></i><small>البيئة المدرسية</small><b>الأمن والسلامة</b>${qr}<p>مدرسة الأفق الافتراضية<br>1448هـ</p>`,S,'lbx');an(lb,[19.9,{x:305,y:500,s:1.7,r:-14,o:0}],[20.05,{o:.9}],[20.4,{y:540,s:1,r:0,o:1},'i']);sfx(20.38,'thud');
+const sn=el('',S,'scan');an(sn,[20.75,{x:350,y:850,o:0}],[20.85,{o:1}],[21.35,{y:1230}],[21.6,{o:0}]);sfx(20.85,'beep');sfx(21.5,'ding',.8);
+const p2=phone(['m4']);an(p2,[21.4,{x:210,y:1960}],[22.05,{y:560},'o']);sfx(21.45,'swoosh',.6);
+cap('وباركود على كل ملف ورقي',19.6,23.6,150);
+const n=document.createElement('div');n.className='note';n.textContent='نسخة عرض بمدرسة وبيانات افتراضية';S.append(n);
+endcard({at:23.5,t:'ملف المدرسة',p:'نجهزه باسم مدرستكم وبنودكم، ونسلم لكل مسؤولة رابطها.',bg:'#1D4A86',ink:'#fff',pill:'#FFE27A',pt:'#2A2000'});
+fn(t=>{n.style.visibility=t>24?'hidden':'visible'});frame(0);
+</script></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><link rel="stylesheet" href="/teachers/mada/app.css"><link rel="stylesheet" href="film.css">
+<style>
+#s{background:#DCE6EE;font-family:Baloo;color:#17324D}#main,#dg,#toast{display:none}
+.cap{font-weight:800;font-size:84px;line-height:1.3}
+.hook{width:940px;background:#17324D;color:#fff;border-radius:44px;padding:46px 50px 34px;text-align:center;font-weight:800;font-size:104px;line-height:1.28;z-index:40;box-shadow:0 26px 60px #0005}
+.bub{padding:26px 42px 18px;font-size:50px;font-weight:600;line-height:1.45;border-radius:40px;white-space:nowrap;box-shadow:0 5px 14px #17324D1F;position:absolute}.bub.i{background:#fff;border-end-start-radius:8px;right:60px}.bub.o{background:#CDE3F6;border-end-end-radius:8px;left:60px}
+.post{width:760px;height:1075px;z-index:10;box-shadow:0 26px 60px #17324D55}.post img{width:760px;display:block}.tape{position:absolute;width:150px;height:46px;background:#FFFFFFB8;box-shadow:0 2px 6px #0002}
+.scan{width:520px;height:12px;border-radius:6px;background:#FF7A4D;box-shadow:0 0 44px 14px #FF7A4D99;z-index:30}
+.bgx{background:#A9D9F2}.ttl{width:1080px;text-align:center;font-size:150px;font-weight:800;line-height:1.2}
+.trk{width:900px;height:40px;border-radius:20px;background:linear-gradient(270deg,#4BA6DC 0,#4BA6DC 13.3%,#7CC2EC 13.3%,#F0B26B 80%,#D9622B 80%);box-shadow:0 0 0 7px #fff}.kn{width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:#fff;border:24px solid #17324D}
+.tv{font-size:92px;font-weight:800;direction:ltr;line-height:1.2;width:400px}.hl{font-size:52px;font-weight:600}.st0{width:1080px;text-align:center}.st0 b{display:block;font-size:104px;font-weight:800;line-height:1.25}.st0 span{display:block;font-size:47px;line-height:1.5;padding:0 90px;text-wrap:balance}
+.rw2{width:960px;height:196px;background:#fff;border-radius:40px;display:grid;grid-template-columns:128px 1fr 104px;gap:34px;align-items:center;padding:0 40px;box-shadow:0 8px 24px #17324D1C}.rw2 .ic{width:128px;height:128px;border-radius:36px;display:grid;place-items:center}.rw2 .ic svg{width:76px;height:76px}.rw2 b{font-size:58px;font-weight:800;line-height:1.3;display:block}.rw2 em{font-style:normal;font-size:42px;color:#48607A}.ck2{width:104px;height:104px;border-radius:50%;box-shadow:inset 0 0 0 7px #93A7BA;position:relative}.ck2 .g{position:absolute;inset:0;border-radius:50%;background:#13795B;color:#fff;display:grid;place-items:center}.ck2 svg{width:60px;height:60px}
+.qz{width:980px;background:#17324D;color:#fff;border-radius:60px;padding:64px 56px 70px}.qz i{font-style:normal;font-size:44px;color:#BFD3E6;font-weight:600}.qz h3{font-size:76px;margin:10px 0 44px}.qz .o{background:#fff;color:#17324D;border-radius:36px;font-size:58px;font-weight:600;padding:36px 40px 26px;text-align:center;margin-top:26px;line-height:1.35}
+.note{color:#17324D;font-weight:600;background:#FFFFFFB0;opacity:1!important;width:auto!important;left:50%!important;translate:-50% 0;padding:8px 26px 2px;border-radius:14px;white-space:nowrap}
+.wkn{width:150px;height:150px;border-radius:50%;background:#17324D;color:#fff;font-weight:800;font-size:84px;display:grid;place-items:center;padding-top:10px;z-index:30;box-shadow:0 10px 30px #0004}
+</style><body><div id="s"></div><main id="main"></main><dialog id="dg"></dialog><div id="toast"></div>
+<script>window.MADA_EDIT=1;const RQ=[];window.requestAnimationFrame=f=>{RQ.push(f);return RQ.length}</script><script src="/teachers/mada/config.js"></script><script src="/teachers/mada/art.js"></script><script src="/teachers/mada/app.js"></script><script src="/teachers/mada/matter.js"></script><script src="film.js"></script><script>
+window.DUR=29.2;const ic=MADAX.ic;
+/* ١) زحمة الرسائل */
+const chat=el('',S);chat.style.cssText+='width:1080px;height:3000px';
+[['i','وين ورقة العمل؟'],['o','أرسلتها أمس، ارفعي قليلًا'],['i','الفيديو ما يفتح عندي'],['i','متى المراجعة؟'],['o','يوم الخميس بإذن الله'],['i','ممكن ترسلينها مرة ثانية؟'],['i','أي درس هذا الأسبوع؟'],['o','حالات المادة'],['i','ضاعت مني الرسالة'],['i','وين رابط الفيديو؟'],['o','أرسله الآن من جديد'],['i','وورقة العمل بعد، الله يعطيك العافية'],['i','هل فيه واجب؟'],['o','نعم، في رسالة الأحد'],['i','ما لقيتها'],['i','ممكن الملف PDF؟'],['o','لحظة أبحث عنه'],['i','وين المراجعة؟']].forEach(([c,t],i)=>{const b=document.createElement('div');b.className='bub '+c;b.textContent=t;b.style.top=70+i*148+'px';chat.append(b)});
+an(chat,[0,{y:0,o:1}],[3.2,{y:-820},'l'],[3.7,{y:-1500,o:0},'i']);[.5,1.05,1.6,2.15,2.7].forEach(t=>sfx(t,'pop',.5));
+const hook=el('ورقة العمل ضاعت بين رسائل القروب؟',S,'hook');an(hook,[0,{x:70,y:690}],[.25,{s:1.03},'o'],[.5,{s:1}],[3,{y:690,o:1}],[3.35,{y:560,o:0,s:.94},'i']);sfx(.02,'hit',.8);
+/* ٢) ملصق الفصل */
+const po=el('<img src="cap/poster.png"><i class="tape" style="top:-20px;left:-40px;rotate:-38deg"></i><i class="tape" style="top:-20px;right:-40px;rotate:38deg"></i>',S,'post');
+po.style.transformOrigin='50% 46%';an(po,[3.3,{x:160,y:-1250,r:-9}],[3.95,{y:400,r:3},'o'],[4.2,{r:-1.5}],[4.45,{r:0}],[6.55,{x:160,y:400,s:1,o:1}],[7.35,{x:160,y:455,s:7.5},'i'],[7.4,{o:0}]);sfx(3.4,'swoosh');sfx(3.95,'thud',.8);
+const sn=el('',S,'scan');an(sn,[5.05,{x:280,y:700,o:0}],[5.15,{o:1}],[5.75,{y:1090}],[6.2,{y:700}],[6.35,{o:0}]);sfx(5.15,'beep');sfx(6.4,'ding');
+cap('باركود واحد معلق في الفصل',3.9,6.6,170);
+/* ٣) الدرس: تجربة الحرارة */
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join(''),bgOf=t=>t<=0?mix('#A9D9F2','#C6E6F5',(t+20)/20):t<=50?mix('#BDE4F3','#C5EEDC',t/50):t<100?mix('#C5EEDC','#FFE79C',(t-50)/50):mix('#FFC79C','#FFAE86',(t-100)/30);
+const ST=t=>t<0?['صلبة','الجسيمات متقاربة وتهتز في مكانها']:t<100?['سائلة','الجسيمات تتحرك حول بعضها، وتأخذ شكل الوعاء']:['غازية','الجسيمات متباعدة وسريعة، وتملأ الوعاء كله'];
+let T=-15;const TP=[[0,-15],[8.7,-15],[10.4,45],[11.6,45],[13.2,125],[40,125]],tmp=t=>{for(let i=1;i<TP.length;i++)if(t<=TP[i][0]){const q=seg(TP[i-1][0],TP[i][0],t);return mx(TP[i-1][1],TP[i][1],q)}return 125};
+const hb=el('',S,'full bgx');an(hb,[7.25,{o:0}],[7.4,{o:1}],[15.0,{y:0}],[15.6,{y:-1920},'io']);sfx(7.3,'hit',.7);sfx(15.05,'swoosh');
+an(el('حالات المادة',hb,'ttl'),[0,{y:150}]);const cv=document.createElement('canvas'),cw=el('',hb);cv.style.cssText='width:860px;display:block';cw.append(cv);an(cw,[0,{x:110,y:310}]);Matter(cv,()=>T);
+an(el('',hb,'trk'),[0,{x:90,y:1395}]);const kn=el('',hb,'kn');an(el('الحرارة',hb,'hl'),[0,{x:820,y:1262}]);const tv=el('',hb,'tv');an(tv,[0,{x:90,y:1240}]);const st=el('',hb,'st0');an(st,[0,{y:1500}]);
+const f2=el('',hb,'tap');fn(t=>{if(t<7.2||t>15.7)return;T=Math.round(tmp(t));const n=RQ.splice(0);n.forEach(f=>f());const m=RQ.splice(0);m.forEach(f=>f());S.querySelector('.bgx').style.background=bgOf(T);const X=990-(T+20)/150*900;kn.style.transform=`translate(${X}px,1415px)`;kn.style.visibility=f2.style.visibility='inherit';const mv=(t>8.3&&t<10.6)||(t>11.3&&t<13.4);f2.style.opacity=mv?1:0;f2.style.transform=`translate(${X+16}px,1450px)`;tv.textContent=T+'°C';const[a,b]=ST(T);st.innerHTML=`<b>${a}</b><span>${b}</span>`});
+sfx(8.7,'rise',.6);sfx(9.35,'ding',.6);sfx(11.6,'rise',.8);sfx(12.75,'bubble',1);
+/* ٤) مهام الأسبوع */
+const wl=el('',S,'full');wl.style.background='#E4EEF6';an(wl,[15.0,{y:1920}],[15.6,{y:0},'io'],[19.5,{y:0}],[20.05,{y:-1920},'io']);
+an(el('كل الأسبوع في صفحة واحدة',wl,'cap'),[15.2,{y:210,o:0}],[15.8,{y:170,o:1},'o']);
+[['lesson','ملخص الدرس','ثلاث نقاط قصيرة'],['video','الفيديو','يفتح داخل الصفحة'],['sheet','ورقة العمل','جاهزة للطباعة'],['try','تجربة في البيت','بخطوات واضحة'],['quiz','مراجعة الأسبوع','أسئلة قصيرة']].forEach(([k,a,b],i)=>{const e=el(`<span class="ic k-${k}">${ic(k)}</span><span><b>${a}</b><em>${b}</em></span><span class="ck2"></span>`,wl,'rw2');const t=15.55+i*.11;an(e,[t,{x:60,y:470+i*226+120,o:0}],[t+.45,{y:470+i*226,o:1},'o']);const g=el(ic('ok'),e.querySelector('.ck2'),'g');g.className='a g';const c=16.6+i*.42;an(g,[c,{s:0,o:0}],[c+.02,{o:1}],[c+.28,{s:1},'b']);sfx(c,'tick',.9)});sfx(18.75,'ding',.7);
+/* ٥) المراجعة */
+const qw=el('',S,'full');qw.style.background='#E3D8FA';an(qw,[19.5,{y:1920}],[20.05,{y:0},'io'],[22.7,{y:0}],[23.25,{y:-1920},'io']);sfx(19.55,'swoosh',.7);sfx(22.75,'swoosh',.7);an(el('ومراجعة تصحح نفسها',qw,'cap'),[19.8,{y:230,o:0}],[20.3,{y:190,o:1},'o']);
+const qc=el('<i>السؤال 3 من 5</i><h3>ماذا يحدث للثلج عندما نسخنه؟</h3><div class="o">يصير حجرًا</div><div class="o">يختفي</div><div class="o" id="ok">ينصهر ويصير ماءً</div>',qw,'qz');an(qc,[0,{x:50,y:460}]);tap(540,1262,21.15,qw);fn(t=>{const k=t>21.2;document.getElementById('ok').style.background=k?'#8DE0BA':'#fff';qc.querySelectorAll('.o').forEach(o=>{if(o.id!=='ok')o.style.opacity=k?.35:1})});sfx(21.25,'ding');
+/* ٦) المعلمة تنشر */
+const tw=el('',S,'full');tw.style.background='#DCD3F3';an(tw,[22.7,{y:1920}],[23.25,{y:0},'io']);an(el('وتنشرين الأسبوع الجديد بنفسك',tw,'cap'),[23,{y:180,o:0}],[23.5,{y:140,o:1},'o']);
+const ph=phone(['d1','d2','d3'],tw);an(ph,[0,{x:210,y:440}]);const k=620/390;fn(t=>show(ph,0,t,[24.2,25.15]));tap(230+296.7*k,460+566.7*k,24.1,tw);sfx(24.2,'ding');
+const n=document.createElement('div');n.className='note';n.textContent='نسخة عرض بمعلمة افتراضية';S.append(n);
+endcard({at:26,t:'صفحة المادة',p:'نجهزها لمادتك وصفك، ومعها ملصق الفصل بالباركود.',bg:'#17324D',ink:'#fff',pill:'#FFC63A',pt:'#17324D'});
+fn(t=>{n.style.visibility=t>26.4?'hidden':'visible'});frame(0);
+</script></body></html>
