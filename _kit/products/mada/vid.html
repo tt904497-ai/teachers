@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><link rel="stylesheet" href="/teachers/mada/app.css"><style>body{margin:0;padding:0}</style><canvas id="c" width="1080" height="1080"></canvas><b style="font:800 20px Baloo">ا1</b><b style="font:600 20px Baloo">ا1</b>
+<script>
+const x=document.getElementById('c').getContext('2d'),W=1080,N=48,ink='#17324D';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},mx=(a,b,t)=>a+(b-a)*t,hex=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(mx(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),t))).join(',')+')';
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const P=Array.from({length:N},(_,i)=>({c:i%8,r:Math.floor(i/8),a:rnd()*6.28,b:rnd()*6.28,u:rnd(),v:rnd(),s:.6+rnd()*.7,k:rnd(),vx:(rnd()<.5?-1:1)*(150+rnd()*170),vy:(rnd()<.5?-1:1)*(150+rnd()*170)}));
+const tri=(p,l)=>{p=((p%(2*l))+2*l)%(2*l);return p<l?p:2*l-p};
+// الوعاء: J={x,y,w,h}، m انصهار 0..1، g تبخر 0..1
+function jar(J,m,g,t,lab){const {x:X,y:Y,w:w,h:h}=J,k=w/420,q=190*k*2; // حجم المكعب
+  x.fillStyle='#FFFFFF80';x.beginPath();x.roundRect(X,Y,w,h,[4,4,40*k,40*k]);x.fill();
+  const cube=(1-m),cw=300*k,ch=225*k,lev=ss(.1,1,m)*150*k*(1-g);
+  if(lev>1){x.save();x.beginPath();x.roundRect(X+5,Y,w-10,h-5,[0,0,36*k,36*k]);x.clip();x.fillStyle='#4FA6DE';x.beginPath();x.moveTo(X,Y+h);for(let i=0;i<=20;i++)x.lineTo(X+w*i/20,Y+h-lev+Math.sin(i*.9+t*3)*4*k*(1+ss(.05,.3,g)*2));x.lineTo(X+w,Y+h);x.fill();x.restore();}
+  if(cube>.02){const s=Math.sqrt(cube),a=cw*s,b=ch*s,cx=X+w/2,by=Y+h-8*k-lev*.15;x.fillStyle='#BFE6FA';x.strokeStyle='#7FC3EA';x.lineWidth=6*k;x.beginPath();x.roundRect(cx-a/2,by-b,a,b,mx(18,60,m)*k);x.fill();x.stroke();}
+  for(const p of P){const mm=ss(p.k*.55,p.k*.55+.45,m),gg=ss(p.k*.6,p.k*.6+.4,g),j=2.2*k;
+    const ix=X+w/2+(p.c-3.5)*34*k+Math.sin(t*17+p.a)*j,iy=Y+h-32*k-p.r*35*k+Math.cos(t*19+p.b)*j;
+    const lx=X+26*k+(w-52*k)*(.5+.5*Math.sin(p.a+t*p.s*.8+p.u*3)),ly=Y+h-24*k-(118*k)*(.5+.5*Math.sin(p.b+t*p.s*1.1));
+    const gx=X+22*k+tri(p.u*w+p.vx*k*t,w-44*k),gy=Y+22*k+tri(p.v*h+p.vy*k*t,h-44*k);
+    const px=mx(mx(ix,lx,mm),gx,gg),py=mx(mx(iy,ly,mm),gy,gg);x.fillStyle=gg>.5?'#E0703A':mm>.5?'#0F5E9C':'#3E93CF';x.beginPath();x.arc(px,py,11*k,0,7);x.fill();}
+  x.strokeStyle=ink;x.lineWidth=13*k;x.lineJoin='round';x.beginPath();x.moveTo(X,Y-8*k);x.lineTo(X,Y+h-40*k);x.quadraticCurveTo(X,Y+h,X+40*k,Y+h);x.lineTo(X+w-40*k,Y+h);x.quadraticCurveTo(X+w,Y+h,X+w,Y+h-40*k);x.lineTo(X+w,Y-8*k);x.stroke();
+  x.fillStyle=ink;x.beginPath();x.roundRect(X-24*k,Y-34*k,w+48*k,30*k,9*k);x.fill();x.beginPath();x.roundRect(X+w/2-50*k,Y-58*k,100*k,30*k,12*k);x.fill();
+  if(lab){txt(lab,X+w/2,Y+h+78,52,800);}}
+function txt(s,cx,y,z,w=800,al=1,c=ink){x.globalAlpha=al;x.fillStyle=c;x.font=w+' '+z+'px Baloo';x.textAlign='center';x.direction='rtl';x.fillText(s,cx,y);x.globalAlpha=1;}
+function flame(cx,y,p,t){if(p<=0)return;x.save();x.globalAlpha=p;for(const [dx,s] of [[-110,.8],[0,1.1],[110,.8]]){const f=1+Math.sin(t*13+dx)*.09,H=84*s*f;for(const [c,q] of [['#E4572E',1],['#FFC63A',.58]]){x.fillStyle=c;x.beginPath();x.moveTo(cx+dx,y-H*q);x.bezierCurveTo(cx+dx+46*s*q,y-H*.45*q,cx+dx+34*s*q,y,cx+dx,y);x.bezierCurveTo(cx+dx-34*s*q,y,cx+dx-46*s*q,y-H*.45*q,cx+dx,y-H*q);x.fill();}}x.restore();x.fillStyle=ink;x.beginPath();x.roundRect(cx-190,y+2,380,18,9);x.fill();}
+const KF=[[0,-10],[9,-10],[12,0],[16,0],[20,40],[23,100],[28,100],[30,120],[40,120]];
+const temp=t=>{for(let i=1;i<KF.length;i++)if(t<=KF[i][0]){const [a,b]=KF[i-1],[c,d]=KF[i];return mx(b,d,cl((t-a)/(c-a)))}return 120};
+function therm(T){const X=930,Y=420,h=350;x.fillStyle='#fff';x.strokeStyle=ink;x.lineWidth=9;x.beginPath();x.roundRect(X-20,Y,40,h,20);x.fill();x.stroke();x.beginPath();x.arc(X,Y+h+18,42,0,7);x.fill();x.stroke();const p=(T+20)/150,c=T<=0?'#4BA6DC':T<100?'#F0A23A':'#D9622B';x.fillStyle=c;x.beginPath();x.arc(X,Y+h+18,30,0,7);x.fill();x.beginPath();x.roundRect(X-10,Y+14+(h-20)*(1-p),20,(h-20)*p+10,8);x.fill();x.fillStyle=ink;x.font='800 46px Baloo';x.textAlign='center';x.direction='ltr';x.fillText(Math.round(T)+'°',X,Y-30);}
+const CAP=[[4.2,9,'الجليد مادة صلبة','جسيماته متقاربة، وله شكل ثابت'],[9.6,15.6,'نسخنه فينصهر','عند الصفر يبدأ الجليد يصير ماءً'],[16,22,'الماء مادة سائلة','يأخذ شكل الوعاء الذي نضعه فيه'],[22.5,27.4,'يغلي عند 100 درجة','فيتحول الماء إلى بخار بسرعة'],[27.8,33,'البخار مادة غازية','جسيماته متباعدة، ويملأ الوعاء كله']];
+window.DUR=41;window.frame=t=>{const T=temp(t);x.fillStyle=T<=0?hex('#A9D9F2','#C6E6F5',(T+20)/20):T<100?hex('#BDE4F3','#FFE79C',T/100):hex('#FFC79C','#FFAE86',(T-100)/30);x.fillRect(0,0,W,W);
+  const end=ss(33.4,34.4,t),s0=1-ss(3.3,4,t);
+  if(end<1){x.globalAlpha=1;const m=ss(12,18.5,t),g=ss(23,28.8,t);
+    if(s0>0){x.save();x.globalAlpha=1;jar({x:330,y:470,w:420,h:380},0,0,t);x.restore();txt('رحلة مكعب الثلج',540,210,112,800,s0);txt('من الصلب إلى السائل إلى الغاز',540,300,50,600,s0);}
+    else{jar({x:330,y:470,w:420,h:380},m,g,t);flame(540,975,ss(9.2,10,t)*(1-ss(31,32,t)),t);therm(T);
+      for(const [a,b,p,q] of CAP){const al=ss(a,a+.4,t)*(1-ss(b-.4,b,t));if(al>0){txt(p,540,190,96,800,al);txt(q,540,276,48,600,al);}}}
+  }
+  if(end>0){x.globalAlpha=end;x.fillStyle='#D5E9F2';x.fillRect(0,0,W,W);x.globalAlpha=1;if(end>=1||1){x.save();x.globalAlpha=end;txt('المادة نفسها، وثلاث حالات',540,200,84,800,end);[[752,0,0,'صلبة'],[414,1,0,'سائلة'],[76,1,1,'غازية']].forEach(([X,m,g,l],i)=>{const a=ss(34.4+i*.8,35+i*.8,t);if(a>0){x.save();x.translate(0,(1-a)*40);jar({x:X,y:430,w:252,h:290},m,g,t,l);x.restore();}});txt('حركي الحرارة في أعلى الصفحة وشاهدي بنفسك',540,935,48,600,ss(37.4,38,t));txt('التسخين مع شخص كبير فقط',540,1005,42,800,ss(37.4,38,t),'#A8320F');x.restore();}}
+};
+</script></html>
