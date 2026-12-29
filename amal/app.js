@@ -54,7 +54,7 @@ const openA=a=>{ location.hash='#'+a.k+'/'+slug(a.f); };
 /* ===== الصفحة الرئيسية ===== */
 let letter=null; const NAME=C.hero==='name', Hero=NAME?Mosaic:Letter;
 function home(){
-  const total=uniq().length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), cG=[C.certs&&[C.certs.title,listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g)],['شهادات الشكر',listOf('thanks')]].filter(g=>g&&g[1].length), certs=cG.flatMap(g=>g[1]);
+  const total=uniq().length, picks=(C.shelf||[]).map(([k,i])=>listOf(k)[i]).filter(Boolean), cG=[C.certs&&[C.certs.title,listOf(C.certs.key).filter(a=>!C.certs.g||a.f.g===C.certs.g)],['شهادات الشكر',listOf('thanks')],...(C.homeLists||[]).map(([k,t])=>[t,listOf(k)])].filter(g=>g&&g[1].length), certs=cG.flatMap(g=>g[1]);
   $('#main').innerHTML=`
   ${NAME?nameCover(total):`<section class="cover">
     <div class="who">
