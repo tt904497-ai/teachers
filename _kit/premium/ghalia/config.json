@@ -1,0 +1,65 @@
+{
+ "slug": "ghalia",
+ "url": "https://tt904497-ai.github.io/teachers/ghalia/",
+ "first": "غالية",
+ "rest": "حامد مطلق الظفيري",
+ "short": "غالية الظفيري",
+ "role": "الموجهة الطلابية",
+ "who": "الموجهة الطلابية",
+ "school": "الابتدائية الثانية بالشعبة",
+ "admin": "الإدارة العامة للتعليم بمنطقة الحدود الشمالية",
+ "teaches": "التوجيه الطلابي",
+ "principal": "أ. العنود العميري",
+ "year": "1448هـ",
+ "glyph": "غ",
+ "glyphName": "حرف الغين",
+ "base": "",
+ "theme": "layl",
+ "data": "/home/claude/ghal/build/data.json",
+ "hideEmpty": true,
+ "cvTitle": "بطاقة الموجهة",
+ "shelfLead": "مختارات من مبادراتها وأنشطتها مع الطالبات.",
+ "certs": {
+  "key": "growth",
+  "title": "التطوير المهني",
+  "g": ""
+ },
+ "shelf": [
+  [
+   "calm",
+   0
+  ],
+  [
+   "reader",
+   0
+  ],
+  [
+   "respect",
+   0
+  ],
+  [
+   "nation",
+   0
+  ],
+  [
+   "childline",
+   0
+  ],
+  [
+   "reading",
+   0
+  ]
+ ],
+ "script": "https://script.google.com/macros/s/AKfycbyZRpD1HHUSXPqTSLopUMCR1lNNBipKteueasfeDW2Z_-pJGMCyPXaZtObdpUjTX3eJ/exec?root=19FY0xZ_qxB2rIth7wCSI1Wz5Nxdciogk",
+ "say": "من عملها يُفتح بضغطة",
+ "hero": "name",
+ "tuck": true,
+ "tags": [
+  "مبادرة الثبات الانفعالي",
+  "مبادرة قارئتي المبدعة",
+  "3 مجالس أمهات",
+  "13 دورة وورشة"
+ ],
+ "lead": "وفق عناصر تقويم الأداء الوظيفي للموجهة الطلابية، مع الهوية المهنية والتطوير المهني",
+ "visionTitle": "هدف التكليف"
+}

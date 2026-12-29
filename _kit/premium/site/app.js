@@ -184,7 +184,7 @@ document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElemen
 async function printIt(){ const P=$('#print'); toast('يجهّز نسخة الطباعة…');
   P.innerHTML=`<section class="p0"><canvas id="pl"></canvas><h1>${esc(C.first)} ${esc(C.rest)}</h1><p>${esc(C.role)}، ${esc(C.school)}</p>${NAME?`<p>${esc(C.admin)}</p>`:''}<p>ملف الإنجاز للعام الدراسي ${esc(C.year)}</p><div class="pq">${qrSVG(link(''))}<span>الملف كاملًا</span></div></section>
   <section class="p1"><h2>بنود الملف وشواهده</h2>${G.map((g,i)=>`<div class="pg1"><div><h3>${ar(i+1)}. ${esc(g[1])}</h3><ul>${g[3].map(k=>`<li><span>${esc(sOf(k)[1])}</span><b>${cnt(k)?count(cnt(k)):TXT[k]?'نص':'—'}</b></li>`).join('')}</ul></div>${qrSVG(link(g[0]))}</div>`).join('')}
-  <div class="sig"><p>المعلمة: ${esc(C.first)} ${esc(C.rest)}</p><p>مديرة المدرسة: ${esc(C.principal)}</p></div></section>`;
+  <div class="sig"><p>${esc(C.who||'المعلمة')}: ${esc(C.first)} ${esc(C.rest)}</p><p>مديرة المدرسة: ${esc(C.principal)}</p></div></section>`;
   arabize(P); P.classList.add('prep'); const c=$('#pl'),l=new Hero(c,{passive:true,still:true}); await l.ready(); l.set(uniq(),G.length); await new Promise(r=>setTimeout(r,250)); const im=new Image(); im.src=c.toDataURL(); await im.decode().catch(()=>{}); c.replaceWith(im); l.stop(); P.classList.remove('prep'); $('#toast').classList.remove('on'); window.print(); }
 
 /* ===== ربط الدرايف ===== */
