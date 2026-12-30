@@ -216,6 +216,7 @@ function derive(){ if(C.hideEmpty) G=Gall; const e=ED||{},ti=e.title||{},hi=e.hi
   const fx=(l,k)=>l.filter(f=>!hi[slug(f)]).map(f=>{ const s=slug(f),g=!f.g&&f.at&&defG(k); return ti[s]||g?{...f,...(ti[s]?{t:String(ti[s])}:{}),...(g?{g}:{})}:f; });
   F={}; Object.keys(FB).forEach(k=>F[k]=fx(FB[k],k)); GF={}; Object.keys(GB).forEach(k=>GF[k]=fx(GB[k],k));
   Object.entries(e.links||{}).forEach(([id,l])=>{ if(!l||!/^https:\/\//i.test(l.u)||!G.some(g=>g[3].includes(l.k))) return; const f={...linkFile(l),s:'r'+id}; F[l.k]=(F[l.k]||[]).concat(fx([f],l.k)); });
+  (C.mirror||[]).forEach(([to,from])=>{ F[to]=(F[from]||[]).map(f=>({...f,x:1})).concat((F[to]||[]).filter(f=>!f.x)); }); // بند يعرض نسخة من بند آخر
   Object.keys(TX).forEach(k=>{ TXT[k]=TXT0[k]; if(TXT[k]===undefined) delete TXT[k]; if(tx[k]) try{ TXT[k]=`<div class="txt">${TX[k](tx[k])}</div>`; }catch(x){} });
   C.tags=Array.isArray(tx.tags)?tx.tags.map(String).filter(Boolean):TAGS0; trim(); index(); }
 const EK='edits-'+C.slug, sigOf=()=>JSON.stringify([S,G,F,GF,TXT,C.tags]);
