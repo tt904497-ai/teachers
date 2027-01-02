@@ -12,6 +12,7 @@ for x in E:
         shutil.copy(x['vid'],f'{OUT}/v/{key}.mp4'); subprocess.run(['ffmpeg','-v','error','-nostdin','-y','-ss',str(x['at']),'-i',x['vid'],'-frames:v','1','/tmp/vt.png'],check=True)
         im=Image.open('/tmp/vt.png').convert('RGB'); im.thumbnail((640,640)); im.save(f'{OUT}/t/{key}.webp',quality=80)
         r={'t':x['t'],'k':'vid','s':'n'+key,'src':f'v/{key}.mp4','th':f't/{key}.webp'}
+        if x.get('g'): r['g']=x['g']
         if x.get('note'): r['note']=x['note']
         F.setdefault(x['leaf'],[]).append(r); continue
     for n,s in enumerate(x['src']):
