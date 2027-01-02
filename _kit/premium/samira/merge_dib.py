@@ -30,6 +30,7 @@ def add(d,i): O.pages.append(d.pages[i])
 for i in range(27): add(S,i)
 for i in (27,28): k=newpage(i); keep.append(k); add(k,0)
 for i in range(29,34): add(S,i)
+k=newpage(34); keep.append(k); add(k,0)  # الخاتمة
 O.docinfo['/Title']='ديباجة سجل المعلمة سميرة الحمدي 1448هـ'; O.docinfo['/Author']='سميرة محمد الحمدي'
 O.remove_unreferenced_resources(); O.save('new-final.pdf',object_stream_mode=pikepdf.ObjectStreamMode.generate,compress_streams=True)
 print(len(O.pages))

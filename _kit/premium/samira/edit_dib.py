@@ -32,6 +32,13 @@ def lit(x): # للـPDF: الترقيم نصًا بالأرقام العربية
         t=(str(c[(n,l)]).translate(AR) if l==0 else ['أ','ب','ج','د','هـ'][c[(n,1)]-1])+'-'
         return f'<w:p><w:pPr><w:pStyle w:val="{m.group(1)}"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/><w:color w:val="5A2C70"/><w:rtl/></w:rPr><w:t>{t}</w:t></w:r><w:r><w:tab/></w:r>'
     return re.sub(r'<w:p><w:pPr><w:pStyle w:val="(Sm\w+)"/><w:numPr><w:ilvl w:val="(\d)"/><w:numId w:val="(\d+)"/></w:numPr></w:pPr>',f,x)
+END=['الحمد لله الذي بنعمته تتم الصالحات.',
+'هذا ما تيسّر جمعه من شواهد عملي في العام الدراسي ١٤٤٨هـ، وقد حرصت أن يعكس ما يجري فعلًا داخل الفصل وخارجه، وأن يكون مرجعًا أبني عليه في الأعوام القادمة.',
+'أشكر إدارة متوسطة العصر النموذجية، ومديرتها الأستاذة نوال بنت حمدان الشريف، وزميلاتي، وطالباتي اللاتي كنّ شريكات في كل ما ورد هنا.',
+'وما كان من توفيق فمن الله وحده، وصلى الله وسلم على نبينا محمد.']
+def ending(): # صفحة الخاتمة بنفس أنماط صفحة المقدمة
+    p=lambda st,t,br='':f'<w:p><w:pPr><w:pStyle w:val="{st}"/>{br}</w:pPr>{T(t)}</w:p>'
+    return p('SmTitle','الخاتمة','<w:pageBreakBefore/>')+''.join(p('SmBody',t) for t in END)+p('SmSign','المعلمة: سميرة محمد الحمدي')
 def build(src,out,body_only=False):
     z=zipfile.ZipFile(src); o=zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED)
     for i in z.infolist():
@@ -46,6 +53,7 @@ def build(src,out,body_only=False):
             m=''
             for t in MATH: m+=num(t,27) if isinstance(t,str) else num(t[0],27)+''.join(let(u,27) for u in t[1])
             x=x[:s]+title('الأهداف العامة لمادة الرياضيات','للمرحلة المتوسطة')+m+x[e:]
+            k=x.rindex('<w:sectPr>'); x=x[:k]+ending()+x[k:]
             if body_only: x=lit(x); x=re.sub(r'<w:(header|footer)Reference [^>]*/>','',x)
             b=x.encode('utf8')
         if n=='word/styles.xml' and body_only: b=b.replace(b'<w:jc w:val="both"/>',b'<w:jc w:val="left"/>')
