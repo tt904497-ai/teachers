@@ -28,11 +28,11 @@ for x in E:
     r={'t':x['t'],'k':x['k'],'s':'n'+key}
     if x['g']: r['g']=x['g']
     if x.get('note'): r['note']=x['note']
-    for n,im in enumerate(pages): im.save(f'{OUT}/p/{key}-{n+1}.webp',quality=80,method=5)
+    for n,im in enumerate(pages if not x.get('same') else []): im.save(f'{OUT}/p/{key}-{n+1}.webp',quality=80,method=5)
     t=pages[0].copy(); t.thumbnail((640,640)); t.save(f'{OUT}/t/{key}.webp',quality=78,method=5); r['th']=f't/{key}.webp'
     if x['k']=='img': r['src']=f'p/{key}-1.webp'
     else:
-        r['pg']=[[im.width,im.height] for im in pages]; r['p']=f'p/{key}'
+        r['pg']=[[im.width,im.height] for im in pages]; r['p']=f"p/{x.get('same',key)}"
         if x['pdf']:
             shutil.copy(x['pdf'],f'{OUT}/d/{key}.pdf')
             if x.get('links',1):
