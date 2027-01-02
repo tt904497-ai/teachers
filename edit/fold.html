@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>ترتيب الفولدرات</title><pre id="o">…</pre><script>
-const o=document.getElementById('o'),U='https://script.google.com/macros/s/AKfycbyZRpD1HHUSXPqTSLopUMCR1lNNBipKteueasfeDW2Z_-pJGMCyPXaZtObdpUjTX3eJ/exec',[token,...ids]=location.hash.slice(1).split(',');
-(async()=>{ if(!token||!ids.length){ o.textContent='لا يوجد طلب'; return; } for(const id of ids){ const r=await fetch(U,{method:'POST',body:JSON.stringify({token,do:'trash',id})}).then(r=>r.json()).catch(e=>({ok:false,error:String(e)})); o.textContent+='\n'+id+' '+JSON.stringify(r); } o.textContent+='\nانتهى'; })();
-</script>
