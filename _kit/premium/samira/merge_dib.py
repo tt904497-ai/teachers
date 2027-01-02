@@ -27,10 +27,8 @@ def newpage(i):
     d=Pdf.open('bg.pdf'); p=d.pages[0]; p.add_overlay(B.pages[i]); return d
 O=Pdf.new(); keep=[]
 def add(d,i): O.pages.append(d.pages[i])
-for i in range(9): add(S,i)
-k=newpage(9); keep.append(k); add(k,0)
-for i in range(9,27): add(S,i)
-for i in (28,29): k=newpage(i); keep.append(k); add(k,0)
+for i in range(27): add(S,i)
+for i in (27,28): k=newpage(i); keep.append(k); add(k,0)
 for i in range(29,34): add(S,i)
 O.docinfo['/Title']='ديباجة سجل المعلمة سميرة الحمدي 1448هـ'; O.docinfo['/Author']='سميرة محمد الحمدي'
 O.remove_unreferenced_resources(); O.save('new-final.pdf',object_stream_mode=pikepdf.ObjectStreamMode.generate,compress_streams=True)

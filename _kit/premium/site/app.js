@@ -110,7 +110,7 @@ function leaf(k){ const gi=giOf(k),g=G[gi],l=listOf(k),L=G.flatMap(g=>g[3]),li=L
   /* المجموعات ذات الملف الواحد تُجمع معًا */
   let blocks=secs; if(split&&!l.some(a=>a.f.g)){ const one=secs.filter(s=>s[1].length<2).flatMap(s=>s[1]); blocks=secs.filter(s=>s[1].length>1); if(one.length) blocks.push(['ملفات أخرى',one]); }
   $('#main').innerHTML=band(k,gi,true)+`<div class="in two"><aside><nav aria-label="بنود ${esc(g[1])}">${g[3].map(x=>`<a href="#${x}"${x===k?' aria-current="page"':''}>${esc(sOf(x)[1])}<small>${cnt(x)?ar(cnt(x)):''}</small></a>`).join('')}</nav></aside>
-  <div class="body">${TXT[k]||''}${split&&blocks.length>2?`<p class="chips">${blocks.map((b,i)=>`<button data-to="b${i}">${esc(b[0])} <small>${ar(b[1].length)}</small></button>`).join('')}</p>`:''}
+  <div class="body">${l.length&&(C.filesOnly||[]).includes(k)?'':TXT[k]||''}${split&&blocks.length>2?`<p class="chips">${blocks.map((b,i)=>`<button data-to="b${i}">${esc(b[0])} <small>${ar(b[1].length)}</small></button>`).join('')}</p>`:''}
   ${l.length?blocks.map((b,i)=>{ const wide=b[1].filter(a=>['pptx','img','yt','vid','canva'].includes(a.f.k)).length>b[1].length/2; return `${b[0]?`<h2 class="gh" id="b${i}">${esc(b[0])}</h2>`:''}<div class="grid${wide?' wide':''}">${b[1].map(card).join('')}</div>`; }).join(''):TXT[k]?'':`<div class="none"><i></i><p>لم تُرفع شواهد لهذا البند بعد.</p><a class="lnk" href="#${g[0]}">عرض بقية بنود «${esc(g[1])}»</a></div>`}</div></div>`
   +pager(li>0&&[L[li-1],sOf(L[li-1])[1]],li<L.length-1&&[L[li+1],sOf(L[li+1])[1]]);
   $$('.chips button').forEach(b=>b.onclick=()=>$('#'+b.dataset.to).scrollIntoView({behavior:'smooth'}));

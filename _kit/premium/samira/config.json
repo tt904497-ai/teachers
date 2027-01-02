@@ -78,5 +78,11 @@
    "wgames",
    "games"
   ]
+ ],
+ "filesOnly": [
+  "intro",
+  "purpose",
+  "cv",
+  "vision"
  ]
 }
